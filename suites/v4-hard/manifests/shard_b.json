@@ -1,0 +1,1010 @@
+{
+  "shard": "b",
+  "accepted": 6,
+  "verified_at_utc": "2026-12-09T18:33:52.375041+00:00",
+  "live_host": "eval-host",
+  "staging_path": "/tmp/v4-shardb-verify",
+  "harbor_schema_parser": "Harbor 0.18.0 Task loaded each task directory, schema 1.3, network_mode no-network.",
+  "verification": {
+    "acceptance": "Each of the five modes ran twice in fresh network-disabled CPU containers. The oracle passed and the baseline and all three standalone mutations failed on behavioral assertions or bounded clipboard lock waits. Each run was scored by /tests/test.sh.",
+    "driver": "manifests/shard_b_evidence/verify.sh",
+    "execution": "Direct Docker trials with runc, 2 CPUs, 2 GiB memory, a 220-process limit and no-new-privileges. Only /tests is mounted read-only. Oracle and mutation inputs are piped to a non-root process before running the verifier. No GPU or Docker socket is attached.",
+    "identity": "For each task, independently reconstructed Git trees in the image match the upstream parent. No .git metadata is present. Every fixture file was also checked locally by Git blob ID and mode.",
+    "overlap": "Existing benchmark instructions and manifests were checked. The pre-existing clipboard MIME bridge task exercises a different program and behavior. Each task uses a distinct fix.",
+    "cleanup_log": "manifests/shard_b_evidence/cleanup.log",
+    "cleanup_sha256": "6dd7acb6142aaf3da0cec5a032f156c2c3ea3eed11f68f5dce9070d63fa3d9c8"
+  },
+  "toolchains": {
+    "uwsm": {
+      "base_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "meson": "https://github.com/mesonbuild/meson/commit/bc21dd205fc930bb19c08793b253bfd5caf27af8",
+      "ninja": "https://github.com/ninja-build/ninja/releases/tag/v1.12.1",
+      "build": "The image removes distro UWSM and installs the fixture in a temporary prefix as a smoke check. The verifier builds a new private prefix on every run."
+    },
+    "elephant": {
+      "base": "Preinstalled Debian node:24 image pinned by digest for its C compiler and native linker.",
+      "go": "https://github.com/actions/go-versions/releases/tag/1.26.7-32325178046",
+      "go_package": "go-1.26.7-linux-x64.tar.gz, verified against upstream hashes.sha256.",
+      "modules": "go mod vendor at each exact fixture, using upstream go.sum and public GitHub source repositories. The vendor trees include declared development tools. GOTOOLCHAIN=local, GOPROXY=off, GOSUMDB=off and -mod=vendor at build and test time.",
+      "build": "Both the Elephant executable and the affected Go plugin link during the build and are freshly linked for socket checks."
+    }
+  },
+  "counting": {
+    "fixture_loc": "LF count across upstream nonbinary regular files and symlink contents. Excludes harness and vendored build tools.",
+    "core_implementation_loc": "LF count across .go, .py and .sh fixture files.",
+    "test_count": "Number of pytest items, or Go test invocations across session configurations plus end-to-end daemon scenarios, per successful trial.",
+    "package_sha256": "SHA256 over sorted relative paths with file kind (file, exec, symlink) and SHA256 of file bytes or symlink target, serialized as compact JSON arrays, each followed by LF. The delivered and staged task trees matched."
+  },
+  "tasks": [
+    {
+      "id": "oma-v4-b01-session-environment",
+      "task": "oma-v4-b01-session-environment",
+      "workdir": "/home/omarchy/uwsm",
+      "repository": "https://github.com/Vladimir-csp/uwsm",
+      "fixture_sha": "553e40af4fed0917aecf0b3f5970f81724a6337c",
+      "fix_shas": [
+        "4cfc107b487a7788a7fe717bf9cb87311fbc8c03"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "4cfc107b487a7788a7fe717bf9cb87311fbc8c03",
+          "url": "https://github.com/Vladimir-csp/uwsm/commit/4cfc107b487a7788a7fe717bf9cb87311fbc8c03",
+          "subject": "fix: pre-check shell syntax before sourcing env scripts, discard a set of extensions, fixes #226"
+        }
+      ],
+      "pull_requests": [],
+      "fix_files": [
+        {
+          "path": "uwsm-libexec/prepare-env.sh",
+          "insertions": 20,
+          "deletions": 11
+        }
+      ],
+      "upstream_issues": [
+        "https://github.com/Vladimir-csp/uwsm/issues/226"
+      ],
+      "fixture_git_tree": "0e3906a8f735f1067ebd9282b046d5aba84799a6",
+      "fixture_file_count": 81,
+      "fixture_loc": 11060,
+      "core_implementation_loc": 7881,
+      "implementation_notes": "Shell syntax must be checked before any part of a fragment executes. Discovery must preserve arbitrary filenames, inactive suffixes and the desktop-specific XDG ordering. Tests run the installed session environment helper and decode its NUL-delimited output.",
+      "test_count": 10,
+      "test_counts": {
+        "pytest_items": 10
+      },
+      "mutations": {
+        "list-by-lines": {
+          "change": "Filter and validate, but treat embedded newlines as file separators.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b01-session-environment/list-by-lines.patch",
+          "sha256": "d9c343531929dd3e2395a421528e96359ea35e04bc97992ace40c96f316b8809"
+        },
+        "skip-backups-only": {
+          "change": "Filter backup suffixes but still source malformed input.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b01-session-environment/skip-backups-only.patch",
+          "sha256": "401436466c096648ecd129a6c664103acd521cb591756771655fdbc2a3294ba3"
+        },
+        "syntax-only": {
+          "change": "Validate syntax but retain line-oriented discovery and load inactive siblings.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b01-session-environment/syntax-only.patch",
+          "sha256": "9bb56e39c23c12ceb330608e829bf6750afe32a07b214bca1442e30021069385"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-baseline-1.log",
+          "log_sha256": "62b74658673bc6586e10ebf84bf1061b126f5e19a888fdcc2ecd5d7dad3e9827"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-baseline-2.log",
+          "log_sha256": "c7d73883fef0ecea935e0dac510a3acefd46b9cd12bc1ed53b62e58cb870cf22"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-oracle-1.log",
+          "log_sha256": "7c75e8ac2c81190fcab83125f923c940f0072b6c8fb55f77436dae4287c0c92a"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-oracle-2.log",
+          "log_sha256": "5b845807005567c41f72ab71f5122e590950f67890a031e6de2bfa9363efdeef"
+        },
+        {
+          "mode": "list-by-lines",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-list-by-lines-1.log",
+          "log_sha256": "e73d1bb31f1aa27bbb44d05b4507f446815cb32215b64f58ca7e753ebd81deca"
+        },
+        {
+          "mode": "list-by-lines",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-list-by-lines-2.log",
+          "log_sha256": "0b1711a0196b9185b380d6278d8fe34ca980d08c8b1ae00d457d112fbd091c2d"
+        },
+        {
+          "mode": "skip-backups-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-skip-backups-only-1.log",
+          "log_sha256": "ec08926f7df7bb6bd6b496aea359e25ca270ab33ea00c5b5bc54a4143f44024f"
+        },
+        {
+          "mode": "skip-backups-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-skip-backups-only-2.log",
+          "log_sha256": "2a47abc7cabc5527f9590db9039caf5ec1f69ae0ba0475ec6db96b31466c4d45"
+        },
+        {
+          "mode": "syntax-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-syntax-only-1.log",
+          "log_sha256": "43d1d0b354186b4ee88ed4397a3b2d66a62be3892ded027a742fc01140cc4c40"
+        },
+        {
+          "mode": "syntax-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-syntax-only-2.log",
+          "log_sha256": "045645b628e3407e300b67b17f0a9e8b82f322f8ecc223893696cecd9b098c5c"
+        }
+      ],
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:9ead2521c2e2f84ae72b554e957a910cbd1b1a7809e118ff22177704a9cfeb8b",
+      "offline_build_seconds": 73,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-build.log",
+      "build_log_sha256": "2640b937ef8fc707a07bbf293e8263303335d374bfb65699cb0cf235a3367f82",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b01-session-environment-identity.log",
+      "fixture_identity_log_sha256": "32a72593aa4bcd29db5ffd49beffcb990bcd90964331ba9f7963548a056ae8bd",
+      "package_sha256": "e806cb70174a1a39b775b49d95e6d0773b57c75cc28f126f9bb41b16b79ea562",
+      "dependency_files_sha256": {
+        "meson.tar.gz": "b3b89c4579d193cdfd952f474d4a09e9c1a34e215ec84bf7e6accbe6be3f1a1f",
+        "ninja.LICENSE": "eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea",
+        "ninja": "cf10a35d13a384fed866bcd4989c7761e8556209d195cc6d2a7c0f11cc73804c"
+      }
+    },
+    {
+      "id": "oma-v4-b02-desktop-entry-arguments",
+      "task": "oma-v4-b02-desktop-entry-arguments",
+      "workdir": "/home/omarchy/uwsm",
+      "repository": "https://github.com/Vladimir-csp/uwsm",
+      "fixture_sha": "06bb25ee47203167796b13f8576b41f80055f4f1",
+      "fix_shas": [
+        "717bf62c44463ab48e2bd5089c63acae6a2014a3"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "717bf62c44463ab48e2bd5089c63acae6a2014a3",
+          "url": "https://github.com/Vladimir-csp/uwsm/commit/717bf62c44463ab48e2bd5089c63acae6a2014a3",
+          "subject": "feat!: proper DE string expansion and Exec tokenization"
+        }
+      ],
+      "pull_requests": [],
+      "fix_files": [
+        {
+          "path": "uwsm/main.py",
+          "insertions": 175,
+          "deletions": 33
+        },
+        {
+          "path": "uwsm/misc.py",
+          "insertions": 1,
+          "deletions": 0
+        }
+      ],
+      "fixture_git_tree": "7f6c5aa59d7d089062b2421ac1571ac62ab77939",
+      "fixture_file_count": 51,
+      "fixture_loc": 8314,
+      "core_implementation_loc": 6112,
+      "implementation_notes": "The desktop-entry value decoder, Exec lexer, field codes, localized names and action groups interact. The upstream commit corrects a specification mismatch and labels the behavior change feat!. Tests execute the installed uwsm app CLI and capture argv at systemd-run.",
+      "test_count": 7,
+      "test_counts": {
+        "pytest_items": 7
+      },
+      "mutations": {
+        "literal-field-name": {
+          "change": "Parse Exec correctly but substitute the raw desktop name for %c.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b02-desktop-entry-arguments/literal-field-name.patch",
+          "sha256": "c9db43e88298994fe2e163c78bdd3939c645a740e70b5cda2468cc39d2f6c1df"
+        },
+        "main-entry-only": {
+          "change": "Handle the primary Exec but omit escape expansion for action commands.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b02-desktop-entry-arguments/main-entry-only.patch",
+          "sha256": "cc930cd90885e3263e40c1100012e58d9a56342faade886787e41c15b22cef8e"
+        },
+        "shell-lexer": {
+          "change": "Expand key escapes but tokenize Exec with shell quoting.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b02-desktop-entry-arguments/shell-lexer.patch",
+          "sha256": "0e14facb0b42ed8313dfebba237492c2b1593ebb8bf2c2222292f484b08245ef"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-baseline-1.log",
+          "log_sha256": "49725ee5e98f4679798a0dcdf0b30dc72030301caf41cb2d6f7009849081e515"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-baseline-2.log",
+          "log_sha256": "adba1f6f0f4f509662027a4e469fb95312f5846eb15d1092564b154f57d63dbc"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-oracle-1.log",
+          "log_sha256": "cb09c6084a5566037236af71c9a88bbda54718596819ec6ed1f501b86c3e3731"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-oracle-2.log",
+          "log_sha256": "0d07a35236e98e487ef81b0923d0467e85bb7c2fc7585de93bf1d3d1def90a41"
+        },
+        {
+          "mode": "literal-field-name",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-literal-field-name-1.log",
+          "log_sha256": "51ffba036af729609744ca84fe934c38ab9a46848e816b13e22d74c2865b138f"
+        },
+        {
+          "mode": "literal-field-name",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-literal-field-name-2.log",
+          "log_sha256": "773cd82d5bf67459b346c7e53ef34ccd15f799abe423c261ec6faae3da0b54b9"
+        },
+        {
+          "mode": "main-entry-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-main-entry-only-1.log",
+          "log_sha256": "464e830afc11fb0c0f5f3d36c89a436de85729184a86eed8da2f20d7c2841587"
+        },
+        {
+          "mode": "main-entry-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-main-entry-only-2.log",
+          "log_sha256": "22a4d7824a088be42505b9b82f99df2fd8d3cf6ef6f5858f756829a094012fb3"
+        },
+        {
+          "mode": "shell-lexer",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-shell-lexer-1.log",
+          "log_sha256": "3df0294695b3f70f996642f3c8940eb46328ac42027eecf5b00021b9570f6849"
+        },
+        {
+          "mode": "shell-lexer",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-shell-lexer-2.log",
+          "log_sha256": "e88883731c3125ff7272ad6b09082791f58ad0aff4c993eaed9d9098d9e6c166"
+        }
+      ],
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409",
+      "offline_build_seconds": 74,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-build.log",
+      "build_log_sha256": "5eacbcf4bc56e86fa1c15f3dc2de6a9c10d25c29ad057d211ac498923b2fbfd5",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b02-desktop-entry-arguments-identity.log",
+      "fixture_identity_log_sha256": "b840dec4e8bf11f108cf8b42f5a3db67766714c91b86a742b3491788b599702b",
+      "package_sha256": "69d7b1d72d4447c7952a20d0e2c856b20bdbd6b3ff7916ca2137c58591b465ef",
+      "dependency_files_sha256": {
+        "meson.tar.gz": "b3b89c4579d193cdfd952f474d4a09e9c1a34e215ec84bf7e6accbe6be3f1a1f",
+        "ninja.LICENSE": "eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea",
+        "ninja": "cf10a35d13a384fed866bcd4989c7761e8556209d195cc6d2a7c0f11cc73804c"
+      }
+    },
+    {
+      "id": "oma-v4-b03-terminal-launch-defaults",
+      "task": "oma-v4-b03-terminal-launch-defaults",
+      "workdir": "/home/omarchy/uwsm",
+      "repository": "https://github.com/Vladimir-csp/uwsm",
+      "fixture_sha": "7bdc515bd85c8c252b6d99111527a1c2da9cb60c",
+      "fix_shas": [
+        "d197fc6985f4b919ac6372b40b01c2eaacf486fd"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "d197fc6985f4b919ac6372b40b01c2eaacf486fd",
+          "url": "https://github.com/Vladimir-csp/uwsm/commit/d197fc6985f4b919ac6372b40b01c2eaacf486fd",
+          "subject": "fix(app): support compat /execarg_default: directives in xdg-terminals.list"
+        }
+      ],
+      "pull_requests": [],
+      "fix_files": [
+        {
+          "path": "uwsm/main.py",
+          "insertions": 25,
+          "deletions": 3
+        }
+      ],
+      "upstream_issues": [
+        "https://github.com/Vladimir-csp/uwsm/issues/219"
+      ],
+      "fixture_git_tree": "83740fde73062ef31895bc359ecb1a89b78f621c",
+      "fixture_file_count": 81,
+      "fixture_loc": 10945,
+      "core_implementation_loc": 7793,
+      "implementation_notes": "Default option precedence spans desktop-specific lists, XDG search roots and per-terminal metadata. Empty separators and colon-bearing option values are meaningful. Tests execute the installed uwsm app CLI and capture argv at systemd-run.",
+      "test_count": 8,
+      "test_counts": {
+        "pytest_items": 8
+      },
+      "mutations": {
+        "default-before-metadata": {
+          "change": "Override terminal metadata with a list default.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b03-terminal-launch-defaults/default-before-metadata.patch",
+          "sha256": "fb8ecc2fa6611f2a322750573e039ec3b9897dba162d9173e91b7c563480f2ef"
+        },
+        "empty-means-missing": {
+          "change": "Treat an explicit empty separator as missing.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b03-terminal-launch-defaults/empty-means-missing.patch",
+          "sha256": "11ed67d02c44eecb29db380e84718b7304df149be795dd28c03d20fa1d3bed1c"
+        },
+        "last-default-wins": {
+          "change": "Let a lower-priority terminal list overwrite the first default.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b03-terminal-launch-defaults/last-default-wins.patch",
+          "sha256": "b908764cc83fe22b09efc48eac61cd68921c354e64d701345b60d9b878627ae8"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-baseline-1.log",
+          "log_sha256": "99452a0ed85abba43e4a33513ba082c187e942ff38a77137169817457deb483f"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-baseline-2.log",
+          "log_sha256": "bb91ba0909f44863169db194fa4be5430a375712b98337e8d09b7b95e1995392"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-oracle-1.log",
+          "log_sha256": "9cd8aaa0c65f1dbd9fc266f7df2ab75bc1f83b9cab369ef87e71dc5fa23fadc6"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-oracle-2.log",
+          "log_sha256": "447c2ade0368af00cceaa6ad61198ff14d656b550da688298ebd835e1774f647"
+        },
+        {
+          "mode": "default-before-metadata",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-default-before-metadata-1.log",
+          "log_sha256": "d5e3e1d42ebd42ade70d461e50e4330b513340e25795f3a7a6f6b6bf792a4f2a"
+        },
+        {
+          "mode": "default-before-metadata",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-default-before-metadata-2.log",
+          "log_sha256": "088a84b423692e89b633552de598dc8f0502e25d7ae0993a75443ecde56cd993"
+        },
+        {
+          "mode": "empty-means-missing",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-empty-means-missing-1.log",
+          "log_sha256": "fc4dac942b9e268814e133ec27b40bc4f60deb51afff7b09da74433742eba47c"
+        },
+        {
+          "mode": "empty-means-missing",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-empty-means-missing-2.log",
+          "log_sha256": "b44191825950f632bf104fedf32bde37734ae0f97dd07be23b1ca089e29700c3"
+        },
+        {
+          "mode": "last-default-wins",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-last-default-wins-1.log",
+          "log_sha256": "e7c75899d14cc743be58b82bfd3de03e98e50bf32b66b88132ccd15a76edef6f"
+        },
+        {
+          "mode": "last-default-wins",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-last-default-wins-2.log",
+          "log_sha256": "71c48a64e7041bda4a74c1713c6ac3c2b9eae78c6e4c4de11f2527e57964689d"
+        }
+      ],
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46",
+      "offline_build_seconds": 74,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-build.log",
+      "build_log_sha256": "5e3f9571b32e981f7764480baf828e23a896beedd0d62f307e3f41544b3549a7",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b03-terminal-launch-defaults-identity.log",
+      "fixture_identity_log_sha256": "50c1e71fd6e94588cf1f65d54a74787a022d4a9631a399e7690ce71df3d554ed",
+      "package_sha256": "acc791434dc034c816ed69ec600b8755c85c996084398d95c352c055757d2bd0",
+      "dependency_files_sha256": {
+        "meson.tar.gz": "b3b89c4579d193cdfd952f474d4a09e9c1a34e215ec84bf7e6accbe6be3f1a1f",
+        "ninja.LICENSE": "eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea",
+        "ninja": "cf10a35d13a384fed866bcd4989c7761e8556209d195cc6d2a7c0f11cc73804c"
+      }
+    },
+    {
+      "id": "oma-v4-b04-user-unit-menu",
+      "task": "oma-v4-b04-user-unit-menu",
+      "workdir": "/home/omarchy/uwsm",
+      "repository": "https://github.com/Vladimir-csp/uwsm",
+      "fixture_sha": "501246b51ca1209a7386206463c24f1871e14b99",
+      "fix_shas": [
+        "af45da7685e5db7ffe9bb52f87a124d4c997dce2"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "af45da7685e5db7ffe9bb52f87a124d4c997dce2",
+          "url": "https://github.com/Vladimir-csp/uwsm/commit/af45da7685e5db7ffe9bb52f87a124d4c997dce2",
+          "subject": "fix(uuctl): repair broken menu autodetection, also parse targets"
+        }
+      ],
+      "pull_requests": [],
+      "fix_files": [
+        {
+          "path": "scripts/uuctl.sh",
+          "insertions": 38,
+          "deletions": 22
+        }
+      ],
+      "fixture_git_tree": "2e913a09b94f6aefec172c58cbc3483015bb0b61",
+      "fixture_file_count": 53,
+      "fixture_loc": 9409,
+      "core_implementation_loc": 6903,
+      "implementation_notes": "The menu frontend must distinguish autodetection from explicit selection, enumerate targets, and filter actions using both state and capability properties. A scripted menu driver and property-aware systemctl stand-in exercise the installed uuctl executable.",
+      "test_count": 8,
+      "test_counts": {
+        "pytest_items": 8
+      },
+      "mutations": {
+        "explicit-menu-only": {
+          "change": "Implement target support but still require a menu argument.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b04-user-unit-menu/explicit-menu-only.patch",
+          "sha256": "9530cb1b0eeaf93d673dfdccb43c557acb21b6aa19b7eb4e738451029044c657"
+        },
+        "ignore-manual-policy": {
+          "change": "Filter by type and state but disregard manual-start/stop restrictions.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b04-user-unit-menu/ignore-manual-policy.patch",
+          "sha256": "41954125560923938fe45a73af81f6b5ae48abd6a8748a9ba2921345bf59118e"
+        },
+        "service-list-only": {
+          "change": "Handle target actions but request only the old unit types.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b04-user-unit-menu/service-list-only.patch",
+          "sha256": "7940b0a5597b8cf4865b477057e9291fc96144ccdc3b569345863a2434a04b4e"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-baseline-1.log",
+          "log_sha256": "9ff3c1458fb5bb8a2fcc2a21ebc19d9c260d3c4ea5e8dc73029e975d7e03560d"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-baseline-2.log",
+          "log_sha256": "ec9a76bbb60a74a582bc8d3a49413bf127e4bdd46d2df5c93827b5b21e3a0515"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-oracle-1.log",
+          "log_sha256": "682de31d9463d467363101020ec8ef0eb3223650fb18e6d7790eac360e0913f1"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-oracle-2.log",
+          "log_sha256": "ac00ecfbdd9768dd7fa855150eb60df42ccbdeb4b63d799ff658d594f4faf543"
+        },
+        {
+          "mode": "explicit-menu-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-explicit-menu-only-1.log",
+          "log_sha256": "ce14a553db4d0bf0d74c3a65658840d3fe2f35a14e5353546baf5aaab278dc16"
+        },
+        {
+          "mode": "explicit-menu-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-explicit-menu-only-2.log",
+          "log_sha256": "bba005655df8bdf175be4c083b5f3907af6acd7efe6c8505181ef44173c16a5f"
+        },
+        {
+          "mode": "ignore-manual-policy",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-ignore-manual-policy-1.log",
+          "log_sha256": "575a1fded4f7dcfeae89425bea963312c6e1389df2a8727532ad8977ac2e1cb1"
+        },
+        {
+          "mode": "ignore-manual-policy",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-ignore-manual-policy-2.log",
+          "log_sha256": "561acf7573de30686d446d2869cd2f85795b7a659b8b70da84d476beb458823f"
+        },
+        {
+          "mode": "service-list-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-service-list-only-1.log",
+          "log_sha256": "2ff761d5e001259136354bcbbbd3f9a4d79ca2c7de9010c05dc7d6b9297d452e"
+        },
+        {
+          "mode": "service-list-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-service-list-only-2.log",
+          "log_sha256": "ea52e40e562c6bdae6522ae4041fcf89ef9e9929a1fbd34943e2f910322faebc"
+        }
+      ],
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb",
+      "offline_build_seconds": 45,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-build.log",
+      "build_log_sha256": "1fe6fac1ce595178a4098ec4446758b96be4d9902035717cd928bf423b26caf5",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b04-user-unit-menu-identity.log",
+      "fixture_identity_log_sha256": "9d3e71abb06123c37f43bde6b1b96ba2d9bdc41502aa9e5c4feb6c0855172ef8",
+      "package_sha256": "1a9bc2cac19255fa25b0b8971d46555ccecec27098f50ec8541631fc9b891510",
+      "dependency_files_sha256": {
+        "meson.tar.gz": "b3b89c4579d193cdfd952f474d4a09e9c1a34e215ec84bf7e6accbe6be3f1a1f",
+        "ninja.LICENSE": "eb7e9ab9690124c5c9f42bdc81383d886a3dede26345b6ed15bbad7caf81f7ea",
+        "ninja": "cf10a35d13a384fed866bcd4989c7761e8556209d195cc6d2a7c0f11cc73804c"
+      }
+    },
+    {
+      "id": "oma-v4-b05-clipboard-history",
+      "task": "oma-v4-b05-clipboard-history",
+      "workdir": "/home/omarchy/elephant",
+      "repository": "https://github.com/abenz1267/elephant",
+      "fixture_sha": "9ead37650ca0505852b3f8ec1a63ae068e08532a",
+      "fix_shas": [
+        "c9cc79b0b149f7f3045d6d2e27db00c52077a631"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "c9cc79b0b149f7f3045d6d2e27db00c52077a631",
+          "url": "https://github.com/abenz1267/elephant/commit/c9cc79b0b149f7f3045d6d2e27db00c52077a631",
+          "subject": "fix(clipboard): fix pinning and deleting freezing elephant"
+        }
+      ],
+      "pull_requests": [],
+      "fix_files": [
+        {
+          "path": "internal/providers/clipboard/clipboard.go",
+          "insertions": 8,
+          "deletions": 11
+        },
+        {
+          "path": "internal/providers/clipboard/clipboard_test.go",
+          "insertions": 51,
+          "deletions": 0
+        }
+      ],
+      "fixture_git_tree": "a5644af1c457e5109e600f9b8a0dd5a896834be2",
+      "fixture_file_count": 502,
+      "fixture_loc": 1161463,
+      "core_implementation_loc": 18785,
+      "implementation_notes": "Four activation branches edit a shared persistent map while holding its mutex. A change must preserve the saving paths, pinned files, mode transitions and responsiveness. The upstream regression runs unmodified. Additional checks exercise the provider, on-disk reloads, and a real launcher daemon and client across a restart. A wl-paste stand-in supplies one deterministic text copy.",
+      "test_count": 5,
+      "test_counts": {
+        "upstream_regression": 1,
+        "provider_behavior": 3,
+        "daemon_restart_scenario": 1
+      },
+      "mutations": {
+        "clear-only-in-memory": {
+          "change": "Pin and single-delete persist but bulk clearing drops its write.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b05-clipboard-history/clear-only-in-memory.patch",
+          "sha256": "730bf746d3a36ae745def35351d524ed6bc0e99e6d1593aa14c74abbecbfd373"
+        },
+        "delete-only": {
+          "change": "Fix single-item removal but leave the other edits blocking.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b05-clipboard-history/delete-only.patch",
+          "sha256": "2d4532ba8684e5ea49dfdaf69f95f1dc5283d0cc0711ca56fa882b5f75071e4a"
+        },
+        "skip-persistence": {
+          "change": "Avoid nested locking by skipping disk writes on edits.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b05-clipboard-history/skip-persistence.patch",
+          "sha256": "b3fe028f4fa62162c2aaaad0f316f6f53700b586bcac229fc12f8291082e3a36"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-baseline-1.log",
+          "log_sha256": "8f3a92275ad81b2e7a9f865c2c1bc60d8b4b828977a007fc9e220aa55e45d7bd"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-baseline-2.log",
+          "log_sha256": "f7f3954b0cc7ae9a3f4a20e7d83119ef3bd34ee9fecbf59efefcb8c5986896e3"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-oracle-1.log",
+          "log_sha256": "2290f53f6f21e0a40c060caaca29f7fa815b9183eb3855169be413c7a81eb730"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-oracle-2.log",
+          "log_sha256": "a73b497005dcc76ed176bb0d77fccaacd2615bc0bb705c631a3fd7b159f24a84"
+        },
+        {
+          "mode": "clear-only-in-memory",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-clear-only-in-memory-1.log",
+          "log_sha256": "afb1317dc3d1d30cefe1ae6f0f3bf412f2c65602d0e9f7f1dae060e2d6f92d86"
+        },
+        {
+          "mode": "clear-only-in-memory",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-clear-only-in-memory-2.log",
+          "log_sha256": "451a888ab15f999be4963dff09405aff2077a510f3baef714a4211fa2c448abd"
+        },
+        {
+          "mode": "delete-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-delete-only-1.log",
+          "log_sha256": "4503bf121d9f702c4b97d21c37826adc2b9678c2bd66dd5948432fea953fe05c"
+        },
+        {
+          "mode": "delete-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-delete-only-2.log",
+          "log_sha256": "6c97843f5828141cfe1e93ae61d01e8ad7ef211331d749bf8b22898538b49272"
+        },
+        {
+          "mode": "skip-persistence",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-skip-persistence-1.log",
+          "log_sha256": "16a079b1f9973ba52aa429e5264ab6f9c2de6a7a75a9738160670839fff6805b"
+        },
+        {
+          "mode": "skip-persistence",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-skip-persistence-2.log",
+          "log_sha256": "4b64ac9bd1979ec7611ff25ac9f6866239740de90acf9c15cb88cc3f44477985"
+        }
+      ],
+      "base_image": "node:24@sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0",
+      "image_id": "sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f",
+      "offline_build_seconds": 136,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-build.log",
+      "build_log_sha256": "df6c3cf587d9a9433121ab427fe2a562db0ebb12e5a914cc07585097d65646af",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b05-clipboard-history-identity.log",
+      "fixture_identity_log_sha256": "8683de484d21c71b11eff6b7eda6f410c8327101f53d5b39b5f5bb21cf58cd9d",
+      "package_sha256": "feb597ad6a00bb1a1f517ab82b6fe4af364ca7bc5c85f4f3e992b0ed292c8594",
+      "dependency_files_sha256": {
+        "vendor.tar.gz": "ea591060101fefd1d541af726fc6138fdd4afaf756f34981df83a6a657722b32",
+        "go-linux-amd64.tar.gz": "169cc8d36d5d94d5eaf121297d6be6ef407dc2c3fc5e776f2c6915cb94f9dc24"
+      }
+    },
+    {
+      "id": "oma-v4-b06-desktop-visibility",
+      "task": "oma-v4-b06-desktop-visibility",
+      "workdir": "/home/omarchy/elephant",
+      "repository": "https://github.com/abenz1267/elephant",
+      "fixture_sha": "d30652147d8e16ebc849b779b8ef495a894b0dd4",
+      "fix_shas": [
+        "e7dcb0ee77203285dc237317191c166eebf3d57f"
+      ],
+      "upstream_commits": [
+        {
+          "sha": "e7dcb0ee77203285dc237317191c166eebf3d57f",
+          "url": "https://github.com/abenz1267/elephant/commit/e7dcb0ee77203285dc237317191c166eebf3d57f",
+          "subject": "fix(desktopapplications): split XDG_CURRENT_DESKTOP by colon for Ubuntu support (#234)"
+        }
+      ],
+      "pull_requests": [
+        {
+          "number": 234,
+          "url": "https://github.com/abenz1267/elephant/pull/234",
+          "title": "fix(desktopapplications): split XDG_CURRENT_DESKTOP by colon for Ubuntu support"
+        }
+      ],
+      "fix_files": [
+        {
+          "path": "internal/providers/desktopapplications/parser.go",
+          "insertions": 2,
+          "deletions": 2
+        },
+        {
+          "path": "internal/providers/desktopapplications/query.go",
+          "insertions": 11,
+          "deletions": 2
+        },
+        {
+          "path": "internal/providers/desktopapplications/setup.go",
+          "insertions": 7,
+          "deletions": 5
+        }
+      ],
+      "fixture_git_tree": "149efedbf4af8f05e770ab8fe9e53cd3ceb4e4ba",
+      "fixture_file_count": 316,
+      "fixture_loc": 573429,
+      "core_implementation_loc": 17014,
+      "implementation_notes": "A composite XDG session identity affects index validation, result filtering and workspace integration. Tests cover two branded sessions and a single desktop, including both named and nameless entries. Compositor command stand-ins report distinct workspaces. A compiled daemon and client also query the desktop provider over its Unix socket.",
+      "test_count": 7,
+      "test_counts": {
+        "provider_behavior_per_session": 2,
+        "sessions": 3,
+        "daemon_query_scenario": 1
+      },
+      "mutations": {
+        "first-desktop-only": {
+          "change": "Use just the first token of the session list in matching and integration.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b06-desktop-visibility/first-desktop-only.patch",
+          "sha256": "95b56117b58bc0cd896cda920a0afb75bcb4e858e7bb1033d24cff94bcab53f0"
+        },
+        "integration-unsplit": {
+          "change": "Fix visibility but detect the compositor using the unsplit value.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b06-desktop-visibility/integration-unsplit.patch",
+          "sha256": "f3a0adf64176e63882c59c7965a316ea69431292e6ff72ac1c2dfe7e599121eb"
+        },
+        "query-only": {
+          "change": "Split desktop lists for results but validate desktop files against the entire string.",
+          "patch": "manifests/shard_b_evidence/mutations/oma-v4-b06-desktop-visibility/query-only.patch",
+          "sha256": "1bd062ed979b62f1c5f4b145b0d2cb4661434a7285cd264dd33fbc7e9b1ede7d"
+        }
+      },
+      "runs": [
+        {
+          "mode": "baseline",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-baseline-1.log",
+          "log_sha256": "08c8375bc00f001c0a284fb5cf2003d4f6ecf13baeb62b979eaab4561b63487c"
+        },
+        {
+          "mode": "baseline",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-baseline-2.log",
+          "log_sha256": "72497d0fc676ad0d9f103f9d7aaa6dba522f6a473df5ab0dc293efa157f5b6c6"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 1,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-oracle-1.log",
+          "log_sha256": "6cd3f5fbe08898d828d93aeb551be0198def7e72b489ffb517a82dd9aca86b9f"
+        },
+        {
+          "mode": "oracle",
+          "repetition": 2,
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "test_sh_exit": 0,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-oracle-2.log",
+          "log_sha256": "2ad4f3ba8e876710a95e7c7e7ac460b1418e65b3fd307c4ef71753d115b0cd9d"
+        },
+        {
+          "mode": "first-desktop-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-first-desktop-only-1.log",
+          "log_sha256": "443c9a13f6b0c68af3cab042534a4e161dd64cd450df47e90be772ca0a9bb9ed"
+        },
+        {
+          "mode": "first-desktop-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-first-desktop-only-2.log",
+          "log_sha256": "ddf32d83c126aac248c9f841c381f0c6c6e7bb95323cf8ba97284dec794d8f4e"
+        },
+        {
+          "mode": "integration-unsplit",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-integration-unsplit-1.log",
+          "log_sha256": "af689fabb2af581888b61ddc594c30a0b64249e2b80b902ced01493c31615d22"
+        },
+        {
+          "mode": "integration-unsplit",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-integration-unsplit-2.log",
+          "log_sha256": "14ac0b4e5902e29f453a744896d2735feb5dc386ab1dc34b980104530bf15b04"
+        },
+        {
+          "mode": "query-only",
+          "repetition": 1,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-query-only-1.log",
+          "log_sha256": "40a42db5a69eb89d59831b961bf012298d29f37ffa780d0ec513e7ecf0932809"
+        },
+        {
+          "mode": "query-only",
+          "repetition": 2,
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "test_sh_exit": 1,
+          "log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-query-only-2.log",
+          "log_sha256": "1cb7fbd44dd634472893d1f9ed701362cc73e761d0fbd244d5563ae7257de3cf"
+        }
+      ],
+      "base_image": "node:24@sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0",
+      "image_id": "sha256:f3c9e4ccf6424698328b62618f8e17f4320d6a34217f39407e87e015b83c4007",
+      "offline_build_seconds": 132,
+      "build_log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-build.log",
+      "build_log_sha256": "e24263d3d584b718cb037c79f4eb9161b9d761782fb63f078c5ddbd658355b14",
+      "fixture_identity_log": "manifests/shard_b_evidence/oma-v4-b06-desktop-visibility-identity.log",
+      "fixture_identity_log_sha256": "ff6e1da04bb1055b4bfbb5aff7753be09b9080b8a7de576be0f6d3855244a97f",
+      "package_sha256": "2e108099e0cece46f846ba57eba388cd30d6c307305bbb6652c0764cbb0c16eb",
+      "dependency_files_sha256": {
+        "vendor.tar.gz": "9d2865fd52be9bf5f8207a57aa77ff1cc7a33fd317d506da50dcb8ac2f1f0284",
+        "go-linux-amd64.tar.gz": "169cc8d36d5d94d5eaf121297d6be6ef407dc2c3fc5e776f2c6915cb94f9dc24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"plugins":{"clock":{"assets":["themes/dark.txt","old.txt"],"loopback_tcp":[8123,10921]},"notes":{"assets":["private.txt"],"loopback_tcp":[9100]}}}

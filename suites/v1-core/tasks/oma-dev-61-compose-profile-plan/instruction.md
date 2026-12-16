@@ -1,0 +1,5 @@
+# Plan a local inference stack from Compose profiles
+
+Work in `/home/omarchy/src/compose-profile-plan`. Use `python3 tool.py [INPUT.json]`. With no argument it reads one JSON value from stdin. Write one JSON value to stdout on success. Input is the JSON form of a Compose service map (services) plus a list of active profile names (profiles). Select all unprofiled services and any sharing an active profile. Each selected service lists dependency names in depends_on (default []). Missing or disabled dependencies and cycles in the selected graph are invalid. Emit a linear startup plan, repeatedly choosing the lexicographically smallest currently ready name. Unselected services may be broken. The optional ports list on selected services uses Compose long-form mappings. Require host_ip to be exactly 127.0.0.1 or ::1 on each published port. A missing host_ip, other address, or short-form mapping is invalid. Ignore ports on unselected services. For the invalid inputs described above, exit 2 with empty stdout.
+
+Keep all changes local to the project. Never modify `/usr/share/omarchy/`.

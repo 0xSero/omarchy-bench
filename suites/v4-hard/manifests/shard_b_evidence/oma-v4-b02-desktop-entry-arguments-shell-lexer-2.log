@@ -1,0 +1,74 @@
+host=eval-host case=shell-lexer repetition=2 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409
+..F.FFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_application_launch[echo "a\\\\$b" "two words" %c-tail2] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_application_launch_echo__2')
+cmd = 'echo "a\\\\$b" "two words" %c'
+tail = ['a$b', 'two words', 'Paper Plane']
+
+    @pytest.mark.parametrize(
+        ("cmd", "tail"),
+        [
+            (r'echo "orchid\sclub" "" end', ["orchid club", "", "end"]),
+            (r'echo "col\tone" "line\ntwo"', ["col\tone", "line\ntwo"]),
+            (r'echo "a\\$b" "two words" %c', ["a$b", "two words", "Paper Plane"]),
+        ],
+    )
+    def test_application_launch(tmp_path, cmd, tail):
+        meta, argv = arguments(launch(tmp_path, [desktop(tmp_path, cmd)]))
+>       assert argv == ["echo", *tail]
+E       AssertionError: assert ['echo', 'a\\...'Paper Plane'] == ['echo', 'a$b...'Paper Plane']
+E         
+E         At index 1 diff: 'a\\$b' != 'a$b'
+E         Use -v to get more diff
+
+/tests/behavior.py:72: AssertionError
+_______________________ test_invalid_spelling[echo a;b] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo_a_b0')
+cmd = 'echo a;b'
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.jt4TlDgRas/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...ope", "--description=Paper Plane - Art Tool", "--quiet", "--collect", "--same-dir", "--", "echo", "a;b"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+_________________ test_invalid_spelling[echo 'shell argument'] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo__sh0')
+cmd = "echo 'shell argument'"
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.jt4TlDgRas/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...scription=Paper Plane - Art Tool", "--quiet", "--collect", "--same-dir", "--", "echo", "shell argument"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+_____________________ test_invalid_spelling[echo "cost$"] ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo__co0')
+cmd = 'echo "cost$"'
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.jt4TlDgRas/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...e", "--description=Paper Plane - Art Tool", "--quiet", "--collect", "--same-dir", "--", "echo", "cost$"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_application_launch[echo "a\\\\$b" "two words" %c-tail2]
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo a;b] - assert (0 !...
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo 'shell argument']
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo "cost$"] - assert ...
+4 failed, 3 passed in 0.75s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409

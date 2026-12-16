@@ -1,0 +1,20 @@
+--- a/supervisor.py
++++ b/supervisor.py
+@@ -19,7 +19,7 @@
+ 
+ 
+ def start(theme):
+-    worker = subprocess.Popen([WORKER, theme], stdout=subprocess.PIPE, start_new_session=True)
++    worker = subprocess.Popen([WORKER, theme], stdout=subprocess.PIPE)
+     poller.register(worker.stdout, selectors.EVENT_READ, worker)
+     buffers[worker.stdout] = b""
+     return worker
+@@ -29,7 +29,7 @@
+     if worker is None:
+         return
+     try:
+-        os.killpg(worker.pid, signal.SIGKILL)
++        worker.kill()
+     except ProcessLookupError:
+         pass
+     worker.wait()

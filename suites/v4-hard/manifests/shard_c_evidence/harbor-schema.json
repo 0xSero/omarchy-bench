@@ -1,0 +1,41 @@
+{
+  "version": "0.18.0",
+  "tasks": {
+    "oma-v4-c01-initramfs-unit-graph": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    },
+    "oma-v4-c02-yay-repository-priority": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    },
+    "oma-v4-c03-fzf-highlight-order": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    },
+    "oma-v4-c04-relocatable-fstab": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    },
+    "oma-v4-c05-snapshot-hook-state": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    },
+    "oma-v4-c06-initramfs-package-hooks": {
+      "schema": "1.3",
+      "agent": "omarchy",
+      "verifier": "root",
+      "network": "no-network"
+    }
+  }
+}

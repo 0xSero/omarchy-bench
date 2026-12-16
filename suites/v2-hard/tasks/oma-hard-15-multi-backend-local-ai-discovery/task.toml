@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-hard-15-multi-backend-local-ai-discovery"
+description = "The panel misses running inference services"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-marketplace", "multi-backend-local-ai-discovery"]
+
+[metadata]
+category = "security-marketplace"
+difficulty = "hard"
+source_ref = "https://github.com/nixfred/infomarchy/issues/53"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

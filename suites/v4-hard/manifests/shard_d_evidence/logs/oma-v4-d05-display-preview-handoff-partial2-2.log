@@ -1,0 +1,13 @@
+RUN_VERIFIER
+qml: MODEL_PASS offscreen QML runtime
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.VSxGXbriiC/project/shell.qml"
+  INFO: Shell ID: "35c5d2f71c781f8bcaa3f0749a7a94d5" Path ID "35c5d2f71c781f8bcaa3f0749a7a94d5"
+  INFO: Crash handling disabled.
+  INFO: Saving logs to "/tmp/tmp.VSxGXbriiC/runtime/quickshell/by-id/41uajspt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  WARN quickshell.io.socket: Socket error for Socket(0x7ce8e8c003c0) QLocalSocket::ServerNotFoundError
+  INFO: Configuration Loaded
+ ERROR qml: Error: stale confirmation
+RESULT exit=1 reward=0

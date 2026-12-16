@@ -1,0 +1,52 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 459B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 52.73MB 0.1s done
+#4 DONE 0.2s
+
+#5 [1/7] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.3s done
+#5 DONE 0.3s
+
+#6 [6/7] RUN chown omarchy:omarchy .
+#6 CACHED
+
+#7 [2/7] COPY node.gz /tmp/
+#7 CACHED
+
+#8 [3/7] COPY node.LICENSE /usr/local/share/licenses/node/LICENSE
+#8 CACHED
+
+#9 [4/7] RUN gzip -dc /tmp/node.gz > /usr/local/bin/node && chmod 755 /usr/local/bin/node && rm /tmp/node.gz && node --version
+#9 CACHED
+
+#10 [5/7] WORKDIR /home/omarchy/project
+#10 CACHED
+
+#11 [7/7] COPY --chown=omarchy:omarchy repo/ ./
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:8beb0ca2bb9ef3f112ae16e8dd260fca60ff0a7c61d4c171015b891522bc0232 0.1s done
+#12 exporting config sha256:da158c9e517ade6cfb66feab36c7e8c1a0a9f8a871a79985c3852eb4e1782bc7
+#12 exporting config sha256:da158c9e517ade6cfb66feab36c7e8c1a0a9f8a871a79985c3852eb4e1782bc7 0.1s done
+#12 exporting attestation manifest sha256:4156d041a5754a9751fc3a8201ab16f798d419e05f0e1ef9f35d711c2803f535
+#12 exporting attestation manifest sha256:4156d041a5754a9751fc3a8201ab16f798d419e05f0e1ef9f35d711c2803f535 0.2s done
+#12 exporting manifest list sha256:44a9acff2c14b6e3da76571b5a257dad3fb0e468837595937ef754f172fdc01d
+#12 exporting manifest list sha256:44a9acff2c14b6e3da76571b5a257dad3fb0e468837595937ef754f172fdc01d 0.1s done
+#12 naming to docker.io/library/oma-v4-d05-display-preview-handoff:latest
+#12 naming to docker.io/library/oma-v4-d05-display-preview-handoff:latest 0.0s done
+#12 unpacking to docker.io/library/oma-v4-d05-display-preview-handoff:latest 0.0s done
+#12 DONE 0.7s

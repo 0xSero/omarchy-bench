@@ -1,0 +1,87 @@
+SETUP_OK
+PASS yay -Ss --topdown staging extra overlay
+PASS yay -Ss --bottomup staging extra overlay
+PASS yay -Ss --topdown extra overlay staging
+PASS yay -Ss --bottomup extra overlay staging
+=== RUN   TestMixedScoreHistory
+--- PASS: TestMixedScoreHistory (0.00s)
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== PAUSE TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== RUN   TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+=== PAUSE TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources
+=== RUN   TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== PAUSE TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== CONT  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== NAME  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+    metric_test.go:25: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:25
+        	Error:      	Max difference between 45 and 1 allowed is 0.1, but difference was 44
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+=== CONT  TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== NAME  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+    metric_test.go:26: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:26
+        	Error:      	Max difference between 31.6 and 0.7037037037037036 allowed is 0.1, but difference was 30.8962962962963
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+    metric_test.go:27: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:27
+        	Error:      	Max difference between 18.3 and 0.4074074074074074 allowed is 0.1, but difference was 17.892592592592592
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+--- PASS: TestSourceQueryBuilderSamePkgNameAcrossRepos (0.00s)
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+=== NAME  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+    metric_test.go:28: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:28
+        	Error:      	Max difference between 5 and 0.1111111111111111 allowed is 0.1, but difference was 4.888888888888889
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+--- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources (0.00s)
+    --- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown (0.00s)
+    --- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup (0.00s)
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+=== NAME  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+    metric_test.go:40: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:40
+        	Error:      	Max difference between 45 and 1 allowed is 0.1, but difference was 44
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+    metric_test.go:41: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:41
+        	Error:      	Max difference between 31.6 and 0.7037037037037036 allowed is 0.1, but difference was 30.8962962962963
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+    metric_test.go:42: 
+        	Error Trace:	/home/omarchy/yay/pkg/query/metric_test.go:42
+        	Error:      	Max difference between 18.3 and 0.4074074074074074 allowed is 0.1, but difference was 17.892592592592592
+        	Test:       	TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+--- FAIL: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed (0.00s)
+    --- FAIL: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib) (0.00s)
+    --- FAIL: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur) (0.00s)
+=== CONT  TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+--- PASS: TestSeparateSourceScore_ExactMatchKeepsRepoOrder (0.00s)
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+--- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first (0.00s)
+FAIL
+FAIL	github.com/Jguer/yay/v13/pkg/query	0.003s
+FAIL
+VERIFIER_EXIT=1 REWARD=0

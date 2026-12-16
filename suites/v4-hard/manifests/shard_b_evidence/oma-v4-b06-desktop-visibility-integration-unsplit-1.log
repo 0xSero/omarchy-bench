@@ -1,0 +1,14 @@
+host=eval-host case=integration-unsplit repetition=1 image=sha256:f3c9e4ccf6424698328b62618f8e17f4320d6a34217f39407e87e015b83c4007
+=== RUN   TestSessionIndexAndSearch
+    session_behavior_test.go:48: no workspace integration for Hyprland
+--- FAIL: TestSessionIndexAndSearch (0.00s)
+=== RUN   TestSessionValidation
+2026/12/09 18:32:35 INFO desktopapplications files=9 time=336.738µs
+2026/12/09 18:32:35 INFO desktopapplications watcher_dirs=2
+2026/12/09 18:32:35 INFO desktopapplications watcher=started
+2026/12/09 18:32:35 INFO desktopapplications "desktop files"=9 time=576.805µs
+--- PASS: TestSessionValidation (0.00s)
+FAIL
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:f3c9e4ccf6424698328b62618f8e17f4320d6a34217f39407e87e015b83c4007

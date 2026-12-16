@@ -1,0 +1,42 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - weather keeps geo.omarchy.org country code
+ok - weather upper-cases stored ISO country codes
+ok - weather ignores non-ISO country strings in weather.json
+ok - weather reads missing country as empty
+ok - weather reads missing location file as empty country
+ok - weather preserves ISO country_code from Open-Meteo geocoding results
+ok - weather preserves country when committing a geocoding suggestion
+ok - weather commits bare typed location with empty country
+ok - auto-detected NL stays metric on en_US when wttr.in is down
+ok - pinned AU stays metric on en_US when wttr.in is down
+ok - pinned US stays imperial on nl_NL when wttr.in is down
+ok - Liberia ISO code LR reads imperial
+ok - Myanmar ISO code MM reads imperial
+ok - weather prefers LC_MEASUREMENT over LANG
+ok - weather lets LC_ALL override LC_MEASUREMENT
+ok - weather falls back to system locale when LC_ALL and LC_MEASUREMENT are unset
+ok - legacy location without country stays metric under LC_MEASUREMENT=nl_NL.UTF-8 when wttr.in is down
+ok - LC_ALL=en_US.UTF-8 overrides LC_MEASUREMENT when no country is known
+ok - wttr.in full country name overrides en_US when geo.omarchy.org failed
+ok - wttr.in US country name overrides nl_NL
+ok - explicit metric unit overrides country and locale
+ok - explicit imperial unit overrides country and locale
+ok - non-English US territory locale reads imperial when no country is known
+ok - weather location stores upper-cased country code with coordinates
+ok - weather location keeps backward-compatible JSON without --country
+ok - weather location stores country code for bare name
+ok - weather location rejects non-ISO country name
+ok - weather location rejects unknown flags
+ok - weather location rejects an empty name even when coordinates follow
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.bPaHcrrS4u/panel/shell.qml"
+  INFO: Shell ID: "3ea6e03530ed3b4fa32fa7558426cecb" Path ID "3ea6e03530ed3b4fa32fa7558426cecb"
+  INFO: Saving logs to "/tmp/tmp.bPaHcrrS4u/run/quickshell/by-id/s169jspt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  WARN quickshell.network.networkmanager: Could not connect to DBus. NetworkManager backend will not work.
+ ERROR quickshell.network: Network will not work. Could not find an available backend.
+  INFO: Configuration Loaded
+ DEBUG qml: CASE_FAILED stale report °F
+not ok - weather panel displayed the wrong unit
+TEST_EXIT=1 REWARD=0

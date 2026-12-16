@@ -1,0 +1,7 @@
+{
+  "Replace": {
+    "/home/omarchy/yay/pkg/query/metric_test.go": "/tests/metric_test.go",
+    "/home/omarchy/yay/pkg/query/query_builder_test.go": "/tests/query_builder_test.go",
+    "/home/omarchy/yay/pkg/query/cache_order_test.go": "/tests/cache_order_test.go"
+  }
+}

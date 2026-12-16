@@ -1,0 +1,135 @@
+SETUP_OK
+1..7
+not ok 1 add_systemd_unit follows BindsTo and its transitive dependencies
+# (from function `__assert_stream' in file /opt/bats/bats-assert/src/assert_output.bash, line 244,
+#  from function `assert_output' in file /opt/bats/bats-assert/src/assert_output.bash, line 125,
+#  in test file /tests/upstream.bats, line 38)
+#   `assert_output $'main.service\nbound.service\nrequired.socket'' failed
+#
+# -- output differs --
+# expected (3 lines):
+#   main.service
+#   bound.service
+#   required.socket
+# actual (1 lines):
+#   main.service
+# --
+#
+not ok 2 add_systemd_unit skips device and specifier dependencies
+# (from function `__assert_stream' in file /opt/bats/bats-assert/src/assert_output.bash, line 244,
+#  from function `assert_output' in file /opt/bats/bats-assert/src/assert_output.bash, line 125,
+#  in test file /tests/upstream.bats, line 52)
+#   `assert_output $'main@.service\nbound.service\nrequired.socket'' failed
+#
+# -- output differs --
+# expected (3 lines):
+#   main@.service
+#   bound.service
+#   required.socket
+# actual (2 lines):
+#   main@.service
+#   required.socket
+# --
+#
+not ok 3 add_systemd_unit stops dependency cycles and retains sibling dependencies
+# (from function `__assert_stream' in file /opt/bats/bats-assert/src/assert_output.bash, line 244,
+#  from function `assert_output' in file /opt/bats/bats-assert/src/assert_output.bash, line 125,
+#  in test file /tests/upstream.bats, line 63)
+#   `assert_output $'main.service\nbound.service\nsibling.socket'' failed
+#
+# -- output differs --
+# expected (3 lines):
+#   main.service
+#   bound.service
+#   sibling.socket
+# actual (1 lines):
+#   main.service
+# --
+#
+not ok 4 add_systemd_unit scans dependencies again on independent calls
+# (from function `assert_equal' in file /opt/bats/bats-assert/src/assert_equal.bash, line 40,
+#  in test file /tests/upstream.bats, line 72)
+#   `assert_equal "$(< "$BATS_TEST_TMPDIR/first")" $'main.service\nbound.service'' failed
+#
+# -- values do not equal --
+# expected (2 lines):
+#   main.service
+#   bound.service
+# actual (1 lines):
+#   main.service
+# --
+#
+not ok 5 add_systemd_unit follows OnFailure, OnSuccess and .requires dependencies
+# (from function `__assert_stream' in file /opt/bats/bats-assert/src/assert_output.bash, line 244,
+#  from function `assert_output' in file /opt/bats/bats-assert/src/assert_output.bash, line 125,
+#  in test file /tests/upstream.bats, line 86)
+#   `assert_output $'main.service\nfailed.service\nsucceeded.service\nrequired.service'' failed
+#
+# -- output differs --
+# expected (4 lines):
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+# actual (37 lines):
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   main.service
+#   failed.service
+#   succeeded.service
+#   required.service
+#   install/systemd: line 10: type: maximum function nesting level exceeded (32)
+# --
+#
+ok 6 add_systemd_unit does not pull in Wants dependencies
+not ok 7 an error-handler loop keeps sibling executables and concrete sockets
+# (from function `__assert_stream' in file /opt/bats/bats-assert/src/assert_output.bash, line 244,
+#  from function `assert_output' in file /opt/bats/bats-assert/src/assert_output.bash, line 125,
+#  in test file /tests/mixed.bats, line 39)
+#   `assert_output $'start.service\nstage.socket\nrecover.service\ndone.service\nbinary /bin/echo'' failed
+#
+# -- output differs --
+# expected (5 lines):
+#   start.service
+#   stage.socket
+#   recover.service
+#   done.service
+#   binary /bin/echo
+# actual (4 lines):
+#   start.service
+#   recover.service
+#   done.service
+#   binary /bin/echo
+# --
+#
+VERIFIER_EXIT=1 REWARD=0

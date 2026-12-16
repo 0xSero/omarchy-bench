@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-38-sysctl-provenance"
+description = "Trace effective sysctl assignments through directory overrides and masks."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "sysctl-provenance"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "hard"
+source_ref = "Omarchy 4.6 scenario: offline kernel policy precedence audit"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

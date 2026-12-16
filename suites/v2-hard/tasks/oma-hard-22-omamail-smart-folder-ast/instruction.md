@@ -1,0 +1,8 @@
+# Smart folder results lag behind the inbox
+A saved folder loses dated messages when the sender is encoded, and moving messages from new to cur produces stale results. Saving two attachments with the same display name also loses one. Repair the offline Maildir service used by the folder editor.
+
+`python mail.py search MAILDIR CACHE QUERY` prints a sorted JSON array of POSIX paths relative to MAILDIR, scanning regular files directly under new/ and cur/. Explicit boolean operators are case-insensitive, with NOT binding tighter than AND, then OR. Parentheses group expressions. Bare words and quoted phrases match casefolded subject or plain-text body substrings. from: matches a sender substring (including quoted strings); has:attachment checks for a named attachment; before:/after: are strict comparisons against the message's UTC calendar date (YYYY-MM-DD). Decode MIME text, transfer encodings and RFC2047 headers. Invalid expressions exit nonzero. Refresh changed files, remove vanished entries and reuse unchanged parsed messages across processes without reopening message files whose inode, size, mtime and ctime are unchanged.
+
+`python mail.py export MESSAGE DEST` prints a JSON array of saved basenames in MIME order. Treat slash and backslash as directory separators, ignore directory components, substitute attachment for an empty or dot basename, and suffix collisions as stem-2.ext, stem-3.ext, etc. Preserve existing files and decoded attachment bytes.
+
+The plugin checkout is at `/home/omarchy/omamail-smart-folder-ast`. Preserve the existing public interfaces, passing unit tests, and packaged files under `/usr/share/omarchy/`. Run the project offline.

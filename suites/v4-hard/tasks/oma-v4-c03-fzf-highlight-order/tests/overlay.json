@@ -1,0 +1,6 @@
+{
+  "Replace": {
+    "/home/omarchy/fzf/src/algo/algo_test.go": "/tests/algo_test.go",
+    "/home/omarchy/fzf/src/algo/stable_test.go": "/tests/stable_test.go"
+  }
+}

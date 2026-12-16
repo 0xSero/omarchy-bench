@@ -1,0 +1,75 @@
+RUN_VERIFIER
+Passed: device selection, fine scroll steps, stale-read rejection, debounce ordering, timeout recovery, and IPC configuration.
+qml: BENCH_PASS installed panel parser on mixed HID lists
+{"devices": [{"id": "apple", "label": "Apple", "names": ["apple-inc.-magic-trackpad", "apple-inc.-magic-trackpad-1", "apple-mtp-multi-touch"], "settings": {"enabled": true, "sensitivity": 0.1, "scroll_factor": 0.2, "natural_scroll": false, "tap_to_click": true, "clickfinger_behavior": true, "disable_while_typing": true, "accel_profile": "adaptive", "scroll_scale": 1}, "connected": true}, {"id": "dell", "label": "Dell", "names": ["ven_06cb:00-06cb:d01d-touchpad"], "settings": {"enabled": true, "sensitivity": 0.3, "scroll_factor": 0.2, "natural_scroll": false, "tap_to_click": true, "clickfinger_behavior": true, "disable_while_typing": true, "accel_profile": "adaptive", "scroll_scale": 1}, "connected": false}]}
+RESULT exit=1 reward=0
+----------------------------------------------------------------------
+Ran 2 tests in 2.193s
+
+OK
+======================================================================
+FAIL: test_configured_group_new_interface_applies_before_rules_are_marked_current (test_trackpads.TrackpadTests.test_configured_group_new_interface_applies_before_rules_are_marked_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 113, in test_configured_group_new_interface_applies_before_rules_are_marked_current
+    self.assertTrue(any(call.args[0] == 'eval' and name in call.args[1]
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        for call in run.call_args_list))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_damaged_rules_and_new_interface_reapply_all_groups_once (test_trackpads.TrackpadTests.test_damaged_rules_and_new_interface_reapply_all_groups_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 209, in test_damaged_rules_and_new_interface_reapply_all_groups_once
+    self.assertEqual(len(applied), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_legacy_curve_refresh_succeeds_first_time (test_trackpads.TrackpadTests.test_legacy_curve_refresh_succeeds_first_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 200, in test_legacy_curve_refresh_succeeds_first_time
+    self.assertEqual(sum(call.args[0] == 'eval' for call in run.call_args_list), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_new_interface_refresh_failure_retries_from_authoritative_json (test_trackpads.TrackpadTests.test_new_interface_refresh_failure_retries_from_authoritative_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 136, in test_new_interface_refresh_failure_retries_from_authoritative_json
+    with self.assertRaises((OSError, RuntimeError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'OSError'>, <class 'RuntimeError'>) not raised
+
+======================================================================
+FAIL: test_new_interface_refresh_leaves_unrelated_groups_out_of_live_apply (test_trackpads.TrackpadTests.test_new_interface_refresh_leaves_unrelated_groups_out_of_live_apply)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 148, in test_new_interface_refresh_leaves_unrelated_groups_out_of_live_apply
+    self.assertEqual(len(applied), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_refresh_json_write_failure_leaves_rules_and_runtime_untouched (test_trackpads.TrackpadTests.test_refresh_json_write_failure_leaves_rules_and_runtime_untouched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.HxCXA4A8Do/project/test_trackpads.py", line 229, in test_refresh_json_write_failure_leaves_rules_and_runtime_untouched
+    self.assertEqual((m.STATE.read_bytes(), m.GENERATED.read_bytes()), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (b'{\[1800 chars] })\nhl.device({ name = "apple-mtp-multi-touch[195 chars]d\n') != (b'{\[1800 chars] })\nend\n')
+
+First differing element 1:
+b'do [789 chars] })\nhl.device({ name = "apple-mtp-multi-touch[194 chars]nd\n'
+b'do [789 chars] })\nend\n'
+
+Diff is 2318 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 48 tests in 7.110s
+
+FAILED (failures=6)

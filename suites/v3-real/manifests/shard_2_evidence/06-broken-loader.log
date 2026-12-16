@@ -1,0 +1,110 @@
+..........F                                                              [100%]
+=================================== FAILURES ===================================
+__________________________ test_bubblewrap_execution ___________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_bubblewrap_execution0/store')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_bubblewrap_execution0')
+
+    def test_bubblewrap_execution(store, tmp_path):
+        out = compile_bundle(store, overlays=("restrict",))
+        proc, argv = check_wrapper(out, tmp_path)
+        if proc.returncode == 0:
+            assert "isolated-plugin-ok" in proc.stdout
+        else:
+            assert "Creating new namespace failed: Operation not permitted" in proc.stdout, proc.stdout
+        print("real bwrap:", proc.stdout.strip())
+>       projected_filesystem(argv, tmp_path / "projection", out)
+
+/tests/test_policy.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['/usr/sbin/bwrap', '--unshare-net', '--unshare-ipc', '--unshare-pid', '--unshare-uts', '--die-with-parent', ...]
+root = PosixPath('/tmp/pytest-of-root/pytest-0/test_bubblewrap_execution0/projection')
+bundle = PosixPath('/tmp/pytest-of-root/pytest-0/test_bubblewrap_execution0/session %i bundle')
+
+    def projected_filesystem(argv, root, bundle):
+        # Rebuild the declared subset using real files and an unprivileged chroot
+        # process. Reject unknown options, other bind roots and additional mounts.
+        options = iter(argv[1:])
+        flags, mounts, links, variables = set(), {}, {}, {}
+        tmpfs = cwd = None
+        help_text = run(["/usr/sbin/bwrap", "--help"], check=True).stdout
+        for option in options:
+            if option == "--":
+                break
+            assert option in help_text
+            if option in {"--unshare-net","--unshare-pid","--unshare-ipc","--unshare-uts",
+                          "--new-session","--die-with-parent","--clearenv"}:
+                flags.add(option)
+            elif option == "--ro-bind":
+                src, dst = next(options), next(options)
+                assert dst not in mounts
+                mounts[dst] = Path(src)
+            elif option == "--symlink":
+                src, dst = next(options), next(options)
+                assert dst not in links
+                links[dst] = src
+            elif option == "--setenv":
+                key, value = next(options), next(options)
+                variables[key] = value
+            elif option == "--chdir":
+                cwd = next(options)
+            elif option == "--tmpfs":
+                tmpfs = next(options)
+            else:
+                pytest.fail("unexpected sandbox option " + option)
+        entry = list(options)
+        assert {"--unshare-net","--clearenv","--unshare-pid"} <= flags
+        assert mounts == {"/usr": Path("/usr"), "/plugin": bundle / "payload"}
+        assert set(links) == {"/lib","/lib64","/bin"}
+        assert (tmpfs,cwd,variables) == ("/tmp","/plugin",{"HOME":"/tmp","PATH":"/usr/bin"})
+        assert entry == ["/usr/bin/bash","/plugin/main.sh"]
+        root.mkdir(mode=0o755)
+        # Copy only the shell and its loader/dependencies from the declared /usr mount.
+        libs = run(["ldd", mounts["/usr"] / "bin/bash"], check=True).stdout
+        for real in {Path(p).resolve() for p in re.findall(r"(/[^ ()\n]+)", libs)} | {Path("/usr/bin/bash")}:
+            target = root / "usr" / real.relative_to(mounts["/usr"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(real, target)
+        # The loader searches SONAMEs, whose source entries can be symlinks.
+        for name in re.findall(r"(/[^ ()\n]+)", libs):
+            path = Path(name)
+            alias = root / "usr/lib" / path.name
+            dest = path.resolve().name
+            if not alias.exists() and alias.name != dest:
+                alias.symlink_to(dest)
+        system_alias = mounts["/usr"] / "lib64"
+        if system_alias.is_symlink():
+            (root / "usr/lib64").symlink_to(os.readlink(system_alias))
+        # Resolve the selected loader against the real /usr bind as well. A name
+        # such as usr/lib64 is valid when the distribution supplies that alias.
+        loader_dir = Path("/") / links["/lib64"]
+>       assert loader_dir.is_relative_to("/usr") and (loader_dir / "ld-linux-x86-64.so.2").is_file(), loader_dir
+E       AssertionError: PosixPath('/usr/lib32')
+E       assert (True and False)
+E        +  where True = is_relative_to('/usr')
+E        +    where is_relative_to = PosixPath('/usr/lib32').is_relative_to
+E        +  and   False = is_file()
+E        +    where is_file = (PosixPath('/usr/lib32') / 'ld-linux-x86-64.so.2').is_file
+
+/tests/test_policy.py:180: AssertionError
+----------------------------- Captured stdout call -----------------------------
+real bwrap: bwrap: Creating new namespace failed: Operation not permitted
+==================================== PASSES ====================================
+________________________________ test_user_unit ________________________________
+----------------------------- Captured stdout call -----------------------------
+systemd-analyze --user verify, parsed command: "/tmp/pytest-of-root/pytest-0/test_user_unit0/session %i bundle/run-plugin"
+_______________________ test_firewall[overlays0-ports0] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123, 10921]
+_______________________ test_firewall[overlays1-ports1] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays2-ports2] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays3-ports3] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop []
+1 failed, 10 passed in 1.12s
+verifier_rc=1 reward=0

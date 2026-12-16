@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+The desktop sync operator needs a passwordless restart of only the system service `desk-index.service`. Replace staged `policy/desk-index` with a minimal standalone sudoers fragment, mode 0440. Use a single direct rule for user `omarchy` on ALL hosts, as user `root`, NOPASSWD, and the exact absolute command `/usr/bin/systemctl restart desk-index.service`. Do not grant other arguments, commands, groups, environment privileges, aliases or includes. Stage only this fragment, leaving the machine's live sudoers alone.

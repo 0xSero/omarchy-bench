@@ -1,0 +1,8 @@
+native-path: BAT0
+  power supply:         yes
+  state:                discharging
+  energy:               20 Wh
+  energy-full:          30 Wh
+  energy-full-design:   35 Wh
+  energy-rate:          4.5 W
+  percentage:           67%

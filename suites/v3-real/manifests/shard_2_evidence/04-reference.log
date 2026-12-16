@@ -1,0 +1,23 @@
+Shibumi baseline error: Quickshell package identity drift: expected quickshell 0.3.2.r7.g2b4501a-15, got quickshell 0.3.2-1
+........                                                                 [100%]
+==================================== PASSES ====================================
+_________________________ test_qml_coverage[upstream] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: fullscreen input regression passed
+_________________________ test_qml_coverage[monitors] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed monitors
+_________________________ test_qml_coverage[rounding] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed rounding
+_________________________ test_qml_coverage[workspace] _________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed workspace
+__________________________ test_qml_coverage[special] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed special
+_____________________ test_per_output_bindings_and_events ______________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: bound mask and events passed
+8 passed in 0.71s
+verifier_rc=0 reward=1

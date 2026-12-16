@@ -1,0 +1,24 @@
+schema_version = "1.3"
+
+[task]
+name = "omarchy46/oma-hard-02-shell-json-feedback-loop"
+description = "Fractional scaling sends the bar into a rewrite loop"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "plugin-runtime"]
+
+[metadata]
+category = "plugin-runtime"
+difficulty = "hard"
+source_ref = "https://github.com/HANCORE-linux/Shibumi-Shell/issues/122"
+related_issues = []
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 300.0
+os = "linux"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 180.0

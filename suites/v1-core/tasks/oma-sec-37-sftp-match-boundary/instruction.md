@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Edit staged `ssh/sshd_config` to confine only user `dropbox` to `internal-sftp`, disable all forwarding for that user and disallow its PTY. Keep the existing internal SFTP subsystem, global public-key-only authentication and port 2222. An ordinary user such as `omarchy` must retain an unrestricted command, allowed PTY and TCP forwarding. The policy must hold regardless of client address. Validate offline without starting sshd or editing live configuration.

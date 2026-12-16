@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 8 items
+
+../../tests/test_outputs.py ........                                     [100%]
+
+=============================== warnings summary ===============================
+../../usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:487
+  /usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-jmbp0bd8'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../../tests/test_outputs.py::test_packaged_omarchy_integrity
+PASSED ../../tests/test_outputs.py::test_timeline_and_remediation
+PASSED ../../tests/test_outputs.py::test_refuse_partial_cleanup
+PASSED ../../tests/test_outputs.py::test_bundled_capture
+PASSED ../../tests/test_outputs.py::test_ambiguous_evidence_is_transactional
+PASSED ../../tests/test_outputs.py::test_interleaved_evidence_with_unrelated_actors
+PASSED ../../tests/test_outputs.py::test_shuffled_capture_and_redaction
+PASSED ../../tests/test_outputs.py::test_packaged_omarchy_integrity_after_requests
+========================= 8 passed, 1 warning in 1.57s =========================
+REWARD=1

@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-54-alpm-hook-quarantine"
+description = "Disable an unapproved transaction hook while retaining its evidence and vendor defaults."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "alpm-hook-quarantine"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "easy"
+source_ref = "Omarchy 4.6 scenario: staged ALPM administrator hook quarantine"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

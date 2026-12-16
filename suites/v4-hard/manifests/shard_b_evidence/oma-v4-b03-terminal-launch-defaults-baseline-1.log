@@ -1,0 +1,57 @@
+host=eval-host case=baseline repetition=1 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46
+FF....F.                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________ test_priority_and_other_terminal _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_priority_and_other_termin0')
+
+    def test_priority_and_other_terminal(tmp_path):
+        result = run(
+            tmp_path,
+            "/unknown:other.desktop:--bogus\n/execarg_default:other.desktop:-x\n"
+            "/execarg_default:work.desktop:--go:command",
+            "/execarg_default:work.desktop:-z",
+            generic="/execarg_default:work.desktop:-g",
+        )
+>       assert result == ["echo", "term", "--go:command", "true", "has space"]
+E       AssertionError: assert ['echo', 'ter..., 'has space'] == ['echo', 'ter..., 'has space']
+E         
+E         At index 2 diff: '-e' != '--go:command'
+E         Use -v to get more diff
+
+/tests/behavior.py:76: AssertionError
+______________________________ test_empty_default ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_empty_default0')
+
+    def test_empty_default(tmp_path):
+>       assert run(
+            tmp_path, "/execarg_default:work.desktop:", "/execarg_default:work.desktop:-z"
+        ) == ["echo", "term", "true", "has space"]
+E       AssertionError: assert ['echo', 'ter..., 'has space'] == ['echo', 'ter..., 'has space']
+E         
+E         At index 2 diff: '-e' != 'true'
+E         Left contains one more item: 'has space'
+E         Use -v to get more diff
+
+/tests/behavior.py:80: AssertionError
+_________________________ test_default_from_lower_list _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_default_from_lower_list0')
+
+    def test_default_from_lower_list(tmp_path):
+>       assert run(tmp_path, system="/execarg_default:work.desktop:--lower")[2] == "--lower"
+E       AssertionError: assert '-e' == '--lower'
+E         
+E         - --lower
+E         + -e
+
+/tests/behavior.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_priority_and_other_terminal - AssertionE...
+FAILED ../../tests/behavior.py::test_empty_default - AssertionError: assert [...
+FAILED ../../tests/behavior.py::test_default_from_lower_list - AssertionError...
+3 failed, 5 passed in 0.87s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46

@@ -1,0 +1,2 @@
+{"SYSLOG_IDENTIFIER":"systemd-sleep","MESSAGE":"Performing sleep operation 'suspend'...","__MONOTONIC_TIMESTAMP":"1000000000","action":"pre","uptime_s":1000,"energy_uwh":21000000}
+{"SYSLOG_IDENTIFIER":"systemd-sleep","MESSAGE":"System returned from sleep operation 'suspend'.","__MONOTONIC_TIMESTAMP":"1000200000","action":"post","uptime_s":8200,"energy_uwh":20000000}

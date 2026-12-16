@@ -1,0 +1,32 @@
+host=eval-host case=literal-field-name repetition=2 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409
+..F....                                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_application_launch[echo "a\\\\$b" "two words" %c-tail2] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_application_launch_echo__2')
+cmd = 'echo "a\\\\$b" "two words" %c'
+tail = ['a$b', 'two words', 'Paper Plane']
+
+    @pytest.mark.parametrize(
+        ("cmd", "tail"),
+        [
+            (r'echo "orchid\sclub" "" end', ["orchid club", "", "end"]),
+            (r'echo "col\tone" "line\ntwo"', ["col\tone", "line\ntwo"]),
+            (r'echo "a\\$b" "two words" %c', ["a$b", "two words", "Paper Plane"]),
+        ],
+    )
+    def test_application_launch(tmp_path, cmd, tail):
+        meta, argv = arguments(launch(tmp_path, [desktop(tmp_path, cmd)]))
+>       assert argv == ["echo", *tail]
+E       AssertionError: assert ['echo', 'a$b...aper\\sPlane'] == ['echo', 'a$b...'Paper Plane']
+E         
+E         At index 3 diff: 'Paper\\sPlane' != 'Paper Plane'
+E         Use -v to get more diff
+
+/tests/behavior.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_application_launch[echo "a\\\\$b" "two words" %c-tail2]
+1 failed, 6 passed in 0.68s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409

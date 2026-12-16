@@ -1,0 +1,33 @@
+{
+  "label": "hard_lfm3_c5",
+  "model": "/work/exports/omarchy46-lfm3-1.7b-c5-cyber",
+  "adapter": null,
+  "completed": 9,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "locked_20": {
+    "passed": 0,
+    "total": 0,
+    "rate": 0.0
+  },
+  "climb_60": {
+    "passed": 0,
+    "total": 9,
+    "rate": 0.0
+  },
+  "by_category": {
+    "plugin-runtime": {
+      "passed": 0,
+      "total": 9,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 9,
+      "rate": 0.0
+    }
+  },
+  "updated_at": "2026-12-07T23:52:15+0000"
+}

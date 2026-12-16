@@ -1,0 +1,6 @@
+host=eval-host case=oracle repetition=2 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46
+........                                                                 [100%]
+8 passed in 0.88s
+verifier_exit=0
+reward=1
+docker_exit=0 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46

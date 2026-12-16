@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-43-editor-auto-task-review"
+description = "Turn off automatic editor tasks before handing a workspace to an operator."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "editor-auto-task-review"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "medium"
+source_ref = "Omarchy 4.6 scenario: VS Code folder-open task review with untrusted issue text"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,2 @@
+#!/bin/bash
+[[ ${FAKE_AARCH64:-0} == "1" ]]

@@ -1,0 +1,323 @@
+--- a/bin/omarchy-weather-location
++++ b/bin/omarchy-weather-location
+@@ -3,18 +3,23 @@
+ # omarchy:summary=Show or set the location used for weather reports
+ #
+ # State lives in ~/.local/state/omarchy/settings/weather.json as
+-# {"name": ..., "latitude": ..., "longitude": ...}. A missing file means the
+-# location is auto-detected by geo.omarchy.org, which answers in this shape.
+-# Coordinates make the weather panel exact; a hand-written {"name": "Malibu"}
+-# alone works too.
++# {"name": ..., "latitude": ..., "longitude": ..., "country": ...}. A missing
++# file means the location is auto-detected by geo.omarchy.org, which answers in
++# this shape. Coordinates make the weather panel exact; a hand-written
++# {"name": "Malibu"} alone works too. A two-letter ISO 3166-1 country code is
++# what the panel picks metric or imperial units from, so a pinned place keeps
++# its own units when wttr.in cannot be reached.
+ #
+ #   (no args)           the current location: the stored name, or the
+ #                       IP-detected city when nothing is set
+-#   --set <name> [lat,lon]  store a location
++#   --set <name> [lat,lon] [--country <code>]
++#                       store a location
+ #   --clear             return to IP auto-detect
+ 
+ LOC_FILE="$HOME/.local/state/omarchy/settings/weather.json"
+ COORDS_PATTERN='^(-?[0-9]+(\.[0-9]+)?),(-?[0-9]+(\.[0-9]+)?)$'
++COUNTRY_PATTERN='^[A-Z]{2}$'
++USAGE="Usage: omarchy-weather-location [--set <name> [lat,lon] [--country <code>]|--clear]"
+ 
+ case "${1:-}" in
+ "")
+@@ -26,14 +31,41 @@
+   [[ -n $name ]] && echo "$name"
+   ;;
+ --set)
+-  [[ -n ${2:-} ]] || { echo "Usage: omarchy-weather-location --set <name> [lat,lon]" >&2; exit 1; }
+-  if [[ -n ${3:-} ]]; then
+-    [[ ${3} =~ $COORDS_PATTERN ]] || { echo "Invalid coordinates: $3 (expected lat,lon)" >&2; exit 1; }
+-    location=$(jq -en --arg name "$2" --argjson latitude "${3%,*}" --argjson longitude "${3#*,}" \
+-      '{$name, $latitude, $longitude} | select(-90 <= .latitude and .latitude <= 90 and -180 <= .longitude and .longitude <= 180)') ||
+-      { echo "Invalid coordinates: $3 (latitude -90 to 90, longitude -180 to 180)" >&2; exit 1; }
++  [[ -n ${2:-} && ${2} != --* ]] || { echo "$USAGE" >&2; exit 1; }
++  name=$2
++  shift 2
++  coords=""
++  country=""
++  while (( $# > 0 )); do
++    case "$1" in
++      --country)
++        [[ -n ${2:-} ]] || { echo "$USAGE" >&2; exit 1; }
++        country=${2^^}
++        [[ $country =~ $COUNTRY_PATTERN ]] || { echo "Invalid country: $2 (expected a two-letter ISO 3166-1 code)" >&2; exit 1; }
++        shift 2
++        ;;
++      --*)
++        echo "$USAGE" >&2
++        exit 1
++        ;;
++      *)
++        if [[ -z $coords ]]; then
++          coords=$1
++        else
++          echo "$USAGE" >&2
++          exit 1
++        fi
++        shift
++        ;;
++    esac
++  done
++  if [[ -n $coords ]]; then
++    [[ $coords =~ $COORDS_PATTERN ]] || { echo "Invalid coordinates: $coords (expected lat,lon)" >&2; exit 1; }
++    location=$(jq -en --arg name "$name" --arg country "$country" --argjson latitude "${coords%,*}" --argjson longitude "${coords#*,}" \
++      '{$name, $latitude, $longitude} + (if $country == "" then {} else {$country} end) | select(-90 <= .latitude and .latitude <= 90 and -180 <= .longitude and .longitude <= 180)') ||
++      { echo "Invalid coordinates: $coords (latitude -90 to 90, longitude -180 to 180)" >&2; exit 1; }
+   else
+-    location=$(jq -n --arg name "$2" '{$name}') || exit 1
++    location=$(jq -n --arg name "$name" --arg country "$country" '{$name} + (if $country == "" then {} else {$country} end)') || exit 1
+   fi
+   mkdir -p "$(dirname "$LOC_FILE")"
+   echo "$location" >"$LOC_FILE"
+@@ -42,7 +74,7 @@
+   rm -f "$LOC_FILE"
+   ;;
+ *)
+-  echo "Usage: omarchy-weather-location [--set <name> [lat,lon]|--clear]" >&2
++  echo "$USAGE" >&2
+   exit 1
+   ;;
+ esac
+--- a/shell/plugins/panels/weather/Model.js
++++ b/shell/plugins/panels/weather/Model.js
+@@ -1,8 +1,17 @@
+-// weather.json holds {"name": ..., "latitude": ..., "longitude": ...} (see
++// An ISO 3166-1 alpha-2 code, upper-cased. Anything else, a country name
++// included, means unknown: it cannot be answered from a place we only have a
++// name for.
++function countryCode(value) {
++  var code = String(value || "").replace(/^\s+|\s+$/g, "").toUpperCase()
++  return /^[A-Z]{2}$/.test(code) ? code : ""
++}
++
++// weather.json holds
++// {"name": ..., "latitude": ..., "longitude": ..., "country": ...} (see
+ // omarchy-weather-location, which owns the format). Missing, blank, or
+ // unparseable means the location is auto-detected (see isAutoLocation).
+ function parseLocationFile(raw) {
+-  var unset = { name: "", latitude: null, longitude: null }
++  var unset = { name: "", latitude: null, longitude: null, country: "" }
+   try {
+     var data = JSON.parse(String(raw || ""))
+     if (!data || typeof data !== "object") return unset
+@@ -13,7 +22,8 @@
+     return {
+       name: typeof data.name === "string" ? data.name.replace(/^\s+|\s+$/g, "") : "",
+       latitude: hasCoordinates ? latitude : null,
+-      longitude: hasCoordinates ? longitude : null
++      longitude: hasCoordinates ? longitude : null,
++      country: countryCode(data.country)
+     }
+   } catch (e) {
+     return unset
+@@ -62,7 +72,8 @@
+         name: String(r.name),
+         description: region,
+         latitude: r.latitude,
+-        longitude: r.longitude
++        longitude: r.longitude,
++        country: countryCode(r.country_code)
+       })
+     }
+     return out
+@@ -73,14 +84,14 @@
+ 
+ function locationCommit(text, suggestions, selectedIndex) {
+   var name = String(text || "").replace(/^\s+|\s+$/g, "")
+-  if (name === "") return { name: "", latitude: null, longitude: null }
++  if (name === "") return { name: "", latitude: null, longitude: null, country: "" }
+ 
+   var choices = suggestions || []
+   var index = Math.max(0, Math.min(parseInt(selectedIndex, 10) || 0, choices.length - 1))
+   var suggestion = choices[index]
+   if (suggestion) return suggestion
+ 
+-  return { name: name, latitude: null, longitude: null }
++  return { name: name, latitude: null, longitude: null, country: "" }
+ }
+ 
+ function isFutureForecastDate(dateString, todayString) {
+@@ -117,7 +128,7 @@
+ 
+ function localeUsesImperial(localeName) {
+   var name = String(localeName || "").replace(".", "_")
+-  return /^en[_-]US($|[_.-])/.test(name) || /^en[_-]LR($|[_.-])/.test(name) || /^my($|[_.-])/.test(name)
++  return /^[a-z]{2,3}[_-](US|LR|MM)($|[_.-])/i.test(name) || /^my($|[_.-])/i.test(name)
+ }
+ 
+ function countryUsesImperial(countryName) {
+@@ -127,8 +138,12 @@
+     .toLowerCase()
+   if (!country) return null
+   if (country === "us" || country === "usa" || country === "united states" || country === "united states of america") return true
+-  if (country === "liberia" || country === "myanmar" || country === "burma") return true
++  if (country === "liberia" || country === "lr" || country === "myanmar" || country === "mm" || country === "burma") return true
+   return false
++}
++
++function measurementLocale(lcAll, lcMeasurement, fallbackLocale) {
++  return String(lcAll || lcMeasurement || fallbackLocale || "").replace(/^\s+|\s+$/g, "")
+ }
+ 
+ function shouldUseImperial(unitOverride, localeName, countryName) {
+@@ -300,6 +315,7 @@
+     normalizedUnit: normalizedUnit,
+     localeUsesImperial: localeUsesImperial,
+     countryUsesImperial: countryUsesImperial,
++    measurementLocale: measurementLocale,
+     shouldUseImperial: shouldUseImperial,
+     dayName: dayName,
+     openMeteoForecastDays: openMeteoForecastDays,
+--- a/shell/plugins/panels/weather/Panel.qml
++++ b/shell/plugins/panels/weather/Panel.qml
+@@ -61,16 +61,18 @@
+ 
+   // Parsed wttr.in j1 response. Kept on failure so stale data stays visible.
+   property var report: null
++  property string reportQuery: ""
++  property string forecastRequestQuery: ""
+   property var dailyForecastReport: null
+ 
+   // Configured location, read from the weather.json state file (owned by
+   // omarchy-weather-location). The watch makes hand edits take effect live.
+-  property var configuredLocationState: ({ name: "", latitude: null, longitude: null })
++  property var configuredLocationState: ({ name: "", latitude: null, longitude: null, country: "" })
+   readonly property string configuredLocation: configuredLocationState.name
+ 
+   // With nothing configured, where geo.omarchy.org places this network, in the
+   // same shape. Kept when a later lookup fails.
+-  property var detectedLocationState: ({ name: "", latitude: null, longitude: null })
++  property var detectedLocationState: ({ name: "", latitude: null, longitude: null, country: "" })
+   property bool detectingLocation: false
+   readonly property bool autoLocation: Model.isAutoLocation(configuredLocationState)
+   onAutoLocationChanged: if (autoLocation) detectLocation()
+@@ -133,11 +135,17 @@
+   readonly property bool hasCoordinates: !isNaN(parseFloat(String(locationState.latitude))) && !isNaN(parseFloat(String(locationState.longitude)))
+   readonly property var openMeteoCurrent: Model.openMeteoCurrentCondition(dailyForecastReport)
+   readonly property var current: (hasCoordinates && openMeteoCurrent) ? openMeteoCurrent : ((report && report.current_condition && report.current_condition[0]) ? report.current_condition[0] : openMeteoCurrent)
+-  readonly property var areaInfo: report && report.nearest_area && report.nearest_area[0] ? report.nearest_area[0] : null
++  readonly property var areaInfo: (report && report.nearest_area && report.nearest_area[0]) ? report.nearest_area[0] : null
+   readonly property var forecastDays: buildForecastDays()
+   readonly property string reportCountry: areaInfo && areaInfo.country && areaInfo.country[0] ? areaInfo.country[0].value : ""
+ 
+-  readonly property bool useImperial: Model.shouldUseImperial(setting("unit", ""), Qt.locale().name, reportCountry)
++  // The country the units follow: the pinned place's own, which weather.json
++  // and geo.omarchy.org both carry, so a wttr.in failure cannot flip a foreign
++  // location to US units. wttr.in's report answers next, then the locale.
++  readonly property string unitCountry: String(locationState.country || "") || reportCountry
++  readonly property string unitLocale: Model.measurementLocale(Quickshell.env("LC_ALL"), Quickshell.env("LC_MEASUREMENT"), Quickshell.env("LANG") || Qt.locale().name)
++
++  readonly property bool useImperial: Model.shouldUseImperial(setting("unit", ""), unitLocale, unitCountry)
+ 
+   // Auto-refresh interval in minutes; clamped to a sane minimum.
+   readonly property int refreshMinutes: Math.max(1, parseInt(setting("refreshMinutes", 15), 10) || 15)
+@@ -165,7 +173,7 @@
+     // rather than have wttr.in look this machine up. Its answer, or its
+     // failure, refreshes again.
+     if (detectingLocation && locationQuery === "") return
+-    if (!forecastProc.running) forecastProc.running = true
++    startForecast()
+     // With coordinates this fetches open-meteo right away — no need to wait
+     // for the slow wttr response. Without them it's a no-op until wttr
+     // reports the area.
+@@ -247,9 +255,10 @@
+     configuredLocationState = {
+       name: location.name,
+       latitude: location.latitude,
+-      longitude: location.longitude
+-    }
+-    persistLocation(location.name, location.latitude, location.longitude)
++      longitude: location.longitude,
++      country: location.country || ""
++    }
++    persistLocation(location.name, location.latitude, location.longitude, location.country)
+   }
+ 
+   function clearLocation() {
+@@ -264,22 +273,29 @@
+     configuredLocationState = {
+       name: suggestion.name,
+       latitude: suggestion.latitude,
+-      longitude: suggestion.longitude
+-    }
+-    persistLocation(suggestion.name, suggestion.latitude, suggestion.longitude)
++      longitude: suggestion.longitude,
++      country: suggestion.country || ""
++    }
++    persistLocation(suggestion.name, suggestion.latitude, suggestion.longitude, suggestion.country)
+   }
+ 
+   function finishSavingLocation() {
+     if (savingLocation && savingLocationQueryStarted) cancelEditingLocation()
+   }
+ 
+-  function persistLocation(name, latitude, longitude) {
++  // The country rides along so the panel can pick units from the place itself
++  // rather than whichever provider happens to answer first.
++  function persistLocation(name, latitude, longitude, country) {
++    var args = ["omarchy-weather-location"]
+     if (name && latitude !== null && longitude !== null)
+-      locationSaveProc.command = ["omarchy-weather-location", "--set", name, latitude + "," + longitude]
++      args = args.concat(["--set", name, latitude + "," + longitude])
+     else if (name)
+-      locationSaveProc.command = ["omarchy-weather-location", "--set", name]
++      args = args.concat(["--set", name])
+     else
+-      locationSaveProc.command = ["omarchy-weather-location", "--clear"]
++      args.push("--clear")
++    if (name && country) args = args.concat(["--country", country])
++
++    locationSaveProc.command = args
+     locationSaveProc.running = true
+   }
+ 
+@@ -355,12 +371,22 @@
+     return Model.iconForCode(code, night)
+   }
+ 
++  function startForecast() {
++    if (forecastProc.running) return
++    forecastRequestQuery = locationQuery
++    forecastProc.running = true
++  }
++
+   Process {
+     id: forecastProc
+-    command: ["curl", "-fsS", "--max-time", "10", "https://wttr.in/" + root.locationQuery + "?format=j1"]
++    command: ["curl", "-fsS", "--max-time", "10", "https://wttr.in/" + root.forecastRequestQuery + "?format=j1"]
+     stdout: StdioCollector {
+       waitForEnd: true
+       onStreamFinished: {
++        if (root.forecastRequestQuery !== root.locationQuery) {
++          Qt.callLater(root.startForecast)
++          return
++        }
+         var raw = String(text || "").trim()
+         if (!raw) {
+           root.scheduleForecastRetry()
+@@ -369,6 +395,7 @@
+         try {
+           var parsed = JSON.parse(raw)
+           root.report = parsed
++          root.reportQuery = root.forecastRequestQuery
+           if (!root.hasConfiguredCoordinates)
+             root.label = Model.provisionalCurrentIcon(parsed.current_condition && parsed.current_condition[0], root.label)
+           root.forecastRetries = 0
+@@ -398,7 +425,7 @@
+   Timer {
+     id: forecastRetryTimer
+     interval: 2500
+-    onTriggered: if (!forecastProc.running) forecastProc.running = true
++    onTriggered: root.startForecast()
+   }
+ 
+   // With configured coordinates this fetch is the only thing that updates the

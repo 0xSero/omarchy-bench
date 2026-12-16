@@ -1,0 +1,27 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - weather keeps geo.omarchy.org country code
+ok - weather upper-cases stored ISO country codes
+ok - weather ignores non-ISO country strings in weather.json
+ok - weather reads missing country as empty
+ok - weather reads missing location file as empty country
+ok - weather preserves ISO country_code from Open-Meteo geocoding results
+ok - weather preserves country when committing a geocoding suggestion
+ok - weather commits bare typed location with empty country
+ok - auto-detected NL stays metric on en_US when wttr.in is down
+ok - pinned AU stays metric on en_US when wttr.in is down
+ok - pinned US stays imperial on nl_NL when wttr.in is down
+ok - Liberia ISO code LR reads imperial
+ok - Myanmar ISO code MM reads imperial
+ok - weather prefers LC_MEASUREMENT over LANG
+ok - weather lets LC_ALL override LC_MEASUREMENT
+ok - weather falls back to system locale when LC_ALL and LC_MEASUREMENT are unset
+ok - legacy location without country stays metric under LC_MEASUREMENT=nl_NL.UTF-8 when wttr.in is down
+ok - LC_ALL=en_US.UTF-8 overrides LC_MEASUREMENT when no country is known
+ok - wttr.in full country name overrides en_US when geo.omarchy.org failed
+ok - wttr.in US country name overrides nl_NL
+ok - explicit metric unit overrides country and locale
+ok - explicit imperial unit overrides country and locale
+ok - non-English US territory locale reads imperial when no country is known
+{"name":"Sydney","latitude":-33.8688,"longitude":151.2093}
+not ok - weather location stores upper-cased country code with coordinates
+TEST_EXIT=1 REWARD=0

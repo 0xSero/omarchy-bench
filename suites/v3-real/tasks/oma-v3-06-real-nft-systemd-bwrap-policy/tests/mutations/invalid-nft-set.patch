@@ -1,0 +1,11 @@
+--- a/sandboxctl
++++ b/sandboxctl
+@@ -57,7 +57,7 @@
+ def rules(plugin, ports):
+     elements = ("elements = { " + ", ".join(map(str, sorted(ports))) + " };") if ports else ""
+     return f"""table inet oma_{plugin} {{
+-    set allowed_ports {{ type inet_service; {elements} }}
++    set allowed_ports {{ type ipv4_addr; {elements} }}
+     chain output {{
+         type filter hook output priority filter; policy drop;
+         oifname "lo" tcp dport @allowed_ports accept

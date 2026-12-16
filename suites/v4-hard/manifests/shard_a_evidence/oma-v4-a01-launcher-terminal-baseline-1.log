@@ -1,0 +1,28 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - silent command exiting 0 opens no terminal and does not wait on detached children
+ok - output command opens terminal, replays stdout/stderr, and calls omarchy-show-done
+ok - interactive prompt opens terminal live and respects stty -echo
+ok - silent non-zero exit opens terminal and reports failure code
+ok - clean alt-screen TUIs and Ctrl-C (130) skip omarchy-show-done
+ok - real terminal dimensions propagate to the child PTY
+ok - heavy output holds the writer back when the terminal falls behind and delivers all output once resumed
+--dir=/tmp --app-id=org.omarchy.terminal -e /home/omarchy/checkout/bin/omarchy-cmd-run --attach /tmp/tmp.osy1KHcyfD/run/omarchy-cmd-run-lw_cw4rf/sock --title python3 -c 
+import os, time
+parts = [
+    b"\x1b]3008;start=abc123;comm=sudo;type=session",
+    b"\x1b\\",
+    b"\x1b]3008;end=abc123\x1b\\",
+    b"\x1b]3008;start=def456;type=session\x07",
+    b"\x1b]3008;end=def456\x07",
+]
+for part in parts:
+    os.write(1, part)
+    time.sleep(0.01)
+
+# The body limit excludes both bytes of the string terminator, even when split.
+body = b"start=" + b"x" * (4096 - len(b"start="))
+os.write(1, b"\x1b]3008;" + body + b"\x1b")
+time.sleep(0.2)
+os.write(1, b"\\")
+not ok - OSC 3008 metadata alone must not open a terminal
+TEST_EXIT=1 REWARD=0

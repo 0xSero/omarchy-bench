@@ -1,0 +1,12 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+factory
+lid
+lock
+login
+sleep
+stats
+tiny
+wait
+wake
+not ok - omarchy system completes logout
+TEST_EXIT=1 REWARD=0

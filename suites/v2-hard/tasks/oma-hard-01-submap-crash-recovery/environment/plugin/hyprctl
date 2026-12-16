@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Headless compositor dispatch socket stand-in used by the desktop session."""
+import sys
+import time
+from pathlib import Path
+from store import Store
+
+def main():
+    directory, verb, kind, value = sys.argv[1:]
+    if verb != "dispatch" or (kind, value) not in {
+        ("submap", "cast"), ("submap", "reset"),
+        ("modifier", "+SUPER"), ("modifier", "-SUPER"),
+    }:
+        return 2
+    store = Store(Path(directory))
+    gate = store.read("dispatch-gate.json", None)
+    if gate == [kind, value]:
+        store.write("dispatch-entered.json", gate)
+        while (store.path/"dispatch-gate.json").exists():
+            time.sleep(.01)
+    with store.lock("compositor"):
+        state = store.read("compositor.json", {"submap":"reset", "pressed":[], "history":[]})
+        if kind == "submap":
+            state["submap"] = value
+        elif value.startswith("+"):
+            state["pressed"] = ["SUPER"]
+        else:
+            state["pressed"] = []
+        state["history"].append([kind, value])
+        store.write("compositor.json", state)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

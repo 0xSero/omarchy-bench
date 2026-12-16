@@ -1,0 +1,10 @@
+upstream_tree=7f6c5aa59d7d089062b2421ac1571ac62ab77939
+image_tree=7f6c5aa59d7d089062b2421ac1571ac62ab77939
+x86_64
+omarchy
+lo
+Python 3.14.10
+1.8.5
+1.12.1
+python-pyxdg 0.28-8
+python-dbus 1.5.1-1

@@ -1,0 +1,52 @@
+{
+  "label": "pi_lfm3_1_7b_base",
+  "agent": "pi",
+  "model": "lfm3-1.7b-base",
+  "completed": 80,
+  "passed": 22,
+  "pass_rate": 0.275,
+  "audit_summary": {
+    "clean_runs": 79,
+    "total_web_search_calls": 0,
+    "total_non_sbx_cmds": 1
+  },
+  "by_category": {
+    "core-desktop": {
+      "passed": 11,
+      "total": 27,
+      "rate": 0.4074
+    },
+    "plugins-ai-apps": {
+      "passed": 4,
+      "total": 26,
+      "rate": 0.1538
+    },
+    "security-sysops": {
+      "passed": 7,
+      "total": 27,
+      "rate": 0.2593
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 2,
+      "total": 9,
+      "rate": 0.2222
+    },
+    "hard": {
+      "passed": 4,
+      "total": 23,
+      "rate": 0.1739
+    },
+    "medium": {
+      "passed": 16,
+      "total": 48,
+      "rate": 0.3333
+    }
+  },
+  "statuses": {
+    "ok": 71,
+    "timeout": 9
+  },
+  "updated_at": "2026-12-09T18:05:08-0500"
+}

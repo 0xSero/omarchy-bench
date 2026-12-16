@@ -1,0 +1,92 @@
+host=eval-host case=explicit-menu-only repetition=2 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb
+F.......                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_autodetect ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_autodetect0')
+
+    def test_autodetect(tmp_path):
+>       units, actions = menu(tmp_path, unit="paint.service")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/behavior.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_autodetect0'), args = ()
+unit = 'paint.service', state = 'active', refuse_start = 'no'
+refuse_stop = 'no'
+
+    def menu(
+        tmp,
+        args=(),
+        *,
+        unit="art.target",
+        state="active",
+        refuse_start="no",
+        refuse_stop="no",
+    ):
+        bin_dir = tmp / "bin"
+        bin_dir.mkdir()
+        ctl = bin_dir / "systemctl"
+        ctl.write_text("""#!/usr/bin/python
+    import os,sys
+    args=sys.argv[1:]
+    if "show" not in args: sys.exit(99)
+    props=next(x for x in args if x.startswith("--property="))[11:].split(",")
+    def show(record):
+        for k in props:
+            if k in record: print(k+"="+record[k])
+    types=next((x for x in args if x.startswith("--type=")),"")
+    if types:
+        units=["art.target","default.target","blockdev@dev-test.target","paint.service"]
+        for idx,unit in enumerate(x for x in units if x.rsplit(".",1)[1] in types[7:].split(",")):
+            if idx: print()
+            show(dict(Id=unit,Names=unit,Description=unit+" demo",ActiveState=os.environ["STATE"],UnitFileState="enabled"))
+    else:
+        show(dict(Description="Art",ActiveState=os.environ["STATE"],CanStart="yes",CanStop="yes",
+                  CanReload="no",CanFreeze="yes",FreezerState="running",UnitFileState="enabled",
+                  RefuseManualStart=os.environ["RSTART"],RefuseManualStop=os.environ["RSTOP"]))
+    """)
+        ctl.chmod(0o755)
+        chooser = bin_dir / "walker"
+        chooser.write_text("""#!/usr/bin/python
+    from pathlib import Path
+    import os,sys
+    rows=sys.stdin.read().splitlines()
+    if sys.argv[-1].startswith("Select Service"):
+        Path("units").write_text("\\n".join(rows))
+        row=next((r for r in rows if r.endswith(" "+os.environ["UNIT"])),None)
+        if row: print(row)
+        else: sys.exit(1)
+    else:
+        Path("actions").write_text("\\n".join(rows))
+        sys.exit(1)
+    """)
+        chooser.chmod(0o755)
+        env = dict(
+            os.environ,
+            PATH=str(bin_dir) + ":/usr/bin",
+            UNIT=unit,
+            STATE=state,
+            RSTART=refuse_start,
+            RSTOP=refuse_stop,
+            HOME=str(tmp),
+        )
+        run = subprocess.run(
+            [PREFIX / "bin/uuctl", *args], cwd=tmp, env=env, capture_output=True, timeout=5
+        )
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: b"Supported menu tools: walker fuzzel wofi rofi tofi bemenu wmenu dmenu
+E         '' is not among them. Provide its full command line ending with prompt argument
+E         (-p or analogous)
+E         "
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=[PosixPath('/tmp/tmp.UrzxkeQDqI/install/bin/uuctl')], returncode=1, stdout=b'', stderr=b"Support...enu wmenu dmenu\n'' is not among them. Provide its full command line ending with prompt argument\n(-p or analogous)\n").returncode
+
+/tests/behavior.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_autodetect - AssertionError: b"Supported...
+1 failed, 7 passed in 0.56s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb

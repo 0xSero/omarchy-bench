@@ -1,0 +1,8 @@
+{
+  "op": "tick",
+  "now": 11,
+  "seed": 5,
+  "response": {
+    "status": "offline"
+  }
+}

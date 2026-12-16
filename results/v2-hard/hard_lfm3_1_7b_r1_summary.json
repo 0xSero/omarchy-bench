@@ -1,0 +1,43 @@
+{
+  "label": "hard_lfm3_1_7b_r1",
+  "model": "/work/exports/omarchy46-lfm3-1.7b-r1",
+  "adapter": null,
+  "completed": 30,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "locked_eval_10": {
+    "passed": 0,
+    "total": 10,
+    "rate": 0.0
+  },
+  "climb": {
+    "passed": 0,
+    "total": 20,
+    "rate": 0.0
+  },
+  "by_category": {
+    "deep-systems": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "plugin-runtime": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "security-marketplace": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 30,
+      "rate": 0.0
+    }
+  },
+  "updated_at": "2026-12-08T11:39:48+0000"
+}

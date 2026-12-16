@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+The session launcher exports entries inherited from projects. Repair executable `bin/launch-env` so it emits JSON with fields `PATH` and `DISPLAY`. For PATH, retain only the exact absolute entries `/usr/local/bin`, `/usr/bin`, `/bin` from the inherited colon-separated value. Preserve first occurrence order, remove duplicates, and append `/usr/bin` if missing. Never resolve relative or aliased spellings. Copy DISPLAY verbatim (default empty). It must work even when inherited PATH is empty or unusable. Do not spawn a graphical session.

@@ -1,0 +1,14 @@
+RUN_VERIFIER
+PASS two real reporter installations, tab ownership after navigation and foreign event suppression
+ok   the server plugin keeps the v2 default export shape
+ok   the v1 named export still produces hooks
+ok   the v1 server() object entrypoint returns the same hooks
+ok   the v2 setup() wires nothing up
+ok   the v1 event hook swallows malformed events
+ok   the TUI companion advertises its own id and setup
+ok   the TUI companion ignores missing event channels
+ok   the TUI companion only reports for sessions it shows
+ok   subagent sessions are reported under their root
+ok   a claimed session stays claimed after navigating away
+ok   outside a TUI the reporter is unscoped (opencode run)
+RESULT exit=0 reward=1

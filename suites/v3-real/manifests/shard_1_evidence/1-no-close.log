@@ -1,0 +1,145 @@
+image=sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431 network=none gpu_requests=null tests_rw=false
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_repeated_reload_keeps_kernel_and_pipe_counts_bounded ___________
+
+service = <test_outputs.Session object at 0x74aa59f12660>
+
+    def test_repeated_reload_keeps_kernel_and_pipe_counts_bounded(service):
+        a, b, _ = service.themes
+        service.activate(a)
+        steady = sorted(t.split(":")[0] for t in fd_targets(service.process.pid))
+        for n in range(36):
+            theme = (b, a)[n % 2]
+            service.send(theme)
+>           service.ready(theme)
+
+/tests/test_outputs.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:86: in ready
+    self.expect(f"READY\t{theme}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74aa59f12660>
+message = 'READY\t/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 1'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'READY\t/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 1' missing (exit=1, last=[])
+
+/tests/test_outputs.py:83: Failed
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 98, in <module>
+    serve()
+    ~~~~~^^
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 81, in serve
+    handle(os.fsdecode(line), worker)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 57, in handle
+    pending = start(desired)
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 22, in start
+    worker = subprocess.Popen([WORKER, theme], stdout=subprocess.PIPE, start_new_session=True)
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1886, in _execute_child
+    errpipe_read, errpipe_write = os.pipe()
+                                  ~~~~~~~^^
+OSError: [Errno 24] Too many open files
+______________ test_atomic_activation_during_overlapping_requests ______________
+
+service = <test_outputs.Session object at 0x74aa59f2a490>
+
+    def test_atomic_activation_during_overlapping_requests(service):
+        a, blocked, last = service.themes
+        service.activate(a)
+        (blocked / "palette").unlink()
+        os.mkfifo(blocked / "palette")
+        service.send(blocked)
+        until(lambda: ("watch", str(blocked)) in processes(service.path).values())
+        assert (service.state / "active").read_text().strip() == str(a)
+        service.event(a, "while-loading")
+        # Independent clients submit atomic, shorter-than-PIPE_BUF records concurrently.
+        clients = [threading.Thread(target=os.write, args=(service.process.stdin.fileno(),
+                   (str(theme) + "\n").encode())) for theme in [a, blocked] * 8]
+        for client in clients:
+            client.start()
+        for client in clients:
+            client.join()
+        service.send(last)
+>       service.ready(last)
+
+/tests/test_outputs.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:86: in ready
+    self.expect(f"READY\t{theme}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74aa59f2a490>
+message = 'READY\t/tmp/pytest-of-omarchy/pytest-0/test_atomic_activation_during_0/theme 2'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'READY\t/tmp/pytest-of-omarchy/pytest-0/test_atomic_activation_during_0/theme 2' missing (exit=1, last=[])
+
+/tests/test_outputs.py:83: Failed
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 98, in <module>
+    serve()
+    ~~~~~^^
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 81, in serve
+    handle(os.fsdecode(line), worker)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 57, in handle
+    pending = start(desired)
+  File "/home/omarchy/theme-supervisor/supervisor.py", line 22, in start
+    worker = subprocess.Popen([WORKER, theme], stdout=subprocess.PIPE, start_new_session=True)
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1886, in _execute_child
+    errpipe_read, errpipe_write = os.pipe()
+                                  ~~~~~~~^^
+OSError: [Errno 24] Too many open files
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_repeated_reload_keeps_kernel_and_pipe_counts_bounded
+FAILED ../tests/test_outputs.py::test_atomic_activation_during_overlapping_requests
+2 failed, 2 passed in 8.36s
+System tree integrity passed
+test_exit=1 reward=0

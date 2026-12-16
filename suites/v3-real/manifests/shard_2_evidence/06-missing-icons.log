@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_stock_omarchy ______________________________
+
+    def test_stock_omarchy():
+>       assert fingerprint() == Path("/tests/omarchy.sha256").read_text().strip()
+E       AssertionError: assert 'cc6a0140651b...4dda8a5052402' == 'e256a53aaf6a...b64799b7903c5'
+E         
+E         - e256a53aaf6ae4d0a06515738d06d8f06eccffa00ace21b74ccb64799b7903c5
+E         + cc6a0140651b4fe73c88fdfec33d78b43e5327776271333a1f74dda8a5052402
+
+/tests/test_integrity.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_integrity.py::test_stock_omarchy - AssertionError:...
+1 failed in 0.37s

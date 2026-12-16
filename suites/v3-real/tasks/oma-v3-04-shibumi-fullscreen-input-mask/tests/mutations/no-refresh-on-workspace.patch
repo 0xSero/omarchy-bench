@@ -1,0 +1,27 @@
+diff --git a/hancore.shibumi.bar/Bar.qml b/hancore.shibumi.bar/Bar.qml
+index ced3931..41be6bc 100644
+--- a/hancore.shibumi.bar/Bar.qml
++++ b/hancore.shibumi.bar/Bar.qml
+@@ -3364,22 +3364,6 @@ Item {
+     }
+   }
+ 
+-  // Refresh the snapshots that decide whether fullscreen covers each bar,
+-  // including focus-only scrolling changes and special-workspace toggles.
+-  Connections {
+-    target: Hyprland
+-    function onRawEvent(event) {
+-      if (root.shutdownPrepared) return
+-      var name = event ? String(event.name) : ""
+-      if (name === "fullscreen" || name === "activewindowv2" || name === "moveworkspacev2") {
+-        Hyprland.refreshToplevels()
+-        Hyprland.refreshWorkspaces()
+-      } else if (name === "activespecial") {
+-        Hyprland.refreshMonitors()
+-      }
+-    }
+-  }
+-
+   Connections {
+     target: Quickshell
+     function onScreensChanged() { root.syncHostOutputLifecycleState() }

@@ -1,0 +1,35 @@
+--- a/genfstab.in
++++ b/genfstab.in
+@@ -58,6 +58,14 @@
+   fi
+ 
+   case $fstype in
++    btrfs)
++      # Having only one of subvol= and subvolid= is enough for mounting a btrfs subvolume
++      # And having subvolid= set prevents things like 'snapper rollback' to work, as it
++      # updates the subvolume in-place, leaving subvol= unchanged with a different subvolid.
++      if optstring_has_option "$varname" subvol; then
++        optstring_remove_option "$varname" subvolid
++      fi
++      ;;
+     f2fs)
+       # These are Kconfig options for f2fs. Kernels supporting the options will
+       # only provide the negative versions of these (e.g. noacl), and vice versa
+diff --git a/common b/common
+index 5768dd2..c2dc038 100644
+--- a/common
++++ b/common
+@@ -314,10 +314,10 @@ optstring_prepend_option() {
+ }
+ 
+ optstring_get_option() {
+-  local opts o
++  local _opts o
+ 
+-  IFS=, read -ra opts <<<"${!1}"
+-  for o in "${opts[@]}"; do
++  IFS=, read -ra _opts <<<"${!1}"
++  for o in "${_opts[@]}"; do
+     if optstring_match_option "$2" "$o"; then
+       declare -g "$o"
+       return 0

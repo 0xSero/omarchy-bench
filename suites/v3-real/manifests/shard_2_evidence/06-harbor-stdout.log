@@ -1,0 +1,22 @@
+...........                                                              [100%]
+==================================== PASSES ====================================
+________________________________ test_user_unit ________________________________
+----------------------------- Captured stdout call -----------------------------
+systemd-analyze --user verify, parsed command: "/tmp/pytest-of-root/pytest-0/test_user_unit0/session %i bundle/run-plugin"
+_______________________ test_firewall[overlays0-ports0] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123, 10921]
+_______________________ test_firewall[overlays1-ports1] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays2-ports2] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays3-ports3] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop []
+__________________________ test_bubblewrap_execution ___________________________
+----------------------------- Captured stdout call -----------------------------
+real bwrap: bwrap: Creating new namespace failed: Operation not permitted
+unprivileged chroot payload, loader, scratch, environment and read-only checks passed
+11 passed in 1.10s

@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Implement executable `bin/audit DAILY APPROVAL`. DAILY is a staged run-parts style directory. Consider only direct regular files (never symlinks) whose basename matches ASCII [A-Za-z0-9_-]+ and that have any execute bit. APPROVAL maps approved basenames to SHA-256. Print a JSON object with sorted arrays unknown (eligible but unapproved), changed (eligible but wrong digest) and missing (approved but absent or ineligible). Matching approved files are omitted. Do not execute jobs, follow links, or modify evidence. Use `daily/` and `approved.json` for the supplied case.

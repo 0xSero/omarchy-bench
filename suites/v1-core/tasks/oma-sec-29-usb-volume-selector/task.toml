@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-29-usb-volume-selector"
+description = "Resolve a selected USB filesystem UUID without interpreting its display label."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "usb-volume-selector"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "medium"
+source_ref = "https://github.com/omacom/omarchy/pull/8129"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

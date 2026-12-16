@@ -1,0 +1,3 @@
+After an installation restored from a Btrfs snapshot, the generated fstab can still refer to the old numeric ID alongside the correct named subvolume. On another mount in the same install, a bind source still starts with the temporary installation directory. The mount layout works in the live installer and fails after moving to the installed root.
+
+Generate fstab for a staged root containing named Btrfs subvolumes and a directory bind from another filesystem inside that root. The result should mount the same named subvolumes after rollback and resolve the bind from the installed system. Mounts identified only by a subvolume ID and unrelated options must keep working.

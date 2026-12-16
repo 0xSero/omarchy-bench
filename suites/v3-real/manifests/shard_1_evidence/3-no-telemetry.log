@@ -1,0 +1,115 @@
+image=sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00 network=none gpu_requests=null tests_rw=false
+FFFF...F..                                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_deep_sleep_and_dual_battery_estimate[False] _______________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_deep_sleep_and_dual_batte0'), {'HOSTNAME': 'bf084bc07efc', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_deep_sleep_and_dual_batte0/home', 'LANG': 'C.UTF-8', ...})
+after_reboot = False
+
+    @pytest.mark.parametrize("after_reboot", [False, True])
+    def test_deep_sleep_and_dual_battery_estimate(laptop, after_reboot):
+        replay(laptop)
+        if after_reboot:
+            (laptop[0] / "run/last-sleep").unlink()
+        result = battery(laptop)
+        assert result["sleep_mode"] == "deep" and result["sleep_duration"] == "2h"
+        assert result["sleep_drain_w"] == "0.5W"
+>       assert float(result["sleep_standby_hours"]) == pytest.approx(80.0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sleep_standby_hours'
+
+/tests/test_outputs.py:63: KeyError
+_______________ test_deep_sleep_and_dual_battery_estimate[True] ________________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_deep_sleep_and_dual_batte1'), {'HOSTNAME': 'bf084bc07efc', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_deep_sleep_and_dual_batte1/home', 'LANG': 'C.UTF-8', ...})
+after_reboot = True
+
+    @pytest.mark.parametrize("after_reboot", [False, True])
+    def test_deep_sleep_and_dual_battery_estimate(laptop, after_reboot):
+        replay(laptop)
+        if after_reboot:
+            (laptop[0] / "run/last-sleep").unlink()
+        result = battery(laptop)
+>       assert result["sleep_mode"] == "deep" and result["sleep_duration"] == "2h"
+               ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sleep_mode'
+
+/tests/test_outputs.py:61: KeyError
+_______________ test_partial_pack_telemetry_uses_display_battery _______________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_partial_pack_telemetry_us0'), {'HOSTNAME': 'bf084bc07efc', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_partial_pack_telemetry_us0/home', 'LANG': 'C.UTF-8', ...})
+
+    def test_partial_pack_telemetry_uses_display_battery(laptop):
+        replay(laptop)
+        (Path(laptop[1]["OMARCHY_POWER_SUPPLY_PATH"]) / "BAT1/charge_now").unlink()
+>       assert float(battery(laptop)["sleep_standby_hours"]) == pytest.approx(40.0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'sleep_standby_hours'
+
+/tests/test_outputs.py:69: KeyError
+________________________ test_sleep_history_recency[1] _________________________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_sleep_history_recency_1_0'), {'HOSTNAME': 'bf084bc07efc', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_sleep_history_recency_1_0/home', 'LANG': 'C.UTF-8', ...})
+age_days = 1
+
+    @pytest.mark.parametrize("age_days", [1, 8])
+    def test_sleep_history_recency(laptop, age_days):
+        now = int(time.time())
+        raw = (FIX / "history.tsv").read_text().replace("@old@", str(now-12*86400))
+        (laptop[0] / "logs/sleep-history.tsv").write_text(raw.replace("@recent@", str(now-age_days*86400)))
+        result = battery(laptop)
+        if age_days == 1:
+>           assert result["sleep_duration"] == "2h" and result["sleep_mode"] == "deep"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'sleep_duration'
+
+/tests/test_outputs.py:79: KeyError
+___________________ test_quickshell_with_real_file_io[panel] ___________________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file0'), {'HOSTNAME': 'bf084bc07efc', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file0/home', 'LANG': 'C.UTF-8', ...})
+scenario = 'panel'
+
+    @pytest.mark.parametrize("scenario", ["panel", "usage", "timeline"])
+    def test_quickshell_with_real_file_io(laptop, scenario):
+        base, env = laptop
+        replay(laptop)
+        config = base / "session"
+        config.mkdir()
+        shutil.copyfile(TESTS / f"{scenario}.qml", config / "shell.qml")
+        for name, path in [("Commons","Commons"),("Ui","Ui"),("battery","plugins/services/battery"),
+                           ("power","plugins/panels/power")]:
+            source = ROOT / "shell" / path
+            if name == "battery" and scenario == "timeline":
+                # Substitute only the clock input. Keep the candidate's actual service,
+                # FileView persistence, timers and UPower signal handlers in this run.
+                (config / name).mkdir()
+                (config / "clock").symlink_to(TESTS / "clock")
+                body = (source / "Service.qml").read_text().replace("Date.now()", "(Trace.WallTime.seconds * 1000)")
+                (config / name / "Service.qml").write_text('import "../clock" as Trace\n' + body)
+                for sibling in source.iterdir():
+                    if sibling.name != "Service.qml":
+                        (config / name / sibling.name).symlink_to(sibling)
+            else:
+                (config / name).symlink_to(source)
+        result = measured(["dbus-run-session", "--", "bash", "/tests/run-shell.sh", str(config)],
+                          dict(env, SCENARIO=scenario))
+        if scenario == "panel":
+>           assert result.get("Deep sleep") == "0.5W" and result.get("Stand-by") == "3d 8h", result
+E           AssertionError: {'Battery size': '30Wh', 'Battery health': '86%', 'Time left': '4h 27m', 'Discharging': '4.5W', ...}
+E           assert ('0.5W' == '0.5W'
+E             
+E               0.5W and '—' == '3d 8h'
+E             
+E             - 3d 8h
+E             + —)
+
+/tests/test_outputs.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_deep_sleep_and_dual_battery_estimate[False]
+FAILED ../tests/test_outputs.py::test_deep_sleep_and_dual_battery_estimate[True]
+FAILED ../tests/test_outputs.py::test_partial_pack_telemetry_uses_display_battery
+FAILED ../tests/test_outputs.py::test_sleep_history_recency[1] - KeyError: 's...
+FAILED ../tests/test_outputs.py::test_quickshell_with_real_file_io[panel] - A...
+5 failed, 5 passed in 4.04s
+System tree integrity passed
+test_exit=1 reward=0

@@ -1,0 +1,148 @@
+PASS packaged Omarchy integrity
+restic 0.18.1 compiled with go1.25.1 on linux/amd64
+
+[1mWithout a key[0m
+  [32mpass[0m  status works with no key and no network
+  [32mpass[0m  a missing key names the command that fixes it
+
+[1mSetup[0m
+  [32mpass[0m  key set
+  [32mpass[0m  the key file is 600
+  [32mpass[0m  the config directory is 700
+  [32mpass[0m  init creates the repository
+  [32mpass[0m  multiple secrets-file entries are exported individually
+
+[1mBackup[0m
+  [32mpass[0m  backup exits 0
+  [32mpass[0m  status.json records the result
+  [32mpass[0m  duration is computed (jq cannot parse date -Iseconds, so epochs are stored too)
+  [32mpass[0m  snapshot count and repository size are recorded
+  [32mpass[0m  the exclude file is honoured (.env stayed out)
+
+[1mUnreadable source files[0m
+  [32mpass[0m  an unreadable file fails the run, and reports it as a plain failure
+  [32mpass[0m  and restic's exit 3 never leaks out of the CLI
+  [32mpass[0m  and that counts as a failure, not as a success with a footnote
+  [32mpass[0m  the reason names the file that could not be read
+  [32mpass[0m  last_success_at still points at the last run that read everything
+  [32mpass[0m  and nothing was pruned, so the older snapshots still hold the file
+  [32mpass[0m  restic's stderr reaches the log as prose, not as raw JSON
+  [32mpass[0m  a clean run afterwards succeeds again
+  [32mpass[0m  and prune resumes, clearing the backlog the failures left behind
+
+[1mReading[0m
+  [32mpass[0m  ls returns direct children only, directories first
+  [32mpass[0m  restore writes the file into the target directory
+
+[1mLarge listings[0m
+  [32mpass[0m  a listing cut at the line cap is still valid JSON, not a half object
+  [32mpass[0m  and it is capped at LS_ENTRY_CAP rows
+  [32mpass[0m  and says so, rather than presenting a partial listing as complete
+
+[1mUntrusted text in shell components[0m
+  [32mpass[0m  a filename reaches ConfirmDialog through plain()
+  [32mpass[0m  and nowhere is it concatenated into a string raw
+  [32mpass[0m  and plain() is what strips the characters that make Qt see markup
+
+[1mInput validation[0m
+  [32mpass[0m  a path-traversal snapshot id is refused
+  [32mpass[0m  a relative path is refused
+  [32mpass[0m  restore refuses an invalid id (die inside $( ) would only kill a subshell)
+
+[1mstdout discipline[0m
+  [32mpass[0m  a pre_command does not pollute JSON on stdout
+
+[1mFile safety[0m
+  [32mpass[0m  a symlink planted on status.json cannot redirect the write
+  [32mpass[0m  and the planted symlink is removed
+  [32mpass[0m  a stowed (symlinked) config.json is read
+  [32mpass[0m  and a backup runs with it
+  [32mpass[0m  and it is not swept away by the directory hardening
+
+[1mConfiguration errors[0m
+  [32mpass[0m  setting both password sources is refused rather than silently resolved
+  [32mpass[0m  a failing run leaves no scratch files behind
+
+[1mFailure handling[0m
+  [32mpass[0m  a failed run is recorded as failed
+  [32mpass[0m  the OnFailure path runs on_failure_command
+  [32mpass[0m  a failure records why it failed, in restic's own words
+  [32mpass[0m  and without restic's Fatal: prefix
+  [32mpass[0m  status still emits valid JSON after a failure
+
+[1mA run that dies early[0m
+  [32mpass[0m  a failing pre_command still fails the backup
+  [32mpass[0m  it is recorded as failed
+  [32mpass[0m  with the reason die() gave
+  [32mpass[0m  and the log it opens says so too
+  [32mpass[0m  and the last good backup is left alone
+  [32mpass[0m  the progress file says failed, not running
+  [32mpass[0m  the next good run records ok again
+
+[1mProgress staleness[0m
+  [32mpass[0m  a progress file older than the threshold is not treated as a running backup
+  [32mpass[0m  a fresh progress file is
+  [32mpass[0m  the destinations table shows a fresh backup as running
+  [32mpass[0m  a fresh restore is not counted as a running backup
+  [32mpass[0m  the destinations table does not call a restore a running backup
+
+[1msystemd units[0m
+  [32mpass[0m  install writes omarchy-time-machine@.service
+  [32mpass[0m  install writes omarchy-time-machine-failed@.service
+  [32mpass[0m  install writes omarchy-time-machine@test.timer
+  [32mpass[0m  cancelling a backup cannot deactivate its timer
+  [32mpass[0m  the service does not excuse restic exit 3
+  [32mpass[0m  install rewrites nothing on a second run
+  [32mpass[0m  systemd accepts the generated service
+
+[1mMultiple destinations[0m
+  [32mpass[0m  a second destination backs up independently
+  [32mpass[0m  status reports every destination
+  [32mpass[0m  each scheduled destination gets its own timer, active or not
+  [32mpass[0m  per-destination retention overrides key by key, not wholesale
+  [31mFAIL[0m  retention hourly, last and within reach restic
+  [32mpass[0m  a malformed optional retention value does not fail the backup
+  [32mpass[0m  malformed optional retention values are skipped and logged
+  [32mpass[0m  a broken destination does not break status for the rest
+
+[1mLabels and failure state[0m
+  [32mpass[0m  display_name is reported separately from the identifier
+  [32mpass[0m  and the identifier is unchanged, so units and key files keep their names
+  [32mpass[0m  without display_name it falls back to the name
+  [32mpass[0m  a failed run keeps the previous last_success_at
+
+[1mSaving the key to 1Password[0m
+  [32mpass[0m  the key never appears in op's arguments
+  [32mpass[0m  it travels on stdin inside the item template
+  [32mpass[0m  and the note names the destination without its password
+  [32mpass[0m  a 1Password that will not answer fails fast instead of hanging
+
+[1mMultiple sources[0m
+  [32mpass[0m  a list of sources ends up in one snapshot
+  [32mpass[0m  a missing source stops the run instead of taking half a backup
+  [32mpass[0m  and a plain string still works
+
+[1mListing destinations[0m
+  [32mpass[0m  destinations prints a readable table by default
+  [32mpass[0m  and answers instantly with an unreachable destination
+  [32mpass[0m  --json still gives the widget its machine-readable form
+
+[1mBroken configuration[0m
+  [32mpass[0m  a destination without a name reports invalid, not missing
+  [32mpass[0m  and the message points at the mistake somebody actually makes
+  [32mpass[0m  unparseable JSON reports invalid too
+  [32mpass[0m  a missing file is reported as missing, not broken
+  [32mpass[0m  and a good one is neither
+
+[1mStarter configuration[0m
+  [32mpass[0m  config create writes a starter file with an unmistakable placeholder
+  [32mpass[0m  and it is not world readable
+  [32mpass[0m  running it again leaves an existing configuration alone
+
+[1mDemo mode[0m
+  [32mpass[0m  demo mode serves invented destinations
+  [32mpass[0m  demo mode makes backup a no-op
+  [32mpass[0m  turning demo off restores the real configuration
+
+96 passed, 1 failed
+REWARD=0

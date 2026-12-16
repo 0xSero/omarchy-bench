@@ -1,0 +1,6 @@
+#!/bin/bash
+printf 'omarchy-boot-switch %s\n' "$*" >>"${CALL_LOG:?}"
+if [[ ${1:-} == "--check" && ${FAKE_SWITCH_CHECK_FAIL:-0} == "1" ]]; then
+  echo "This machine can't move to systemd-boot yet:"
+  exit 1
+fi

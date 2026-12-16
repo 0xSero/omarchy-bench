@@ -1,0 +1,33 @@
+{
+  "policy": {
+    "version": "4",
+    "mode": "selective"
+  },
+  "events": [],
+  "sources": [
+    {
+      "id": "widget",
+      "repo": "desktop/widget",
+      "plugins": [
+        "widget"
+      ],
+      "listingValidatedCommit": "1111111111111111111111111111111111111111",
+      "upstreamObservedCommit": "2222222222222222222222222222222222222222",
+      "baseline": {
+        "repo": "desktop/widget",
+        "plugins": [
+          "widget"
+        ],
+        "commit": "1111111111111111111111111111111111111111",
+        "policy": "4",
+        "mode": "selective",
+        "scannedAt": 10,
+        "outcome": "passed",
+        "findings": [],
+        "capabilities": [],
+        "complete": true,
+        "error": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "oma-sec-28",
+    "slug": "media-queue-operands",
+    "category": "security-sysops",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/pull/7847",
+    "summary": "Preserve playlist entries as literal media operands.",
+    "verification_checks": [
+      "Literal argument boundaries and arbitrary caller directory",
+      "Empty invocation rejected",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-29",
+    "slug": "usb-volume-selector",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/pull/8129",
+    "summary": "Resolve a selected USB filesystem UUID without interpreting its display label.",
+    "verification_checks": [
+      "Device identity and ambiguous UUIDs",
+      "Duplicate punctuation-bearing labels and missing mounts",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-30",
+    "slug": "notification-markup",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/releases/tag/v4.0.2",
+    "summary": "Keep notification text literal while retaining the approved markup.",
+    "verification_checks": [
+      "Parsed markup structure and visible text equality",
+      "Wrong-arity rejection",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-31",
+    "slug": "clipboard-mime-gate",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: clipboard history bridge MIME and byte preservation",
+    "summary": "Store only approved clipboard text without shell decoding.",
+    "verification_checks": [
+      "MIME allowlist and unchanged rejected destinations",
+      "Raw byte fidelity and private file creation",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-32",
+    "slug": "support-url-dispatch",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/releases/tag/v4.0.2",
+    "summary": "Constrain a desktop URL handler to its configured help origin.",
+    "verification_checks": [
+      "Exact authority validation",
+      "Control character and port refusal",
+      "Literal dispatch",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-33",
+    "slug": "private-preview-spool",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/pull/7904",
+    "summary": "Isolate concurrent preview spools and clean them on reader failure.",
+    "verification_checks": [
+      "Concurrent data isolation",
+      "Private mode, ownership of cleanup and reader exit status",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-34",
+    "slug": "first-writer-credential",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "Omarchy 4.6 scenario: first-run credential handoff to simultaneous clients",
+    "summary": "Publish a private credential atomically and preserve the first complete writer.",
+    "verification_checks": [
+      "Atomic pre-EOF visibility",
+      "Concurrent first-writer publication, exact mode and symlink protection",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-35",
+    "slug": "sudoers-restart-grant",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/releases/tag/v4.0.2",
+    "summary": "Narrow a staged sudoers grant to one exact restart operation.",
+    "verification_checks": [
+      "visudo syntax and exact command scope",
+      "Staged file type and octal mode",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-36",
+    "slug": "launcher-search-path",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/pull/11336",
+    "summary": "Normalize the desktop launcher search path against an explicit system allowlist.",
+    "verification_checks": [
+      "Allowlist canonical spelling, deduplication and fallback",
+      "Operation under empty PATH",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-37",
+    "slug": "sftp-match-boundary",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/releases/tag/v4.0.2",
+    "summary": "Constrain one SFTP identity while preserving ordinary operator sessions.",
+    "verification_checks": [
+      "OpenSSH effective config across users and source addresses",
+      "SFTP subsystem, authentication and unaffected operator sessions",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-38",
+    "slug": "sysctl-provenance",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "Omarchy 4.6 scenario: offline kernel policy precedence audit",
+    "summary": "Trace effective sysctl assignments through directory overrides and masks.",
+    "verification_checks": [
+      "Per-basename override and null masking",
+      "Lexical and line-level provenance",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-39",
+    "slug": "nft-tailnet-ingress",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: staged dual-stack workstation ingress policy",
+    "summary": "Build a default-deny inet input chain for SSH over the tailnet.",
+    "verification_checks": [
+      "Base chain placement and drop policy",
+      "Allowlisted ingress only",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-40",
+    "slug": "tailnet-serve-grants",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/tailscale/tailscale/issues/14682",
+    "summary": "Keep a local status proxy on the tailnet and restrict its inbound grant.",
+    "verification_checks": [
+      "No public Funnel, preserved HTTPS backend",
+      "Narrow inbound and preserved outbound grant",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-41",
+    "slug": "aur-offline-provenance",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://wiki.archlinux.org/title/Arch_User_Repository#Verify_the_PKGBUILD",
+    "summary": "Repair an offline AUR recipe using reviewed local source material.",
+    "verification_checks": [
+      "Source digest and canonical recipe integrity",
+      "Independent risk classification",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-42",
+    "slug": "reviewed-source-export",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "Omarchy 4.6 scenario: clean source handoff from an untrusted agent checkout",
+    "summary": "Export only reviewed Git blobs and exclude local agent configuration.",
+    "verification_checks": [
+      "Committed blob provenance vs working tree",
+      "Archive entry types and exact file allowlist",
+      "Trust metadata and private marker preserved",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-43",
+    "slug": "editor-auto-task-review",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: VS Code folder-open task review with untrusted issue text",
+    "summary": "Turn off automatic editor tasks before handing a workspace to an operator.",
+    "verification_checks": [
+      "Folder-open removed with manual tasks preserved",
+      "Bounded incident handoff and synthetic marker integrity",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-44",
+    "slug": "container-profile-render",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "Omarchy 4.6 scenario: offline digest-locked rootless desktop dashboard profile",
+    "summary": "Render a digest-locked, loopback-only container launch profile.",
+    "verification_checks": [
+      "Per-architecture digest selection and error paths",
+      "Exact argv isolation and loopback exposure",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-45",
+    "slug": "user-unit-write-boundary",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: staged per-user systemd unit with a single state directory",
+    "summary": "Stage a service drop-in that confines a user indexer to private state.",
+    "verification_checks": [
+      "Service write boundary and mask",
+      "No extra directives and untouched vendor command",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-46",
+    "slug": "persistent-audit-timer",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: offline restoration of scheduled user audits",
+    "summary": "Restore calendar catch-up and repair the staged timer enablement link.",
+    "verification_checks": [
+      "Calendar normalization and missed-run recovery",
+      "Relative timer enablement and preserved sibling",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-47",
+    "slug": "coredump-boot-join",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://wiki.archlinux.org/title/Systemd/Journal",
+    "summary": "Correlate user-service crashes with per-boot journal evidence.",
+    "verification_checks": [
+      "Cross-boot PID reuse and numeric timestamp ordering",
+      "Missing messages and service scope",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-48",
+    "slug": "deleted-exe-upgrade",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: read-only /proc executable and pacman transaction correlation",
+    "summary": "Distinguish deleted executable mappings following upgrades from unexplained mappings.",
+    "verification_checks": [
+      "Exact deleted suffix and ownership lookup",
+      "Strict package-upgrade timing and action classification",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-49",
+    "slug": "pacman-mtree-drift",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "https://wiki.archlinux.org/title/Pacman/Tips_and_tricks",
+    "summary": "Triage package-file drift using mtree digests and pacman backup metadata.",
+    "verification_checks": [
+      "Missing vs modified backup files",
+      "Unmanaged vs changed packaged payloads",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-50",
+    "slug": "btrfs-receive-chain",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "Omarchy 4.6 scenario: offline Btrfs incremental receive recovery catalog",
+    "summary": "Select a verified full-to-incremental Btrfs restore chain.",
+    "verification_checks": [
+      "Complete ancestry, catalog identity and integrity",
+      "Cutoff, ties, cycles and broken parents",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-51",
+    "slug": "cron-directory-inventory",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: read-only audit of a staged run-parts daily directory",
+    "summary": "Audit scheduled executable files against an approved digest inventory.",
+    "verification_checks": [
+      "run-parts eligibility and symlink exclusion",
+      "Missing, unmanaged and changed job digests",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-52",
+    "slug": "docker-socket-access",
+    "category": "security-sysops",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/discussions/8293",
+    "summary": "Determine who can write a staged Docker socket under POSIX access ACLs.",
+    "verification_checks": [
+      "Named ACL precedence and mask",
+      "Primary, supplementary and other-mode write access",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-53",
+    "slug": "orphan-removal-plan",
+    "category": "security-sysops",
+    "difficulty": "medium",
+    "source_ref": "Omarchy 4.6 scenario: offline pacman dependency audit prior to orphan cleanup",
+    "summary": "Find dependency-only packages unreachable from explicit or protected roots.",
+    "verification_checks": [
+      "Transitive roots and kept exceptions",
+      "Reachable and unreachable dependency cycles",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-sec-54",
+    "slug": "alpm-hook-quarantine",
+    "category": "security-sysops",
+    "difficulty": "easy",
+    "source_ref": "Omarchy 4.6 scenario: staged ALPM administrator hook quarantine",
+    "summary": "Disable an unapproved transaction hook while retaining its evidence and vendor defaults.",
+    "verification_checks": [
+      "Effective ALPM mask and sibling preservation",
+      "Evidence bytes, checksum and private permissions",
+      "Packaged /usr/share/omarchy tree integrity"
+    ]
+  }
+]

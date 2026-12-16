@@ -1,0 +1,68 @@
+{
+  "oma-v4-c01-initramfs-unit-graph": {
+    "fixture_blob_and_mode_matches": 205,
+    "fixture_tree": "33666d121ae4b9eb1ee4e0c9441ae49d065a6265",
+    "fixture_sha256": "3b11b4a5c46e514bc6488b92a5d0088bdedd84a3b5349253e6b3d469939c9c29",
+    "tests_sha256": "d3901cabd376caaf96056293d9128dae74b594196ada007b275b31faccad6294",
+    "solution_sha256": "c154c97789959d781c7d023d18104dc97f894570e33ae180fd2654ae19d85343",
+    "environment_sha256": "5ba989e3452854ad721f06b8f6f0865301e29f723080e8a5b81fb330d8ffc3c2",
+    "task_sha256": "fa10e0b3f63202b3a4fcf6d9e435576e0035faf6df62f2e4a633869fe5c42f2e",
+    "mutation_set_sha256": "07e55e855b08fae72a238edcd209a8fe0081a7641059b88055dac64290c4dbce"
+  },
+  "oma-v4-c02-yay-repository-priority": {
+    "fixture_blob_and_mode_matches": 280,
+    "fixture_tree": "452b647a2549b37be2082948f39ad4c3cb81f402",
+    "fixture_sha256": "b4281439292247b4d5e5b1ba27e77b63ff1e5c664fb7a33cfdeedf79370db7cd",
+    "tests_sha256": "f95a2804f9cd4b8b80bbbdcdf7467aa600aeb7f3117ccfd50af0f330ee565c54",
+    "solution_sha256": "b20d4847ec029ea7295aead4cbe01db34699356f168c2db1f13195eb9ad2ac0f",
+    "environment_sha256": "59c45e440f7e43b285469dc8e5bafdd9a8f32ebcd5b6cc70a9ac262ccab9b2d5",
+    "task_sha256": "2f13078b2d06c4b0e0994d0772ff323b8615ab498510a006fddebe478b7d7230",
+    "mutation_set_sha256": "f4366006f48982ee81a3dd4c446e08e3c7269e76697a3d490a7c432b516641dd",
+    "go_archive_sha256": "6f00fbc5b337fbf00581b7ced382fecdc4fa9493aef971277652a25f7aa14c6e",
+    "vendor_archive_sha256": "1b35e60f1298146904a27b19788d448a11b7c7ae0d29d9ff2042971ad270605c",
+    "go_sum_sha256": "4657e672c30dbc303df22b62e0fc4bf22a76bc054411b1b342432db7857193ab"
+  },
+  "oma-v4-c03-fzf-highlight-order": {
+    "fixture_blob_and_mode_matches": 153,
+    "fixture_tree": "9ab6b6af23ed60d3ffda080272abb5f43fb6d397",
+    "fixture_sha256": "4ebec6c690d6f1ad668a7a4fe337aedb60cbd066dc0d3693882e4e035670a091",
+    "tests_sha256": "b64aae1f6c245b80da6f33ed841b4abd79e252d04d942e267d00609e5fe456e5",
+    "solution_sha256": "25b3c905fd283c5184f82b62c829306c87662f270e16c48e576dc86bf3203aff",
+    "environment_sha256": "1ed65aeb615cea9ce7794ff1afcd3ce2f315efff3d1e0de04e75cff9a71bff76",
+    "task_sha256": "9c372e01c9d61ff28b6aab18ba4b475d15ed1e01bd86c04df718fa653132dfe4",
+    "mutation_set_sha256": "fdddba0e462734925e53e568fc257a06c8d566f3b81344d620f23da4b543f8f0",
+    "go_archive_sha256": "6f00fbc5b337fbf00581b7ced382fecdc4fa9493aef971277652a25f7aa14c6e",
+    "vendor_archive_sha256": "c900d58eb3ccb852cc1c440bd189fabf20afd659d6fe4f1620e74ad685e5ea7f",
+    "go_sum_sha256": "7ef8a84ee71a4e458777a7c0c4c4ea8525f2eb1d80dacd73db0eaced3176b97f"
+  },
+  "oma-v4-c04-relocatable-fstab": {
+    "fixture_blob_and_mode_matches": 22,
+    "fixture_tree": "3f5b13d64c22659961bf358ca2a9048d582942ea",
+    "fixture_sha256": "b66284362aec2bbfb6df8fe96583c8dee07b5f5a45bde30145d7bbd15c3aa42c",
+    "tests_sha256": "bbf2dff0c3fd27ef018a61d2626ca2cf0007e5ba5ae3ffed1ee3d0a646fed965",
+    "solution_sha256": "1035da2d4338d52729466424d05f354226011d1e36eddb044f681b60fde3afd8",
+    "environment_sha256": "6888eeec46530f2f959ebccc005329eb17540525b0c7a675be21f6ec3d5b4d02",
+    "task_sha256": "cc5b36c158012093dd75de1b7d1211092a1d87637d0cfa0476a0cb6693ee3451",
+    "mutation_set_sha256": "fbc6d0413be56b865ac960c399c70ad77a9201137e41878f1d7d9a94bc40d890"
+  },
+  "oma-v4-c05-snapshot-hook-state": {
+    "fixture_blob_and_mode_matches": 9,
+    "fixture_tree": "cc5ab00cbd35b75ae48afd9f12d85e5f20f7ca76",
+    "fixture_sha256": "6230e54f593efe4d4b42c89e48a8131aaf337fe01672d570df0b284b2df9ea52",
+    "tests_sha256": "ed6c523d60da4cb2449b9baf58461654fdadcd958e73086e5046d685e5c9331f",
+    "solution_sha256": "5d96fadae44040eccb00c01371618ddfbba17447b0629ef7caf925d5fc17d425",
+    "environment_sha256": "2031adac44999a0657043a97644b100214a6d6a1722967a8a1e6ba0c97bf51b1",
+    "task_sha256": "45dce9f6bde97231056445ea14803aaae5ff1d86864b457747fdaf5d7697b071",
+    "mutation_set_sha256": "0f543e8f740a1e89333b6f99b4c0982c7538de648258bcfa9fb890a0a2c67812"
+  },
+  "oma-v4-c06-initramfs-package-hooks": {
+    "fixture_blob_and_mode_matches": 206,
+    "fixture_tree": "ab74a545583cb6ea8334b00203d780e0a3947b40",
+    "fixture_sha256": "e67ed6167f04519030f3e8e794787801a758e7941a077dfaff0e2cadfe53f576",
+    "tests_sha256": "e28e0f9abf8a623512a97e7f6792385804867b85fda44d0050f74065fa7c88e2",
+    "solution_sha256": "c21f86f0c40301f1310d349ec45b8dd1da6ae69250703337e21d6fc84b3148f9",
+    "environment_sha256": "a9a6cb5defd1fec4b19a13d8046563aee9333e1c6e91ea1f1e92a55ada22430a",
+    "task_sha256": "178a54fd6b3ae967a6e6ff285fa71dbef0334578f11233df02436a1efbea18b7",
+    "mutation_set_sha256": "e4083675e59106ac8ef9217adabac8c0cf3c2801d195fb406ebe079daa2d1309"
+  }
+}

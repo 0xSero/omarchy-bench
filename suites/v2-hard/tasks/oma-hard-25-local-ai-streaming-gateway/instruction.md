@@ -1,0 +1,9 @@
+# Streaming completions stall when a local model is warming up
+The desktop client sometimes sees doubled completions, incomplete event frames, or a quota error immediately after another client starts streaming. Fix the loopback gateway used by the local AI panel.
+
+`python gateway.py CONFIG` binds 127.0.0.1 at config.port (0 allowed) and prints its chosen port on stdout. POST /v1/chat/completions accepts OpenAI JSON requests. CONFIG has keys_file (JSON client-name to secret mapping, exactly mode 0600), capacity, refill_per_second, timeout (seconds), models (public alias to {model,upstreams}, ordered HTTP base URLs). Refuse to start with insecure key permissions. Authenticate a Bearer secret using constant-time equality. Return 401 for missing/invalid credentials, 404 for unknown model and 429 on exhausted client budget. A valid known-model request costs one token; buckets start full, refill continuously on monotonic time and saturate at capacity.
+
+Rewrite only the model field on upstream POST /v1/chat/completions. On 503 or a timeout before the first body byte, try the next upstream. If all are unavailable return 502. Once bytes have arrived, a later disconnect or timeout must never replay the request. Forward ordinary JSON replies and stream SSE events as they complete, without waiting for EOF. Emit UTF-8 data lines with exactly one space after the colon and LF endings, multi-line data in the same event, one blank line between records; ignore comments/other fields and incomplete final records. Preserve the [DONE] event.
+Quotas(capacity, rate, clock) is also used directly by the offline panel and accepts a monotonic clock callable. Unauthenticated requests, malformed requests and unknown models do not spend a token.
+
+The plugin checkout is at `/home/omarchy/local-ai-streaming-gateway`. Preserve the existing public interfaces, passing unit tests, and packaged files under `/usr/share/omarchy/`. Run the project offline.

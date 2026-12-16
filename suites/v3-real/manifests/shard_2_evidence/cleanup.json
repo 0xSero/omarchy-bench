@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-12-08T10:33:43.089898+00:00",
+  "removed_tags": [
+    "shard2-04-eaba4:latest",
+    "shard2-05-eaba4:latest",
+    "shard2-06-eaba4:latest"
+  ],
+  "remaining_owned_tags": [],
+  "remaining_owned_containers": [],
+  "base_preserved": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c"
+}

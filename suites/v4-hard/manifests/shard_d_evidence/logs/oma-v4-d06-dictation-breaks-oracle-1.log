@@ -1,0 +1,7 @@
+RUN_VERIFIER
+PASS clipboard and copy-last agree for adjacent and edge breaks split across deliveries
+RESULT exit=0 reward=1
+----------------------------------------------------------------------
+Ran 16 tests in 0.445s
+
+OK

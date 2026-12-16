@@ -1,0 +1,23 @@
+host=eval-host case=main-entry-only repetition=2 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409
+...F...                                                                  [100%]
+=================================== FAILURES ===================================
+______________________________ test_named_action _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_named_action0')
+
+    def test_named_action(tmp_path):
+        path = desktop(tmp_path, "echo main", r'echo "field\svalue" ""')
+        _, argv = arguments(launch(tmp_path, [path + ":Edit"]))
+>       assert argv == ["echo", "field value", ""]
+E       AssertionError: assert ['echo', 'fieldsvalue', ''] == ['echo', 'field value', '']
+E         
+E         At index 1 diff: 'fieldsvalue' != 'field value'
+E         Use -v to get more diff
+
+/tests/behavior.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_named_action - AssertionError: assert ['...
+1 failed, 6 passed in 0.69s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409

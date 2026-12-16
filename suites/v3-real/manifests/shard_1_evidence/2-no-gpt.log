@@ -1,0 +1,55 @@
+image=sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66 network=none gpu_requests=null tests_rw=false
+....FFFF........                                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_unsupported_or_unreadable_table[dos] ___________________
+
+table = 'dos'
+
+    @pytest.mark.parametrize("table", ["dos", "mac", "", "unreadable"])
+    def test_unsupported_or_unreadable_table(table):
+>       assert "GPT" in switch("layout", "vfat /dev/vda1", PTTYPE=table)
+E       assert 'GPT' in "Snapper isn't set up, so there would be no snapshots to boot.\n"
+E        +  where "Snapper isn't set up, so there would be no snapshots to boot.\n" = switch('layout', 'vfat /dev/vda1', PTTYPE='dos')
+
+/tests/test_outputs.py:40: AssertionError
+__________________ test_unsupported_or_unreadable_table[mac] ___________________
+
+table = 'mac'
+
+    @pytest.mark.parametrize("table", ["dos", "mac", "", "unreadable"])
+    def test_unsupported_or_unreadable_table(table):
+>       assert "GPT" in switch("layout", "vfat /dev/vda1", PTTYPE=table)
+E       assert 'GPT' in "Snapper isn't set up, so there would be no snapshots to boot.\n"
+E        +  where "Snapper isn't set up, so there would be no snapshots to boot.\n" = switch('layout', 'vfat /dev/vda1', PTTYPE='mac')
+
+/tests/test_outputs.py:40: AssertionError
+____________________ test_unsupported_or_unreadable_table[] ____________________
+
+table = ''
+
+    @pytest.mark.parametrize("table", ["dos", "mac", "", "unreadable"])
+    def test_unsupported_or_unreadable_table(table):
+>       assert "GPT" in switch("layout", "vfat /dev/vda1", PTTYPE=table)
+E       assert 'GPT' in "Snapper isn't set up, so there would be no snapshots to boot.\n"
+E        +  where "Snapper isn't set up, so there would be no snapshots to boot.\n" = switch('layout', 'vfat /dev/vda1', PTTYPE='')
+
+/tests/test_outputs.py:40: AssertionError
+_______________ test_unsupported_or_unreadable_table[unreadable] _______________
+
+table = 'unreadable'
+
+    @pytest.mark.parametrize("table", ["dos", "mac", "", "unreadable"])
+    def test_unsupported_or_unreadable_table(table):
+>       assert "GPT" in switch("layout", "vfat /dev/vda1", PTTYPE=table)
+E       assert 'GPT' in "Snapper isn't set up, so there would be no snapshots to boot.\n"
+E        +  where "Snapper isn't set up, so there would be no snapshots to boot.\n" = switch('layout', 'vfat /dev/vda1', PTTYPE='unreadable')
+
+/tests/test_outputs.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_unsupported_or_unreadable_table[dos] - ...
+FAILED ../tests/test_outputs.py::test_unsupported_or_unreadable_table[mac] - ...
+FAILED ../tests/test_outputs.py::test_unsupported_or_unreadable_table[] - ass...
+FAILED ../tests/test_outputs.py::test_unsupported_or_unreadable_table[unreadable]
+4 failed, 12 passed in 1.87s
+System tree integrity passed
+test_exit=1 reward=0

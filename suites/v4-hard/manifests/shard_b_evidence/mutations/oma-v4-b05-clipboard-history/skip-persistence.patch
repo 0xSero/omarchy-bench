@@ -1,0 +1,68 @@
+--- a/internal/providers/clipboard/clipboard.go
++++ b/internal/providers/clipboard/clipboard.go
+@@ -452,6 +452,7 @@
+ 		}
+ 	case ActionRemove:
+ 		mu.Lock()
++		defer mu.Unlock()
+ 
+ 		if _, ok := clipboardhistory[identifier]; ok {
+ 			if clipboardhistory[identifier].Img != "" {
+@@ -468,38 +469,35 @@
+ 				}
+ 			}
+ 
+-			saveToFile()
+-		}
+-
+-		mu.Unlock()
++			// state already updated
++		}
+ 	case ActionUnpin:
+ 		mu.Lock()
++		defer mu.Unlock()
+ 
+ 		if val, ok := clipboardhistory[identifier]; ok {
+ 			val.Pinned = false
+ 
+-			saveToFile()
++			// state already updated
+ 		}
+ 
+ 		setupModes()
+-
+-		mu.Unlock()
+ 	case ActionPin:
+ 		mu.Lock()
++		defer mu.Unlock()
+ 
+ 		if val, ok := clipboardhistory[identifier]; ok {
+ 			val.Pinned = true
+ 
+-			saveToFile()
++			// state already updated
+ 		}
+ 
+ 		if !slices.Contains(availableModes, ActionPinnedOnly) {
+ 			availableModes = append(availableModes, ActionPinnedOnly)
+ 		}
+-
+-		mu.Unlock()
+ 	case ActionRemoveAll:
+ 		mu.Lock()
++		defer mu.Unlock()
+ 
+ 		for k, v := range clipboardhistory {
+ 			if v.Pinned {
+@@ -513,10 +511,9 @@
+ 			}
+ 		}
+ 
+-		saveToFile()
++		// state already updated
+ 		currentMode = ActionCombined
+ 		setupModes()
+-		mu.Unlock()
+ 	case ActionCopy:
+ 		cmd := exec.Command("sh", "-c", config.Command)
+ 

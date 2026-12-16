@@ -1,0 +1,5 @@
+# Keep portable settings overrides when theme defaults change
+
+Work in `/home/omarchy/.config/omarchy/plugins/workshop.settings-overrides`. Use `python3 tool.py [INPUT.json]`. With no argument it reads one JSON value from stdin. Write one JSON value to stdout on success. The settings panel exports a sparse override document. Given defaults and current JSON objects, visit only keys present in current. Omit values identical to defaults (JSON booleans differ from numbers; numerically equal numbers compare equal, including inside arrays). When both values are objects recurse and omit empty differences. For any new key or changed non-object value store current verbatim, including null, arrays, and empty objects. Missing current keys inherit defaults. Preserve the plugin ID workshop.settings-overrides, its panel entry point and the public QML interface (inputFile, refresh(), result). Its manifest must pass omarchy-plugin-validate.
+
+Keep all changes local to the project. Never modify `/usr/share/omarchy/`.

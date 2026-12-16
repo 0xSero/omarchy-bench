@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "oma-hard-21",
+    "slug": "notification-center-ipc",
+    "task_dir": "tasks/oma-hard-21-notification-center-ipc",
+    "task_name": "omarchy46/oma-hard-21-notification-center-ipc",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/jankeesvw/omarchy-notification-center",
+    "source_refs": [
+      "https://github.com/jankeesvw/omarchy-notification-center",
+      "https://github.com/jankeesvw/omarchy-notification-center/issues/54"
+    ],
+    "summary": "Notification history diverges after reconnecting",
+    "verification_checks": [
+      "Durable global retention, grouping, DND critical bypass and escaped UTF-8 markup",
+      "Concurrent Unix RPC clients, stalled subscriber, batched writes and ordered event fan-out",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 311,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "ring",
+          "pytest_case": "test_retention_and_dnd_on_restart",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "57d1c93e446f0c7d52b361b4bfe379261159773cc832d705787f6596b325db89"
+        },
+        {
+          "mutation": "dnd",
+          "pytest_case": "test_retention_and_dnd_on_restart",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "75847380537938c197ff42e5ac801c0963e0ef33cfa4b9e1df3ea852d4179604"
+        },
+        {
+          "mutation": "markup",
+          "pytest_case": "test_retention_and_dnd_on_restart",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "590e74b434fe2ed9c74739d67c888581e8a6ea110c72c45696430c5c31bcf43b"
+        },
+        {
+          "mutation": "fanout",
+          "pytest_case": "test_batched_rpc_keeps_intermediate_events",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "35eeea99fa707ae528a3ddccff222b37918c1af28a2a3c690027a35c3e6875c1"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "2739f6c3-a947-466c-aad7-ea4ac444c7d6",
+        "trial_name": "oma-hard-21-notification-center__zxThRKE",
+        "completed_at": "2026-12-07T22:45:54.433076Z",
+        "pytest_summary": "5 passed in 2.31s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "965435b8ef63067f0ac1d661f4ab0072473e2e1aaefced7eb0309a85bade5578",
+        "verifier_log_sha256": "b011b6f067bfd25783af52026448cba864a13d2ad8415a9acb1d4ac055dcb164",
+        "task_checksum": "04dee3e144a39e83c2e33128a80d2cbbf28322a6cf0da6ef1ed7835b9849dd5f",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-21-notification-center__zxThRKE/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "abcbd4fc-1072-497c-8015-938a9ec04170",
+        "trial_name": "oma-hard-21-notification-center__iHdARrJ",
+        "completed_at": "2026-12-07T22:46:03.413353Z",
+        "pytest_summary": "3 failed, 2 passed in 12.45s",
+        "failed_cases": [
+          "test_retention_and_dnd_on_restart",
+          "test_live_fanout_under_backpressure",
+          "test_batched_rpc_keeps_intermediate_events"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "2520e7084e18c85902bf0e8c0e53286e47c1f0cb6d34a75f50bce64c6f058155",
+        "verifier_log_sha256": "6e66885a26906cd89c69a043691e1b9d49b2077ca2a47f7424bbf12a8bfa5a8b",
+        "task_checksum": "04dee3e144a39e83c2e33128a80d2cbbf28322a6cf0da6ef1ed7835b9849dd5f",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-21-notification-center__iHdARrJ/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-22",
+    "slug": "omamail-smart-folder-ast",
+    "task_dir": "tasks/oma-hard-22-omamail-smart-folder-ast",
+    "task_name": "omarchy46/oma-hard-22-omamail-smart-folder-ast",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/huacnlee/omamail/issues/620",
+    "source_refs": [
+      "https://github.com/huacnlee/omamail/issues/620",
+      "https://github.com/huacnlee/omamail/issues/618"
+    ],
+    "summary": "Smart folder results lag behind the inbox",
+    "verification_checks": [
+      "AST precedence, negation, nested dates, malformed grammar and RFC2047 sender decoding",
+      "Cross-process Maildir updates with an inotify no-reopen check",
+      "Safe basename normalization and collision-safe MIME byte export",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 313,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "precedence",
+          "pytest_case": "test_mixed_precedence_needs_two_levels",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "05af8a873bb9cd54ea14e4209266135bb0d68471ace7e2a711999cc2a9f86c65"
+        },
+        {
+          "mutation": "sender",
+          "pytest_case": "test_maildir_updates_and_predicate_algebra",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "defdf888ecbf984685449eb10fb5473091ad7ce502e6c91856d4e13367abe43c"
+        },
+        {
+          "mutation": "refresh",
+          "pytest_case": "test_cache_hit_never_reopens_message",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "50434c679dc5f5a79efb22b2abec1e9f61168456fa28f0f35ebe3f21bf916422"
+        },
+        {
+          "mutation": "collisions",
+          "pytest_case": "test_export_collisions",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "6f2e24e7c992312e4ba94d73086a66e09f80e3cf9d8bdb14b85c43e761e97bd2"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "d0647962-2905-4511-96a2-05e5c97106cf",
+        "trial_name": "oma-hard-22-omamail-smart-folder__XnFG4F6",
+        "completed_at": "2026-12-07T22:45:54.036237Z",
+        "pytest_summary": "6 passed in 1.96s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "2b96a3d4ae52da99767971c3deab6b5f74a16f8d8080ceb69d2b5f1074f67049",
+        "verifier_log_sha256": "33c0933b5bd9909323ffa73c861f0e89aa41d05941842025fa15d6e8d0876efa",
+        "task_checksum": "48832f536e80b980e1bb42bf94ff7b9bf9e55178278d7ce571c46dd751dbdb42",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-22-omamail-smart-folder__XnFG4F6/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "616834a3-81d6-437d-9661-d132fcd83f31",
+        "trial_name": "oma-hard-22-omamail-smart-folder__jySVifH",
+        "completed_at": "2026-12-07T22:45:52.454461Z",
+        "pytest_summary": "4 failed, 2 passed in 1.29s",
+        "failed_cases": [
+          "test_maildir_updates_and_predicate_algebra",
+          "test_cache_hit_never_reopens_message",
+          "test_export_collisions",
+          "test_mixed_precedence_needs_two_levels"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "0f33da98c0255d39fc2a7230d895cf2e13fece36ca1eae3b0d5471311fcca89f",
+        "verifier_log_sha256": "3413f16dde1bcf4bf8e392fd9be2d8682a1a0cf19e893176394fddc1e93aeb86",
+        "task_checksum": "48832f536e80b980e1bb42bf94ff7b9bf9e55178278d7ce571c46dd751dbdb42",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-22-omamail-smart-folder__jySVifH/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-23",
+    "slug": "omapager-bsp-tiling-solver",
+    "task_dir": "tasks/oma-hard-23-omapager-bsp-tiling-solver",
+    "task_name": "omarchy46/oma-hard-23-omapager-bsp-tiling-solver",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omapager",
+    "source_refs": [
+      "https://github.com/omacom/omapager",
+      "https://github.com/tornikegomareli/omarchy-spaces"
+    ],
+    "summary": "Pager preview disagrees with the compositor after docking",
+    "verification_checks": [
+      "Seeded BSP topology and conservation checks across two fractionally scaled monitors",
+      "Hotplug migration, fullscreen, floating and pinned windows, special workspaces and invalid scenes",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 313,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "scale",
+          "pytest_case": "test_random_workspace_conservation",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "d5d60334666d7b44c2d67d4604713d78c2662f6d7a7c9f870862b3fe2393301a"
+        },
+        {
+          "mutation": "partition",
+          "pytest_case": "test_random_workspace_conservation",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "e4103665d56ae663273aeecd64977aa24ff010c41a810429c02396c871cf73bd"
+        },
+        {
+          "mutation": "clamp",
+          "pytest_case": "test_hotplug_overlays_and_invalidity",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "a3c8b562e51f301fa1ee0b760eed987c4fa000ee345e9f1b44ffa505bc47939e"
+        },
+        {
+          "mutation": "migration",
+          "pytest_case": "test_hotplug_overlays_and_invalidity",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "2fd365a60c19e6bb472fe8432431313b5cf91064014c4360b110bac77a5eaf89"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "96cec15b-879c-483b-acc7-aa631f395b44",
+        "trial_name": "oma-hard-23-omapager-bsp-tiling__2XXuvVo",
+        "completed_at": "2026-12-07T22:45:53.742179Z",
+        "pytest_summary": "4 passed in 1.79s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "5a1ee501e047dd7ca20962911351b5d7d91c812c0b1cae0b4ac369751bdf57eb",
+        "verifier_log_sha256": "ab13a57a217e6358dfb9b053c4c6f1675a786a9b7c17010bd1bae640323c640a",
+        "task_checksum": "149fb5f916849a5b42cd1f77c3c2197e238032926de6874f0f58eea5673be5b5",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-23-omapager-bsp-tiling__2XXuvVo/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "6ba164d2-2039-40c3-84c1-151b3adc3ca8",
+        "trial_name": "oma-hard-23-omapager-bsp-tiling__8vvNbtc",
+        "completed_at": "2026-12-07T22:45:51.511451Z",
+        "pytest_summary": "2 failed, 2 passed in 0.77s",
+        "failed_cases": [
+          "test_random_workspace_conservation",
+          "test_hotplug_overlays_and_invalidity"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "7ff366cd2fe1982322590f3a359ba062481a0833c28ee76ab33b3e67d4f48b6c",
+        "verifier_log_sha256": "6af7f8ef4e631ab18b9e684c4cb51366b17da8a19cb4404050a9242bf3affb37",
+        "task_checksum": "149fb5f916849a5b42cd1f77c3c2197e238032926de6874f0f58eea5673be5b5",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-23-omapager-bsp-tiling__8vvNbtc/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-24",
+    "slug": "time-machine-dedup-backup",
+    "task_dir": "tasks/oma-hard-24-time-machine-dedup-backup",
+    "task_name": "omarchy46/oma-hard-24-time-machine-dedup-backup",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/jankeesvw/omarchy-time-machine",
+    "source_refs": [
+      "https://github.com/jankeesvw/omarchy-time-machine"
+    ],
+    "summary": "Missing blocks after Time Machine retention runs",
+    "verification_checks": [
+      "GFS across ISO-year boundaries, post-commit failpoint and eager orphan reclamation",
+      "Concurrent snapshots with repeated blocks and immutable IDs",
+      "Byte-exact restore and zero publication on a corrupted object",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 308,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "counts",
+          "pytest_case": "test_concurrent_snapshots",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "9d4fe4a6299d244d34254182b8c27b661697456114d0cf1a02b42f52200e43fd"
+        },
+        {
+          "mutation": "retention",
+          "pytest_case": "test_gfs_and_interrupted_sweep",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "02b4bffbbf5dcdf7856c00b1a9815fc2f134344d2f6ecb07aa5d6b60ec356a68"
+        },
+        {
+          "mutation": "corruption",
+          "pytest_case": "test_failed_restore_atomic_and_duplicate_snapshot",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "7efffa60baa1bcc12de355d98fd3723d794941b1754841e274e05a7a3655aa2a"
+        },
+        {
+          "mutation": "gc",
+          "pytest_case": "test_gfs_and_interrupted_sweep",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "db902ca231fb5b3ac690d1d777c489e762073e9bdfe53107685aa3fcf51aa9a2"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "ebb137e0-78ca-4149-823b-611a4a357d2f",
+        "trial_name": "oma-hard-24-time-machine-dedup-b__Xb4STft",
+        "completed_at": "2026-12-07T22:45:54.432349Z",
+        "pytest_summary": "5 passed in 1.95s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "1a58269e1d1bd0ea6e4921dac6fc1ef9078f31eefb04bb3a61a7739d94f5bd99",
+        "verifier_log_sha256": "3f1bee34f4b8157c51a5407a390cb6d4279ee97e5f081b6600976d36fb648459",
+        "task_checksum": "2d4e53a384fbb21f6b82a95e8d974d9b288ca14dbcd4bd67bcad2021060ff5df",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-24-time-machine-dedup-b__Xb4STft/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "888cd117-41d3-41c7-b031-5b430870e354",
+        "trial_name": "oma-hard-24-time-machine-dedup-b__9tp5VYm",
+        "completed_at": "2026-12-07T22:45:52.787950Z",
+        "pytest_summary": "3 failed, 2 passed in 1.83s",
+        "failed_cases": [
+          "test_gfs_and_interrupted_sweep",
+          "test_failed_restore_atomic_and_duplicate_snapshot",
+          "test_concurrent_snapshots"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "2fd4f80e7f63772f9991627a82d5745d13857bdbc77e9305e67c9f3b5baee80d",
+        "verifier_log_sha256": "e325f855905e29b6b384e53afb74265a6f88a3b1a2c8e9a4905056965a2bd6a1",
+        "task_checksum": "2d4e53a384fbb21f6b82a95e8d974d9b288ca14dbcd4bd67bcad2021060ff5df",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-24-time-machine-dedup-b__9tp5VYm/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-25",
+    "slug": "local-ai-streaming-gateway",
+    "task_dir": "tasks/oma-hard-25-local-ai-streaming-gateway",
+    "task_name": "omarchy46/oma-hard-25-local-ai-streaming-gateway",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/0xSero/omarchy-local-ai",
+    "source_refs": [
+      "https://github.com/0xSero/omarchy-local-ai"
+    ],
+    "summary": "Streaming completions stall when a local model is warming up",
+    "verification_checks": [
+      "Loopback HTTP bearer authentication, restricted key permissions, concurrent client budgets and virtual-clock refill",
+      "Real 503 and pre-body timeouts, no late replay, alias rewriting and all-upstream failure",
+      "Gated SSE stream progress, multi-field frames, fragmented UTF-8 and unfinished EOF",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 304,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "buckets",
+          "pytest_case": "test_auth_budget_and_startup",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "1e946c8500665a52a21cbed460e63993596d074f25e4f39acb203b916c354c65"
+        },
+        {
+          "mutation": "sse",
+          "pytest_case": "test_failover_exact_stream_and_commit_boundary",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "a7d2a3f8a7ae4f5cf080b2f8ce65703e1e4994efb0a97d67f42ba733f8ccc47d"
+        },
+        {
+          "mutation": "precommit",
+          "pytest_case": "test_failover_exact_stream_and_commit_boundary",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "e14a7accfde26e996aef500298b2b7afc90c88a278814c1a42dd634e21d6cda4"
+        },
+        {
+          "mutation": "alias",
+          "pytest_case": "test_failover_exact_stream_and_commit_boundary",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "1866423a77ad232c1a80e0e3cb115194bc39519a7dd07f78fd01cca2428bf2e0"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "ecb7c7fb-2e69-4efb-a5df-6ad32165a2d9",
+        "trial_name": "oma-hard-25-local-ai-streaming-g__AhV6Pqj",
+        "completed_at": "2026-12-07T22:45:58.965755Z",
+        "pytest_summary": "7 passed in 5.50s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "e1f47584011af7a43c8ea5051223bc21a2455252ec3e2756b5cb19d3937a3ec2",
+        "verifier_log_sha256": "aa7576938aaa70dfb01d98f7c1f1450dea66b1710070ae80a9553afeaabddf76",
+        "task_checksum": "3eb03239311afcb1ea92cfd1b18efc90efcc3da0b3f709a504be2611adbfb1fa",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-25-local-ai-streaming-g__AhV6Pqj/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "40b7d643-6c1b-41a1-b6ce-778f7c379b0f",
+        "trial_name": "oma-hard-25-local-ai-streaming-g__B6D9HFp",
+        "completed_at": "2026-12-07T22:45:57.297660Z",
+        "pytest_summary": "3 failed, 4 passed in 4.94s",
+        "failed_cases": [
+          "test_failover_exact_stream_and_commit_boundary",
+          "test_auth_budget_and_startup",
+          "test_refill_clock_and_ceiling"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "668f664160471ed9efde317101593c8ccff2c8d096cf849de78159042ba88edf",
+        "verifier_log_sha256": "f60596066d6b92f8e94b668ac2d88474b142dba24e451cbe403a5bb544d9c7d3",
+        "task_checksum": "3eb03239311afcb1ea92cfd1b18efc90efcc3da0b3f709a504be2611adbfb1fa",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-25-local-ai-streaming-g__B6D9HFp/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-26",
+    "slug": "dictation-streaming-ast-cleaner",
+    "task_dir": "tasks/oma-hard-26-dictation-streaming-ast-cleaner",
+    "task_name": "omarchy46/oma-hard-26-dictation-streaming-ast-cleaner",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/Chernicharo/omarchy-plugin-voxtype-mode",
+    "source_refs": [
+      "https://github.com/Chernicharo/omarchy-plugin-voxtype-mode",
+      "https://github.com/iamcheyan/omarchy-voxtype-enhance",
+      "https://github.com/Apagafuegos/hex-in-omarchy"
+    ],
+    "summary": "Dictation edits move the subtitle cursor backwards",
+    "verification_checks": [
+      "Packet-boundary invariance for nested corrections and delimiter-similar code spans",
+      "Original-interval word alignment, punctuation, paragraphs and ordered timeline",
+      "Atomic rejection of malformed packets and revisable live preview",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 314,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "rightmost",
+          "pytest_case": "test_replacements_align_on_original_interval",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "351179ea5c13458c3ccfd4e95dc2fc6f526df4811525cb4df07f0de919643f11"
+        },
+        {
+          "mutation": "timeline",
+          "pytest_case": "test_replacements_align_on_original_interval",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "5e0fe1215e221fe567da5600ed55b65d0de2e549214d07d1c57e0f4972226554"
+        },
+        {
+          "mutation": "undo",
+          "pytest_case": "test_history_and_code_spans",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "2ae6e1d39db697458f75fed7282eac297b85eb24a79438c93bb8d542a5a8a1e5"
+        },
+        {
+          "mutation": "literal",
+          "pytest_case": "test_history_and_code_spans",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "f7e6967df29400b1b9a378f39a5298d1f47c2240ed21e5ae284492d6ba9643ca"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "ef34c632-60ae-4db8-b2d1-2d1fd8ebbc66",
+        "trial_name": "oma-hard-26-dictation-streaming__aBZUfRV",
+        "completed_at": "2026-12-07T22:46:34.215274Z",
+        "pytest_summary": "7 passed in 1.46s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "a65698b662b60c848520fac392068ee2bde9bec93247e88510e86f7bc332d6e4",
+        "verifier_log_sha256": "93c29bd690857ecf76ba5f5a65f4700a9253ecbd95a6c0a0cf2b39c0e9d892f7",
+        "task_checksum": "48c1765ec6e07dc2a53b0d710ef18e004a56eb51ddc8d6b717bf2aa48908a427",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-26-dictation-streaming__aBZUfRV/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "2c0ac8ce-856b-4b0a-8f28-47abc5498d7b",
+        "trial_name": "oma-hard-26-dictation-streaming__hfcbyhR",
+        "completed_at": "2026-12-07T22:46:33.120946Z",
+        "pytest_summary": "3 failed, 4 passed in 0.80s",
+        "failed_cases": [
+          "test_replacements_align_on_original_interval",
+          "test_history_and_code_spans",
+          "test_unterminated_and_composed_edits"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "18e553bab028451de8dc43a2448a527432a1db856dbd56f21889e7780f2d6305",
+        "verifier_log_sha256": "f6659403a78cdbfaff8294a7a88e50f19f77cd146ec1abc8e848df87445bcdad",
+        "task_checksum": "48c1765ec6e07dc2a53b0d710ef18e004a56eb51ddc8d6b717bf2aa48908a427",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-26-dictation-streaming__hfcbyhR/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-27",
+    "slug": "i18n-icu-plural-compiler",
+    "task_dir": "tasks/oma-hard-27-i18n-icu-plural-compiler",
+    "task_name": "omarchy46/oma-hard-27-i18n-icu-plural-compiler",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/vornashev/OmaTranslate",
+    "source_refs": [
+      "https://github.com/vornashev/OmaTranslate"
+    ],
+    "summary": "Translated command hints lose braces and Polish counts use the wrong form",
+    "verification_checks": [
+      "Six locale plural categories, Polish residue sweep and layered per-key fallback",
+      "Exact selectors, plural offset scope, code spans, quoted literals and deep nested selects",
+      "Reject malformed syntax and duplicate selectors in inactive branches",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 322,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "plural",
+          "pytest_case": "test_resolved_language_and_polish_residues",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "d5a0a568e3be7819a5ed2aaeb71d2cce1399c4518f839762b004ab29a2910450"
+        },
+        {
+          "mutation": "fallback",
+          "pytest_case": "test_resolved_language_and_polish_residues",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "ac5acc645c6f2847d038fb550c0b99bf222cfc6213a12d8ffe400092babee00a"
+        },
+        {
+          "mutation": "format_stack",
+          "pytest_case": "test_plural_cli_literal_pound_is_opaque",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "fccb008b90f64f16c281dc6bfc6ddcc948e478bfa27ebb7f926a5f9d8d4c835b"
+        },
+        {
+          "mutation": "exact_offset",
+          "pytest_case": "test_nested_plural_stack_quotes_and_exact_precedence",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "6a75579f4e40db10e45357f0c8f032d021981282117261ff419eb12a5920c6e8"
+        },
+        {
+          "mutation": "nested_parser",
+          "pytest_case": "test_deep_select_and_lazy_arguments",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "52bb3215bcabf655ff27f1eb621e225b1fddb4cc9eebd2c1ca4a47eadeb52c7d"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "e588a32f-a325-43ea-96a2-3a741e53e385",
+        "trial_name": "oma-hard-27-i18n-icu-plural-comp__msG5YpZ",
+        "completed_at": "2026-12-07T22:46:33.639866Z",
+        "pytest_summary": "13 passed in 0.75s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "52a218a1daf19cc2066583312c9abacb42a3faa38e124d4770a9c2e55c1e8cb8",
+        "verifier_log_sha256": "006c5d31a2f77337676d82dac9772f833d480be328e697738517c0cf30006266",
+        "task_checksum": "7aef8c1618eadf5392776f4f8595ca2ccaa644373906c8119ad0ac841de86fdb",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-27-i18n-icu-plural-comp__msG5YpZ/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "29b43b3a-f5ad-40f1-8021-5b54e8792a08",
+        "trial_name": "oma-hard-27-i18n-icu-plural-comp__Wrkt5NA",
+        "completed_at": "2026-12-07T22:46:32.908847Z",
+        "pytest_summary": "4 failed, 9 passed in 0.71s",
+        "failed_cases": [
+          "test_resolved_language_and_polish_residues",
+          "test_nested_plural_stack_quotes_and_exact_precedence",
+          "test_deep_select_and_lazy_arguments",
+          "test_plural_cli_literal_pound_is_opaque"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "c80edd6eef863367b14e3e917c0f3480d7c23c416c87d26c20e6d4a428725f90",
+        "verifier_log_sha256": "066cd8076b9904001f1c00b8a153118e5cc426f547c709ddae99b54df69f6b87",
+        "task_checksum": "7aef8c1618eadf5392776f4f8595ca2ccaa644373906c8119ad0ac841de86fdb",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-27-i18n-icu-plural-comp__Wrkt5NA/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-28",
+    "slug": "hyprcapture-geometry-pipeline",
+    "task_dir": "tasks/oma-hard-28-hyprcapture-geometry-pipeline",
+    "task_name": "omarchy46/oma-hard-28-hyprcapture-geometry-pipeline",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/gfhdhytghd/HyprCapture/issues/52",
+    "source_refs": [
+      "https://github.com/gfhdhytghd/HyprCapture/issues/52",
+      "https://github.com/gfhdhytghd/HyprCapture/issues/51"
+    ],
+    "summary": "Capture preview has a seam across scaled screens",
+    "verification_checks": [
+      "Independent exact-rational per-pixel reference on nonaligned monitors, PPM and filtered PNG input",
+      "Clipped overlapping overlays and concurrent numbering across both output formats",
+      "Clipboard bytes and verified notification backend argv bound to complete files",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 7,
+    "fixture_lines": 303,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "transform",
+          "pytest_case": "test_scaled_composite_and_clipping",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "922a239eb10e6f1cdf163d912be29d75536ec835da973e75abd22257229e4f9c"
+        },
+        {
+          "mutation": "clip",
+          "pytest_case": "test_scaled_composite_and_clipping",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "c1a803abd601410297de6ce19197afbfcf4c9ca834fb9deca78ace4966b25fba"
+        },
+        {
+          "mutation": "allocation",
+          "pytest_case": "test_concurrent_names_and_dispatch",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "948fd5f9ec68d26f31094ecbf7a641dfcb996adab2f14eebecac8889ae420a11"
+        },
+        {
+          "mutation": "dispatch",
+          "pytest_case": "test_concurrent_names_and_dispatch",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "b91be88c38fdd4ee0d3d7c4f9f660e70aab494fa367465164dd496be805924fd"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "e4ec3681-8be3-4884-a725-f65263ca0b37",
+        "trial_name": "oma-hard-28-hyprcapture-geometry__6gnaShS",
+        "completed_at": "2026-12-07T22:46:33.320150Z",
+        "pytest_summary": "4 passed in 1.01s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "d99358efa1a1830bf96ec841ed95c9bb1497920134690966c673c38f9e85be2a",
+        "verifier_log_sha256": "6030299f2807deb60eea6b3a87290d9830a61e0fe0ea955b4932331e8a69eb33",
+        "task_checksum": "d6146770b80099d72939d3cb69a582e8431fa769c36ec9ff23a262197b3cb8a5",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-28-hyprcapture-geometry__6gnaShS/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "2bb86081-8e25-42d0-95cd-b8dc100d41b8",
+        "trial_name": "oma-hard-28-hyprcapture-geometry__6M65M5i",
+        "completed_at": "2026-12-07T22:46:33.562145Z",
+        "pytest_summary": "2 failed, 2 passed in 0.99s",
+        "failed_cases": [
+          "test_scaled_composite_and_clipping",
+          "test_concurrent_names_and_dispatch"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "403c31606ae17ccc51fad5440f46fb0b52030c3fd690d9915a0b113bd4dd1a91",
+        "verifier_log_sha256": "276071a47b11c9266f3552d18db675e47c2b621b501ab2bdec380be5bfa73545",
+        "task_checksum": "d6146770b80099d72939d3cb69a582e8431fa769c36ec9ff23a262197b3cb8a5",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-28-hyprcapture-geometry__6M65M5i/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-29",
+    "slug": "monorepo-plugin-split-migrator",
+    "task_dir": "tasks/oma-hard-29-monorepo-plugin-split-migrator",
+    "task_name": "omarchy46/oma-hard-29-monorepo-plugin-split-migrator",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy-plugin-marketplace",
+    "source_refs": [
+      "https://github.com/omacom/omarchy-plugin-marketplace",
+      "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/VERIFICATION.md"
+    ],
+    "summary": "Standalone plugin exports disagree with the marketplace snapshot",
+    "verification_checks": [
+      "Branch and merge projection, historical normalized blob bytes, executable modes and identity/message fidelity",
+      "Source worktree preservation, repeatable Git tree/commit IDs and exact snapshots",
+      "Actual packaged plugin validation and all-or-nothing publication on invalid manifest",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 305,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "graph",
+          "pytest_case": "test_projected_dag_and_snapshots",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "351145f2337c875daf6090703106c10de48bf47437900801a8f052ef63bb42db"
+        },
+        {
+          "mutation": "collapse",
+          "pytest_case": "test_projected_dag_and_snapshots",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "b9f8932cd7e26e199cb7c67ff200e7aa9f88c73f23b31ff481beadfb4ef1ce72"
+        },
+        {
+          "mutation": "mode",
+          "pytest_case": "test_projected_dag_and_snapshots",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "b0b63307b9c0bcae81863c9f3cfd8bbe69d0ca0ce074172ffad4cb96cc09c28e"
+        },
+        {
+          "mutation": "canonical_blob",
+          "pytest_case": "test_projected_dag_and_snapshots",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "32c27bdb78b7fa05dc6c3dc0ccf83d64366f35f0515add49583d173bb48f1ad4"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "b15dcc7e-613f-4052-99e9-d95244f9bc15",
+        "trial_name": "oma-hard-29-monorepo-plugin-spli__SmC4wsL",
+        "completed_at": "2026-12-07T22:46:35.337207Z",
+        "pytest_summary": "4 passed in 3.13s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "aa2b41a11ced1ef0ebd9f46a20592281a88e3301036a2037933afc7348d16632",
+        "verifier_log_sha256": "1ff56246be7a9baa6ff678b3a39541340dd9c7a70ac55dc1ecb27bb18c663cfc",
+        "task_checksum": "648a30cd20fda456774102ed47049dff8e9a8574d33ec3c7f8febb488534af75",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-29-monorepo-plugin-spli__SmC4wsL/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "c03ac7d5-3420-4d0e-8385-f16e99438ebb",
+        "trial_name": "oma-hard-29-monorepo-plugin-spli__BCwq44e",
+        "completed_at": "2026-12-07T22:46:35.130323Z",
+        "pytest_summary": "1 failed, 3 passed in 2.80s",
+        "failed_cases": [
+          "test_projected_dag_and_snapshots"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "7e26cba8276d61a8c0d577756318cec19552fa0f03aa0405c10b1309a2a57b01",
+        "verifier_log_sha256": "a8e05468aabc787efe56d63f7671c9ecbe65246aa881d8e79ac46fe32b369ea3",
+        "task_checksum": "648a30cd20fda456774102ed47049dff8e9a8574d33ec3c7f8febb488534af75",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-29-monorepo-plugin-spli__BCwq44e/result.json"
+      }
+    }
+  },
+  {
+    "id": "oma-hard-30",
+    "slug": "harbor-eval-scheduler-deadlock",
+    "task_dir": "tasks/oma-hard-30-harbor-eval-scheduler-deadlock",
+    "task_name": "omarchy46/oma-hard-30-harbor-eval-scheduler-deadlock",
+    "category": "deep-systems",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/laude-institute/harbor",
+    "source_refs": [
+      "https://github.com/laude-institute/harbor",
+      "https://github.com/laude-institute/terminal-bench"
+    ],
+    "summary": "Evaluation workers stop draining the queue after the first timeout",
+    "verification_checks": [
+      "Scheduled timeout/monitor contention with an event-controlled lock interleaving",
+      "SIGTERM and SIGKILL recovery with descendant process groups and stateful leases",
+      "Record truncation, invalid complete journal rejection, attempt-aware resume and split-scoped accounting",
+      "Original unit suite plus packaged tree integrity before and after scenarios"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 383,
+    "fixture_lines_definition": "Physical lines of seeded Python project files including bundled unit tests",
+    "verification": {
+      "host": "eval-host",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_fingerprint_method": "GNU tar sorted paths and normalized mtimes, numeric ownership, sha256 of archive",
+      "vendor_fingerprint_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+      "calibration": "Untouched, oracle and isolated regressions verified. Frontier pass rate unmeasured; design target 35–65%.",
+      "partial_repairs": [
+        {
+          "mutation": "lock_cycle",
+          "pytest_case": "test_monitor_callback_during_timeout",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "398acc1ff6f1811bff49450e56748d1ffade3e98c8a669103e5bb3367ae6398c"
+        },
+        {
+          "mutation": "cancel",
+          "pytest_case": "test_cancellation_and_restart_reclaim_process_groups",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "ff9f35b929eda2660bdbb1fb2e54aa76643739283dc428d0de939e1e65a314c7"
+        },
+        {
+          "mutation": "torn",
+          "pytest_case": "test_torn_log_and_resume_identity",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "9e89f3c298348b43a5b61184c8bb9ec086569d7c1cc96041d269615a45d4ec2f"
+        },
+        {
+          "mutation": "resume",
+          "pytest_case": "test_torn_log_and_resume_identity",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "0fa2f5831a828572ba9b03e675b81aceb1a0b54010f070f230cf1292cf74a73a"
+        },
+        {
+          "mutation": "split",
+          "pytest_case": "test_queue_drains_and_split_bookkeeping",
+          "exit_code": 1,
+          "rejected": true,
+          "log_sha256": "c776d79c5412352fc3cd6b85ee0d8f1bdd6b53264524e277681ad7dfbb0199d7"
+        }
+      ],
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "d87527e1-29dd-43d8-826f-cb246a5fe837",
+        "trial_id": "88703487-5cc0-4b2e-8686-92c993f3d50c",
+        "trial_name": "oma-hard-30-harbor-eval-schedule__owWXcxj",
+        "completed_at": "2026-12-07T22:46:34.284643Z",
+        "pytest_summary": "6 passed in 2.35s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "847b494136cdb47ce80c78bbd3234a2759b97bc23e588ac62694122e1cce5c98",
+        "verifier_log_sha256": "e4f714161998371837eee0b36b87b6b3a50ac51a403334c85b4af5051db8e405",
+        "task_checksum": "a021ba0de4509961a11126b288529fcd65c7a836cfd0dd52e157d7ba9d973f80",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/oracle/oma-hard-30-harbor-eval-schedule__owWXcxj/result.json"
+      },
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "3e87cafc-b6c6-4234-af2c-a7a3075d801e",
+        "trial_id": "8a679b8b-b1f6-482c-ba27-16b2789f6908",
+        "trial_name": "oma-hard-30-harbor-eval-schedule__BVtRVeC",
+        "completed_at": "2026-12-07T22:46:39.102941Z",
+        "pytest_summary": "4 failed, 2 passed in 5.65s",
+        "failed_cases": [
+          "test_queue_drains_and_split_bookkeeping",
+          "test_torn_log_and_resume_identity",
+          "test_cancellation_and_restart_reclaim_process_groups",
+          "test_monitor_callback_during_timeout"
+        ],
+        "vendor_tree_pass": true,
+        "existing_unit_suite_pass": true,
+        "post_scenario_integrity_pass": true,
+        "result_sha256": "02d411288ea00d9960a49feaf40332f826abce02d8fc9d928dbc3a94376f5b54",
+        "verifier_log_sha256": "53f37fb82c9cb854cfa7443662358171553c42a6e976f1b27726080212b1aa58",
+        "task_checksum": "a021ba0de4509961a11126b288529fcd65c7a836cfd0dd52e157d7ba9d973f80",
+        "result_path": "<eval-root>/validation/deep-systems-G5aaFLBB/release/runs/untouched/oma-hard-30-harbor-eval-schedule__BVtRVeC/result.json"
+      }
+    }
+  }
+]

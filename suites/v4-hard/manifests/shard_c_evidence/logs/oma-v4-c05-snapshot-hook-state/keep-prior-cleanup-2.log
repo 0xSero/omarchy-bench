@@ -1,0 +1,75 @@
+SETUP_OK
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_per_configuration_pairs[order1] _____________________
+
+transaction = <function transaction.<locals>.run at 0x79c3e7862980>
+order = ['home', 'scratch', 'root']
+
+    @pytest.mark.parametrize("order", [
+        ["root","home","scratch"], ["home","scratch","root"], ["scratch","home","root"],
+    ])
+    def test_per_configuration_pairs(transaction, order):
+        records = transaction(order, {"home":custom})
+        enabled = [n for n in order if n in ("root","home")]
+        assert [(n,p) for n,p,*_ in records] == [(n,p) for p in ("pre","post") for n in enabled]
+        for name,phase,description,cleanup,pre in records:
+            if name == "home":
+                assert description == ("before photos" if phase == "pre" else "after photos")
+                assert cleanup == "timeline"
+            else:
+                assert description and description not in {"before photos","after photos"}
+>               assert cleanup == "number"
+E               AssertionError: assert 'timeline' == 'number'
+E                 
+E                 - number
+E                 + timeline
+
+/tests/test_behavior.py:60: AssertionError
+_____________________ test_per_configuration_pairs[order2] _____________________
+
+transaction = <function transaction.<locals>.run at 0x79c3e78631c0>
+order = ['scratch', 'home', 'root']
+
+    @pytest.mark.parametrize("order", [
+        ["root","home","scratch"], ["home","scratch","root"], ["scratch","home","root"],
+    ])
+    def test_per_configuration_pairs(transaction, order):
+        records = transaction(order, {"home":custom})
+        enabled = [n for n in order if n in ("root","home")]
+        assert [(n,p) for n,p,*_ in records] == [(n,p) for p in ("pre","post") for n in enabled]
+        for name,phase,description,cleanup,pre in records:
+            if name == "home":
+                assert description == ("before photos" if phase == "pre" else "after photos")
+                assert cleanup == "timeline"
+            else:
+                assert description and description not in {"before photos","after photos"}
+>               assert cleanup == "number"
+E               AssertionError: assert 'timeline' == 'number'
+E                 
+E                 - number
+E                 + timeline
+
+/tests/test_behavior.py:60: AssertionError
+_____________ test_partial_config_does_not_inherit_missing_fields ______________
+
+transaction = <function transaction.<locals>.run at 0x79c3e7862b90>
+
+    def test_partial_config_does_not_inherit_missing_fields(transaction):
+        records = transaction(["home","data","root"], {
+            "home":custom, "data":'PRE_POST=yes\nPOST_DESCRIPTION="finished data"\n', "root":"PRE_POST=no\n"})
+        assert [(r[0],r[1]) for r in records] == [("home","pre"),("data","pre"),("home","post"),("data","post")]
+        assert records[1][2] and records[1][2] != "before photos"
+>       assert records[1][3] == records[3][3] == "number"
+E       AssertionError: assert 'timeline' == 'number'
+E         
+E         - number
+E         + timeline
+
+/tests/test_behavior.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_per_configuration_pairs[order1]
+FAILED ../../../tests/test_behavior.py::test_per_configuration_pairs[order2]
+FAILED ../../../tests/test_behavior.py::test_partial_config_does_not_inherit_missing_fields
+3 failed, 1 passed in 0.49s
+VERIFIER_EXIT=1 REWARD=0

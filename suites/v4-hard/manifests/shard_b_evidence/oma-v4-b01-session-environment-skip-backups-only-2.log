@@ -1,0 +1,74 @@
+host=eval-host case=skip-backups-only repetition=2 image=sha256:9ead2521c2e2f84ae72b554e957a910cbd1b1a7809e118ff22177704a9cfeb8b
+FFF.......                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_invalid_fragment_is_atomic[user/uwsm/env] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi0')
+path = 'user/uwsm/env'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi0/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+__________ test_invalid_fragment_is_atomic[system/uwsm/env.d/10-half] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi1')
+path = 'system/uwsm/env.d/10-half'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi1/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+_______ test_invalid_fragment_is_atomic[user/uwsm/env-example.d/10-half] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi2')
+path = 'user/uwsm/env-example.d/10-half'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi2/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[user/uwsm/env]
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[system/uwsm/env.d/10-half]
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[user/uwsm/env-example.d/10-half]
+3 failed, 7 passed in 0.17s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:9ead2521c2e2f84ae72b554e957a910cbd1b1a7809e118ff22177704a9cfeb8b

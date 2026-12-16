@@ -1,0 +1,24 @@
+schema_version = "1.3"
+
+[task]
+name = "omarchy46/oma-hard-10-keypromoter-folio-and-paths"
+description = "Folio launches have no shortcut hint and two panels erase each other\u2019s usage"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "plugin-runtime"]
+
+[metadata]
+category = "plugin-runtime"
+difficulty = "hard"
+source_ref = "https://github.com/ForrestKnight/omarchy-key-promoter/issues/18"
+related_issues = ["https://github.com/ForrestKnight/omarchy-key-promoter/issues/17", "https://github.com/ForrestKnight/omarchy-key-promoter/issues/15", "https://github.com/evindor/keystroke/issues/59", "https://github.com/evindor/keystroke/issues/58", "https://github.com/evindor/keystroke/issues/56"]
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 300.0
+os = "linux"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+timeout_sec = 180.0

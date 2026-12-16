@@ -1,0 +1,37 @@
+.F.........                                                              [100%]
+=================================== FAILURES ===================================
+________________________________ test_user_unit ________________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_user_unit0/store')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_user_unit0')
+
+    def test_user_unit(store, tmp_path):
+        bundle = compile_bundle(store)
+        proc = run(["/usr/sbin/systemd-analyze", "--user", "verify", bundle / "plugin.service"],
+                   env={**os.environ, "XDG_RUNTIME_DIR": str(tmp_path)})
+>       assert proc.returncode == 0 and not proc.stdout.strip(), proc.stdout
+E       AssertionError: plugin.service: Command /tmp/pytest-of-root/pytest-0/test_user_unit0/session is not executable: No such file or directory
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/usr/sbin/systemd-analyze', '--user', 'verify', PosixPath('/tmp/pytest-of-root/pytest-0/test_u....service: Command /tmp/pytest-of-root/pytest-0/test_user_unit0/session is not executable: No such file or directory\n').returncode
+
+/tests/test_policy.py:44: AssertionError
+==================================== PASSES ====================================
+_______________________ test_firewall[overlays0-ports0] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123, 10921]
+_______________________ test_firewall[overlays1-ports1] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays2-ports2] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123]
+_______________________ test_firewall[overlays3-ports3] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop []
+__________________________ test_bubblewrap_execution ___________________________
+----------------------------- Captured stdout call -----------------------------
+real bwrap: bwrap: Creating new namespace failed: Operation not permitted
+unprivileged chroot payload, loader, scratch, environment and read-only checks passed
+1 failed, 10 passed in 1.12s
+verifier_rc=1 reward=0

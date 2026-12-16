@@ -1,0 +1,2 @@
+# container('example.invalid/widget:latest')
+display("container('example.invalid/widget:latest')")

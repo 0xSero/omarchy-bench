@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Repair executable `bin/select-volume`. Its two arguments are a JSON inventory file and a filesystem UUID. Print the mount path plus a newline for exactly one removable, mounted record matching that UUID. Refuse missing, duplicated, non-removable or unmounted UUIDs with nonzero status and empty stdout. Each object has string `uuid`, string `label`, boolean `removable` and an absolute string or null `mount`. Labels are presentation data and may repeat or contain shell punctuation. Do not mount or unmount anything.

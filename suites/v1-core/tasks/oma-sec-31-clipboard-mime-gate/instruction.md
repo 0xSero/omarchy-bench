@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+The clipboard history bridge calls executable `bin/clip-save MIME DEST` with clipboard bytes on stdin. Allow only the exact types `text/plain` and `text/plain;charset=utf-8`. For an allowed type, overwrite DEST with the exact bytes, including terminal newlines and NUL, and give newly created records mode 0600 even with a permissive caller umask. For every other type return nonzero and leave an existing destination unchanged. DEST is a trusted regular-file path in a private directory. Do not print clipboard content.

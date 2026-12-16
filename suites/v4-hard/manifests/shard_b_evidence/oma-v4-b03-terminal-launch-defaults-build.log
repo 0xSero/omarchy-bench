@@ -1,0 +1,138 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  1.592MB
+Step 1/12 : FROM omarchy-sandbox:4.6
+ ---> 984411c53422
+Step 2/12 : USER root
+ ---> Using cache
+ ---> e878484ce7b4
+Step 3/12 : ENTRYPOINT []
+ ---> Running in 2e5a39b03a0e
+ ---> Removed intermediate container 2e5a39b03a0e
+ ---> 05d0a6341e3d
+Step 4/12 : CMD ["sleep","infinity"]
+ ---> Running in 0054ed7a362d
+ ---> Removed intermediate container 0054ed7a362d
+ ---> 4bda076b8d88
+Step 5/12 : ENV HOME=/home/omarchy PYTHONDONTWRITEBYTECODE=1
+ ---> Running in da7f2ddb77a6
+ ---> Removed intermediate container da7f2ddb77a6
+ ---> 1a55eb3120c1
+Step 6/12 : RUN pacman -Rdd --noconfirm uwsm
+ ---> Running in a3a494c310df
+
+Package (1)  Old Version  Net Change
+
+uwsm         0.27.3-1      -0.33 MiB
+
+Total Removed Size:  0.33 MiB
+
+:: Do you want to remove these packages? [Y/n] 
+:: Running pre-transaction hooks...
+(1/1) Waiting for limine-snapper-sync to finish...
+:: Processing package changes...
+removing uwsm...
+:: Running post-transaction hooks...
+(1/3) Reloading user manager configuration...
+  Skipped: Current root is not booted.
+(2/3) Arming ConditionNeedsUpdate...
+(3/3) Updating the desktop file MIME type cache...
+ ---> Removed intermediate container a3a494c310df
+ ---> 7105b1e604d6
+Step 7/12 : ADD meson.tar.gz /opt/meson/
+ ---> f9a6d0310456
+Step 8/12 : COPY ninja /usr/local/bin/ninja
+ ---> d1626850a980
+Step 9/12 : RUN ln -s /opt/meson/meson.py /usr/local/bin/meson
+ ---> Running in 93892c9b2a2d
+ ---> Removed intermediate container 93892c9b2a2d
+ ---> bb5eadf1320b
+Step 10/12 : WORKDIR /home/omarchy/uwsm
+ ---> Running in 158af210d545
+ ---> Removed intermediate container 158af210d545
+ ---> b203eaf63b4a
+Step 11/12 : COPY --chown=omarchy:omarchy uwsm/ ./
+ ---> 944a1117d29e
+Step 12/12 : RUN chown omarchy:omarchy . && runuser -u omarchy -- meson setup /tmp/smoke-build -Dman-pages=disabled -Duuctl=enabled --prefix=/tmp/smoke-install && runuser -u omarchy -- meson install -C /tmp/smoke-build && rm -rf /tmp/smoke-build /tmp/smoke-install
+ ---> Running in d0f69774e9ae
+The Meson build system
+Version: 1.8.5
+Source dir: /home/omarchy/uwsm
+Build dir: /tmp/smoke-build
+Build type: native build
+Project name: uwsm
+Project version: 0.26.5
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program python3 found: YES (/usr/sbin/python3)
+Configuring uwsm using configuration
+Configuring __init__.py with command
+Configuring params.py using configuration
+Dependency scdoc skipped: feature man-pages disabled
+Configuring wayland-session-bindpid@.service using configuration
+Configuring wayland-session-waitenv.service using configuration
+Configuring wayland-wm-app-daemon.service using configuration
+Configuring wayland-wm-env@.service using configuration
+Configuring wayland-wm@.service using configuration
+Build targets in project: 0
+
+uwsm 0.26.5
+
+  User defined options
+    man-pages: disabled
+    prefix   : /tmp/smoke-install
+    uuctl    : enabled
+
+Found ninja-1.12.1 at /usr/local/bin/ninja
+ninja: Entering directory `/tmp/smoke-build'
+ninja: no work to do.
+Installing /tmp/smoke-build/uwsm/uwsm to /tmp/smoke-install/bin
+Installing /home/omarchy/uwsm/uwsm/__init__.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/main.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/dbus.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/misc.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /tmp/smoke-build/uwsm/params.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm-plugins/labwc.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/wayfire.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/sway.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/hyprland.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/start_hyprland.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/niri.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/niri_session.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/mango.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-libexec/prepare-env.sh to /tmp/smoke-install/libexec/uwsm
+Installing /home/omarchy/uwsm/uwsm-libexec/signal-handler.sh to /tmp/smoke-install/libexec/uwsm
+Installing /home/omarchy/uwsm/example-units/cliphist.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/cliphist.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/hyprpaper.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/kanshi.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/kanshi.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/swayidle.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/uu2gslice.sh to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar_override.conf to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/scripts/uuctl.sh to /tmp/smoke-install/bin
+Installing /home/omarchy/uwsm/scripts/uuctl.desktop to /tmp/smoke-install/share/applications
+Installing /home/omarchy/uwsm/systemd/user/app-graphical.slice to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/background-graphical.slice to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/session-graphical.slice to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/wayland-session-envelope@.target to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/wayland-session-pre@.target to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/wayland-session-shutdown.target to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/wayland-session@.target to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/systemd/user/wayland-session-xdg-autostart@.target to /tmp/smoke-install/lib/systemd/user
+Installing /tmp/smoke-build/systemd/user/wayland-session-bindpid@.service to /tmp/smoke-install/lib/systemd/user
+Installing /tmp/smoke-build/systemd/user/wayland-session-waitenv.service to /tmp/smoke-install/lib/systemd/user
+Installing /tmp/smoke-build/systemd/user/wayland-wm-app-daemon.service to /tmp/smoke-install/lib/systemd/user
+Installing /tmp/smoke-build/systemd/user/wayland-wm-env@.service to /tmp/smoke-install/lib/systemd/user
+Installing /tmp/smoke-build/systemd/user/wayland-wm@.service to /tmp/smoke-install/lib/systemd/user
+Installing /home/omarchy/uwsm/README.md to /tmp/smoke-install/share/doc/uwsm
+Installing /home/omarchy/uwsm/LICENSE to /tmp/smoke-install/share/licenses/uwsm
+ ---> Removed intermediate container d0f69774e9ae
+ ---> 30409ff53334
+Successfully built 30409ff53334
+Successfully tagged oma-v4-b03-terminal-launch-defaults:shardb
+build_seconds=74 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46

@@ -1,0 +1,3 @@
+Building a systemd-based initramfs sometimes never finishes. I can reproduce it with two early-boot units that need each other. Removing one of them allows the build to finish, but on a network-unlock setup the message bus bound to NetworkManager can then be absent from the image.
+
+Build an image containing a unit with a dependency loop and another required service beside the loop. The build should finish and include all the concrete hard dependencies, including failure and success handlers. Device units created at boot and template references that cannot be resolved during the build should not cause lookups. A later image build in the same process should still collect its own files.

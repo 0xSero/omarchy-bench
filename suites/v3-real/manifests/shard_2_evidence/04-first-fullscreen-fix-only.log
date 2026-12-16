@@ -1,0 +1,170 @@
+Shibumi baseline error: Quickshell package identity drift: expected quickshell 0.3.2.r7.g2b4501a-15, got quickshell 0.3.2-1
+FFFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_qml_coverage[upstream] __________________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_qml_coverage_upstream_0')
+case = 'upstream'
+
+    @pytest.mark.parametrize("case", ["upstream", "monitors", "rounding", "workspace", "special"])
+    def test_qml_coverage(tree, case):
+        source = TESTS / ("upstream/tests/fullscreen-input-regression.qml" if case == "upstream" else "cover.qml")
+        fixture = tree / "tests" / source.name
+        shutil.copyfile(source, fixture)
+        args = ["qml6", str(fixture)]
+        if case != "upstream":
+            args += ["--", case]
+        proc = run(args, tree)
+        marker = "fullscreen input regression passed" if case == "upstream" else "coverage passed " + case
+>       assert proc.returncode == 0 and marker in proc.stdout, proc.stdout
+E       AssertionError: qml: fullscreen-input-regression: special workspace exposed bar still loses input
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['qml6', '/tmp/pytest-of-root/pytest-0/test_qml_coverage_upstream_0/tests/fullscreen-input-regression.qml'], returncode=1, stdout='qml: fullscreen-input-regression: special workspace exposed bar still loses input\n').returncode
+
+/tests/test_fullscreen.py:33: AssertionError
+_________________________ test_qml_coverage[monitors] __________________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_qml_coverage_monitors_0')
+case = 'monitors'
+
+    @pytest.mark.parametrize("case", ["upstream", "monitors", "rounding", "workspace", "special"])
+    def test_qml_coverage(tree, case):
+        source = TESTS / ("upstream/tests/fullscreen-input-regression.qml" if case == "upstream" else "cover.qml")
+        fixture = tree / "tests" / source.name
+        shutil.copyfile(source, fixture)
+        args = ["qml6", str(fixture)]
+        if case != "upstream":
+            args += ["--", case]
+        proc = run(args, tree)
+        marker = "fullscreen input regression passed" if case == "upstream" else "coverage passed " + case
+>       assert proc.returncode == 0 and marker in proc.stdout, proc.stdout
+E       AssertionError: qml: Error: right display took input from left
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['qml6', '/tmp/pytest-of-root/pytest-0/test_qml_coverage_monitors_0/tests/cover.qml', '--', 'monitors'], returncode=1, stdout='qml: Error: right display took input from left\n').returncode
+
+/tests/test_fullscreen.py:33: AssertionError
+_________________________ test_qml_coverage[rounding] __________________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_qml_coverage_rounding_0')
+case = 'rounding'
+
+    @pytest.mark.parametrize("case", ["upstream", "monitors", "rounding", "workspace", "special"])
+    def test_qml_coverage(tree, case):
+        source = TESTS / ("upstream/tests/fullscreen-input-regression.qml" if case == "upstream" else "cover.qml")
+        fixture = tree / "tests" / source.name
+        shutil.copyfile(source, fixture)
+        args = ["qml6", str(fixture)]
+        if case != "upstream":
+            args += ["--", case]
+        proc = run(args, tree)
+        marker = "fullscreen input regression passed" if case == "upstream" else "coverage passed " + case
+>       assert proc.returncode == 0 and marker in proc.stdout, proc.stdout
+E       AssertionError: qml: Error: partly exposed edge
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['qml6', '/tmp/pytest-of-root/pytest-0/test_qml_coverage_rounding_0/tests/cover.qml', '--', 'rounding'], returncode=1, stdout='qml: Error: partly exposed edge\n').returncode
+
+/tests/test_fullscreen.py:33: AssertionError
+_________________________ test_qml_coverage[workspace] _________________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_qml_coverage_workspace_0')
+case = 'workspace'
+
+    @pytest.mark.parametrize("case", ["upstream", "monitors", "rounding", "workspace", "special"])
+    def test_qml_coverage(tree, case):
+        source = TESTS / ("upstream/tests/fullscreen-input-regression.qml" if case == "upstream" else "cover.qml")
+        fixture = tree / "tests" / source.name
+        shutil.copyfile(source, fixture)
+        args = ["qml6", str(fixture)]
+        if case != "upstream":
+            args += ["--", case]
+        proc = run(args, tree)
+        marker = "fullscreen input regression passed" if case == "upstream" else "coverage passed " + case
+>       assert proc.returncode == 0 and marker in proc.stdout, proc.stdout
+E       AssertionError: qml: Error: cached window after toggle
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['qml6', '/tmp/pytest-of-root/pytest-0/test_qml_coverage_workspace_0/tests/cover.qml', '--', 'workspace'], returncode=1, stdout='qml: Error: cached window after toggle\n').returncode
+
+/tests/test_fullscreen.py:33: AssertionError
+__________________________ test_qml_coverage[special] __________________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_qml_coverage_special_0')
+case = 'special'
+
+    @pytest.mark.parametrize("case", ["upstream", "monitors", "rounding", "workspace", "special"])
+    def test_qml_coverage(tree, case):
+        source = TESTS / ("upstream/tests/fullscreen-input-regression.qml" if case == "upstream" else "cover.qml")
+        fixture = tree / "tests" / source.name
+        shutil.copyfile(source, fixture)
+        args = ["qml6", str(fixture)]
+        if case != "upstream":
+            args += ["--", case]
+        proc = run(args, tree)
+        marker = "fullscreen input regression passed" if case == "upstream" else "coverage passed " + case
+>       assert proc.returncode == 0 and marker in proc.stdout, proc.stdout
+E       AssertionError: qml: Error: normal window behind special
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['qml6', '/tmp/pytest-of-root/pytest-0/test_qml_coverage_special_0/tests/cover.qml', '--', 'special'], returncode=1, stdout='qml: Error: normal window behind special\n').returncode
+
+/tests/test_fullscreen.py:33: AssertionError
+______________________ test_upstream_fullscreen_contract _______________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_upstream_fullscreen_contr0')
+
+    def test_upstream_fullscreen_contract(tree):
+        # The complete release gate pins another Quickshell package. Execute its exact
+        # fullscreen mask and refresh assertions against the candidate installation.
+        script = SCRIPT.read_text()
+        start = script.index("if [[ $(rg '^[[:space:]]*mask:")
+        end = script.index("for backdrop_contract in", start)
+        binary = tree / "rg"
+        binary.write_bytes(gzip.decompress((TESTS / "tools/rg.gz").read_bytes()))
+        binary.chmod(0o755)
+        proc = run(["bash", "-eu", "-o", "pipefail", "-c",
+                    'fail() { echo "$*" >&2; exit 1; }\n' + script[start:end]], CHECKOUT,
+                   {"PATH": str(tree) + ":" + os.environ["PATH"]})
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: bar host does not refresh Hyprland toplevels on fullscreen events
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '-eu', '-o', 'pipefail', '-c', 'fail() { echo "$*" >&2; exit 1; }\nif [[ $(rg \'^[[:spa... on fullscreen events"\n'], returncode=1, stdout='bar host does not refresh Hyprland toplevels on fullscreen events\n').returncode
+
+/tests/test_fullscreen.py:48: AssertionError
+_____________________ test_per_output_bindings_and_events ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_per_output_bindings_and_e0')
+
+    def test_per_output_bindings_and_events(tmp_path):
+        import re
+        plugin = CHECKOUT / "hancore.shibumi.bar"
+        panel = (plugin / "core/BarPanel.qml").read_text()
+        bar = (plugin / "Bar.qml").read_text()
+        def block(pattern, text):
+            match = re.search(pattern, text, re.MULTILINE | re.DOTALL)
+            assert match, pattern
+            return match[0]
+        host = block(r"^  Connections \{\n    target: Hyprland\n    function onRawEvent\(.*?^  }", bar)
+        binding = block(r"^  readonly property bool underFullscreen:.*?^  }", panel)
+>       geometry = block(r"^  Connections \{\n    target: barWindow\.screen\n.*?^  }", panel)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_fullscreen.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pattern = '^  Connections \\{\\n    target: barWindow\\.screen\\n.*?^  }'
+text = 'pragma ComponentBehavior: Bound\n\nimport QtQuick\nimport Quickshell\nimport Quickshell.Hyprland\nimport Quickshell.W...ns !== null\n      sourceComponent: active ? barWindow.bar.activeStyle.tooltipSurfaceComponent : null\n    }\n  }\n}\n'
+
+    def block(pattern, text):
+        match = re.search(pattern, text, re.MULTILINE | re.DOTALL)
+>       assert match, pattern
+E       AssertionError: ^  Connections \{\n    target: barWindow\.screen\n.*?^  }
+E       assert None
+
+/tests/test_fullscreen.py:57: AssertionError
+==================================== PASSES ====================================
+7 failed, 1 passed in 0.69s
+verifier_rc=1 reward=0

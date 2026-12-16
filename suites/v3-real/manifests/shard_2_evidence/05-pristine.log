@@ -1,0 +1,511 @@
+.FFFFFFFFFF..FF.F                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_direct_activation[crash] _________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_activation_crash_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+case = 'crash'
+
+    @pytest.mark.parametrize("case", ["crash", "taildrop"])
+    def test_direct_activation(desktop, case):
+        doc = desktop["DROP_FILE"]
+        args = ["xdg-open", doc] if case == "taildrop" else ["omarchy-agent-crash", "315"]
+>       result = subprocess.run([ACTION, *args], env=desktop, capture_output=True, timeout=8)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_pager.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.14/subprocess.py:1875: in _execute_child
+    self._posix_spawn(args, executable, env, restore_signals, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: None args: [PosixPath('/home/omarchy/omapager/bin/omapag...>
+args = [PosixPath('/home/omarchy/omapager/bin/omapager-action'), 'omarchy-agent-crash', '315']
+executable = PosixPath('/home/omarchy/omapager/bin/omapager-action')
+env = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_activation_crash_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+restore_signals = True, close_fds = True, p2cread = -1, p2cwrite = -1
+c2pread = 11, c2pwrite = 12, errread = 13, errwrite = 14
+
+    def _posix_spawn(self, args, executable, env, restore_signals, close_fds,
+                     p2cread, p2cwrite,
+                     c2pread, c2pwrite,
+                     errread, errwrite):
+        """Execute program using os.posix_spawn()."""
+        kwargs = {}
+        if restore_signals:
+            # See _Py_RestoreSignals() in Python/pylifecycle.c
+            sigset = []
+            for signame in ('SIGPIPE', 'SIGXFZ', 'SIGXFSZ'):
+                signum = getattr(signal, signame, None)
+                if signum is not None:
+                    sigset.append(signum)
+            kwargs['setsigdef'] = sigset
+    
+        file_actions = []
+        for fd in (p2cwrite, c2pread, errread):
+            if fd != -1:
+                file_actions.append((os.POSIX_SPAWN_CLOSE, fd))
+        for fd, fd2 in (
+            (p2cread, 0),
+            (c2pwrite, 1),
+            (errwrite, 2),
+        ):
+            if fd != -1:
+                file_actions.append((os.POSIX_SPAWN_DUP2, fd, fd2))
+    
+        if close_fds:
+            file_actions.append((os.POSIX_SPAWN_CLOSEFROM, 3))
+    
+        if file_actions:
+            kwargs['file_actions'] = file_actions
+    
+>       self.pid = os.posix_spawn(executable, args, env, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/omarchy/omapager/bin/omapager-action'
+
+/usr/lib/python3.14/subprocess.py:1819: FileNotFoundError
+_______________________ test_direct_activation[taildrop] _______________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_activation_taildro0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+case = 'taildrop'
+
+    @pytest.mark.parametrize("case", ["crash", "taildrop"])
+    def test_direct_activation(desktop, case):
+        doc = desktop["DROP_FILE"]
+        args = ["xdg-open", doc] if case == "taildrop" else ["omarchy-agent-crash", "315"]
+>       result = subprocess.run([ACTION, *args], env=desktop, capture_output=True, timeout=8)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_pager.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.14/subprocess.py:1875: in _execute_child
+    self._posix_spawn(args, executable, env, restore_signals, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: None args: [PosixPath('/home/omarchy/omapager/bin/omapag...>
+args = [PosixPath('/home/omarchy/omapager/bin/omapager-action'), 'xdg-open', '/tmp/pytest-of-root/pytest-0/test_direct_activation_taildro0/received #1 (final).txt']
+executable = PosixPath('/home/omarchy/omapager/bin/omapager-action')
+env = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_activation_taildro0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+restore_signals = True, close_fds = True, p2cread = -1, p2cwrite = -1
+c2pread = 11, c2pwrite = 12, errread = 13, errwrite = 14
+
+    def _posix_spawn(self, args, executable, env, restore_signals, close_fds,
+                     p2cread, p2cwrite,
+                     c2pread, c2pwrite,
+                     errread, errwrite):
+        """Execute program using os.posix_spawn()."""
+        kwargs = {}
+        if restore_signals:
+            # See _Py_RestoreSignals() in Python/pylifecycle.c
+            sigset = []
+            for signame in ('SIGPIPE', 'SIGXFZ', 'SIGXFSZ'):
+                signum = getattr(signal, signame, None)
+                if signum is not None:
+                    sigset.append(signum)
+            kwargs['setsigdef'] = sigset
+    
+        file_actions = []
+        for fd in (p2cwrite, c2pread, errread):
+            if fd != -1:
+                file_actions.append((os.POSIX_SPAWN_CLOSE, fd))
+        for fd, fd2 in (
+            (p2cread, 0),
+            (c2pwrite, 1),
+            (errwrite, 2),
+        ):
+            if fd != -1:
+                file_actions.append((os.POSIX_SPAWN_DUP2, fd, fd2))
+    
+        if close_fds:
+            file_actions.append((os.POSIX_SPAWN_CLOSEFROM, 3))
+    
+        if file_actions:
+            kwargs['file_actions'] = file_actions
+    
+>       self.pid = os.posix_spawn(executable, args, env, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/omarchy/omapager/bin/omapager-action'
+
+/usr/lib/python3.14/subprocess.py:1819: FileNotFoundError
+________________________ test_direct_refusal[directory] ________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_directory_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_directory_0')
+case = 'directory'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+_______________________ test_direct_refusal[executable] ________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_executable0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_executable0')
+case = 'executable'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+_________________________ test_direct_refusal[symlink] _________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_symlink_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_symlink_0')
+case = 'symlink'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+________________________ test_direct_refusal[launcher] _________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_launcher_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_launcher_0')
+case = 'launcher'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+_________________________ test_direct_refusal[foreign] _________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_foreign_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_foreign_0')
+case = 'foreign'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+__________________________ test_direct_refusal[extra] __________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_extra_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_extra_0')
+case = 'extra'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+___________________________ test_direct_refusal[pid] ___________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_direct_refusal_pid_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_direct_refusal_pid_0')
+case = 'pid'
+
+    @pytest.mark.parametrize("case", ["directory", "executable", "symlink", "launcher", "foreign", "extra", "pid"])
+    def test_direct_refusal(desktop, tmp_path, case):
+        doc = Path(desktop["DROP_FILE"])
+        link = tmp_path / "alias.txt"
+        link.symlink_to(doc)
+        launcher = tmp_path / "sample.desktop"
+        launcher.write_text("ordinary test data")
+        if case == "executable":
+            doc.chmod(0o755)
+        args = {"directory": ["xdg-open", str(tmp_path)], "executable": ["xdg-open", str(doc)],
+                "symlink": ["xdg-open", str(link)], "launcher": ["xdg-open", str(launcher)],
+                "foreign": ["unsupported-viewer", str(doc)], "extra": ["xdg-open", str(doc), "unused"],
+                "pid": ["omarchy-agent-crash", "2147483648"]}[case]
+>       assert ACTION.is_file()
+E       AssertionError: assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/omarchy/omapager/bin/omapager-action').is_file
+
+/tests/test_pager.py:65: AssertionError
+_____________________________ test_service[rapid] ______________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_rapid_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_rapid_0')
+case = 'rapid'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+>       assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+E       AssertionError: [33m  WARN[0m: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+E         
+E         [32m  INFO[0m: Launching config: "/tmp/pytest-of-root/pytest-0/test_service_rapid_0/shell/shell.qml"
+E         [32m  INFO[0m: Shell ID: "1480b5df6d3eee9ec32b31c17b4942c9" Path ID "1480b5df6d3eee9ec32b31c17b4942c9"
+E         [32m  INFO[0m: Saving logs to "/tmp/pytest-of-root/pytest-0/test_service_rapid_0/runtime/quickshell/by-id/o7m2qpt/log.qslog"
+E         [33m  WARN[0m: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+E         [31m ERROR[97m quickshell.service.pipewire.loop[0m: Failed to connect pipewire context. Errno: 112
+E         [33m  WARN[97m scene[0m: @Plugin/Service.qml[81:-1]: TypeError: Cannot read property 'background' of undefined
+E         [32m  INFO[0m: Configuration Loaded
+E         [31m ERROR[97m qml[0m: Error: b
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['dbus-run-session', '--', 'quickshell', '-p', '/tmp/pytest-of-root/pytest-0/test_service_rapid_...background\' of undefined\n\x1b[32m  INFO\x1b[0m: Configuration Loaded\n\x1b[31m ERROR\x1b[97m qml\x1b[0m: Error: b\n').returncode
+
+/tests/test_pager.py:92: AssertionError
+____________________________ test_service[security] ____________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_security_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_security_0')
+case = 'security'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+>       assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+E       AssertionError: [33m  WARN[0m: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+E         
+E         [32m  INFO[0m: Launching config: "/tmp/pytest-of-root/pytest-0/test_service_security_0/shell/shell.qml"
+E         [32m  INFO[0m: Shell ID: "fbd95dce005c2282ae70cb837a72065f" Path ID "fbd95dce005c2282ae70cb837a72065f"
+E         [32m  INFO[0m: Saving logs to "/tmp/pytest-of-root/pytest-0/test_service_security_0/runtime/quickshell/by-id/r17m2qpt/log.qslog"
+E         [33m  WARN[0m: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+E         [31m ERROR[97m quickshell.service.pipewire.loop[0m: Failed to connect pipewire context. Errno: 112
+E         [33m  WARN[97m scene[0m: @Plugin/Service.qml[81:-1]: TypeError: Cannot read property 'background' of undefined
+E         [32m  INFO[0m: Configuration Loaded
+E         [31m ERROR[97m qml[0m: Error: /usr/bin/xdg-open
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['dbus-run-session', '--', 'quickshell', '-p', '/tmp/pytest-of-root/pytest-0/test_service_securi...undefined\n\x1b[32m  INFO\x1b[0m: Configuration Loaded\n\x1b[31m ERROR\x1b[97m qml\x1b[0m: Error: /usr/bin/xdg-open\n').returncode
+
+/tests/test_pager.py:92: AssertionError
+____________________________ test_service[taildrop] ____________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_taildrop_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_taildrop_0')
+case = 'taildrop'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+        assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+        print("quickshell: pager passed", case)
+        if case == "taildrop-refused":
+            time.sleep(.25)
+            assert not calls(desktop)
+        if case in {"crash", "taildrop"}:
+            for _ in range(60):
+                if calls(desktop):
+                    break
+                time.sleep(.05)
+>           assert calls(desktop) == ([["741"]] if case == "crash" else [["open", desktop["DROP_FILE"]]])
+E           AssertionError: assert [] == [['open', '/t...(final).txt']]
+E             
+E             Right contains one more item: ['open', '/tmp/pytest-of-root/pytest-0/test_service_taildrop_0/received #1 (final).txt']
+E             Use -v to get more diff
+
+/tests/test_pager.py:102: AssertionError
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop
+_____________________________ test_service[crash] ______________________________
+
+desktop = {'HOSTNAME': '0378dccfa113', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_crash_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_crash_0')
+case = 'crash'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+        assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+        print("quickshell: pager passed", case)
+        if case == "taildrop-refused":
+            time.sleep(.25)
+            assert not calls(desktop)
+        if case in {"crash", "taildrop"}:
+            for _ in range(60):
+                if calls(desktop):
+                    break
+                time.sleep(.05)
+>           assert calls(desktop) == ([["741"]] if case == "crash" else [["open", desktop["DROP_FILE"]]])
+E           AssertionError: assert [] == [['741']]
+E             
+E             Right contains one more item: ['741']
+E             Use -v to get more diff
+
+/tests/test_pager.py:102: AssertionError
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed crash
+==================================== PASSES ====================================
+_____________________________ test_service[stack] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed stack
+____________________________ test_service[selected] ____________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed selected
+________________________ test_service[taildrop-refused] ________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop-refused
+13 failed, 4 passed in 8.26s
+verifier_rc=1 reward=0

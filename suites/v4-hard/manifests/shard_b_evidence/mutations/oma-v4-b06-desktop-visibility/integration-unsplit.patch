@@ -1,0 +1,42 @@
+--- a/internal/providers/desktopapplications/parser.go
++++ b/internal/providers/desktopapplications/parser.go
+@@ -88,8 +88,8 @@
+ 		}
+ 	}
+ 
+-	shouldShow := (len(f.NotShowIn) == 0 || !slices.Contains(f.NotShowIn, desktop)) &&
+-		(len(f.OnlyShowIn) == 0 || slices.Contains(f.OnlyShowIn, desktop)) &&
++	shouldShow := (len(f.NotShowIn) == 0 || !containsAny(f.NotShowIn, desktops)) &&
++		(len(f.OnlyShowIn) == 0 || containsAny(f.OnlyShowIn, desktops)) &&
+ 		!f.Hidden && !f.NoDisplay
+ 
+ 	if shouldShow && f.Name == "" {
+--- a/internal/providers/desktopapplications/query.go
++++ b/internal/providers/desktopapplications/query.go
+@@ -13,7 +13,16 @@
+ 	"github.com/abenz1267/elephant/v2/pkg/pb/pb"
+ )
+ 
+-var desktop = os.Getenv("XDG_CURRENT_DESKTOP")
++var desktops = strings.Split(os.Getenv("XDG_CURRENT_DESKTOP"), ":")
++
++func containsAny(haystack, needles []string) bool {
++	for _, n := range needles {
++		if slices.Contains(haystack, n) {
++			return true
++		}
++	}
++	return false
++}
+ 
+ func Query(conn net.Conn, query string, _ bool, exact bool, _ uint8) []*pb.QueryResponse_Item {
+ 	start := time.Now()
+@@ -25,7 +34,7 @@
+ 	}
+ 
+ 	for k, v := range files {
+-		if len(v.NotShowIn) != 0 && slices.Contains(v.NotShowIn, desktop) || len(v.OnlyShowIn) != 0 && !slices.Contains(v.OnlyShowIn, desktop) || v.Hidden || v.NoDisplay {
++		if len(v.NotShowIn) != 0 && containsAny(v.NotShowIn, desktops) || len(v.OnlyShowIn) != 0 && !containsAny(v.OnlyShowIn, desktops) || v.Hidden || v.NoDisplay {
+ 			continue
+ 		}
+ 

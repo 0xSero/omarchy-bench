@@ -1,0 +1,131 @@
+diff --git a/bin/omarchy-time-machine b/bin/omarchy-time-machine
+index 7e406d0..a76f95f 100755
+--- a/bin/omarchy-time-machine
++++ b/bin/omarchy-time-machine
+@@ -99,11 +99,20 @@ SUMMARY_FILE=""
+ ERROR_FILE=""
+ UNREADABLE_FILE=""
+ 
++# Set by cmd_backup once the run has started and cleared once it has recorded
++# its own result. A backup that dies in between -- a failed pre_command, a
++# missing source -- used to exit straight from die(), leaving the progress file
++# at "running" and status.json at the previous good run, so the panel showed a
++# success that could be days old. die() now records the failure first.
++RUN_STARTED=""
++RUN_STARTED_EPOCH=""
++
+ # die() must only ever be called from the main shell, never from inside a
+ # command substitution: there it would exit the subshell and the caller would
+ # sail on with an empty string. Functions that can fail therefore write their
+ # result into a global rather than printing it.
+ die() {
++  [ -n "$RUN_STARTED" ] && record_run_death "$*"
+   if [ "$JSON_MODE" = "1" ]; then
+     jq -nc --arg e "$*" '{ok:false, error:$e}'
+     exit 0
+@@ -112,6 +121,20 @@ die() {
+   exit 1
+ }
+ 
++# record_run_death <message>: the failure record for a backup that die() is
++# about to end. Clears RUN_STARTED first, so a die() inside cannot recurse.
++record_run_death() {
++  local msg="$1" started="$RUN_STARTED" started_epoch="$RUN_STARTED_EPOCH"
++  RUN_STARTED=""
++  if [ -n "$ERROR_FILE" ]; then
++    printf '%s' "$msg" > "$ERROR_FILE" 2>/dev/null
++  fi
++  # The failure notification opens this log, so the reason belongs in it too.
++  [ -n "$LOG_FILE" ] && printf 'Backup failed: %s\n' "$msg" >> "$LOG_FILE" 2>/dev/null
++  [ "${OPT_DRY_RUN:-0}" = "1" ] || record_status "$started" "$started_epoch" 1 failed 'null'
++  progress_write failed backup 1 "$(jq -nc --arg e "$msg" '{percent:1.0, result:"failed", error:$e}')"
++}
++
+ need() { command -v "$1" >/dev/null 2>&1 || die "$1 is not installed"; }
+ 
+ # Every notification goes through here, so one variable can silence the lot.
+@@ -377,6 +400,44 @@ keep_value() {
+   number_or "$value" "$fallback"
+ }
+ 
++# Optional retention keys: no default, so nothing is passed to restic unless
++# the user set them. They exist for intra-day restore points, which the
++# daily/weekly/monthly/yearly rules thin out to one a day.
++keep_optional() {
++  local key="$1" value
++  value="$(jq -r --arg k "$key" '.retention[$k] // empty' <<<"$DEST_JSON" 2>/dev/null)"
++  [ -n "$value" ] || value="$(jq -r --arg k "$key" '.retention[$k] // empty' <<<"$CONFIG_JSON" 2>/dev/null)"
++  printf '%s' "$value"
++}
++
++# Fills EXTRA_KEEP with --keep-* flags for the optional keys. `hourly` and
++# `last` are counts; `within` is restic's duration syntax, such as 2d or
++# 1y2m3d4h. A value that does not parse is skipped with a log line rather than
++# passed to restic, because a bad flag would fail every forget and the
++# repository would then grow without bound. Runs in the current shell, not a
++# command substitution: log_line writes to stdout.
++EXTRA_KEEP=()
++optional_keep_flags() {
++  local key value
++  EXTRA_KEEP=()
++  for key in hourly last; do
++    value="$(keep_optional "$key")"
++    [ -n "$value" ] || continue
++    if [ "$(number_or "$value" x)" = x ]; then
++      log_line "Ignoring retention.$key: \"$value\" is not a whole number"
++      continue
++    fi
++    EXTRA_KEEP+=("--keep-$key" "$(number_or "$value" 0)")
++  done
++  value="$(keep_optional within)"
++  [ -n "$value" ] || return 0
++  if [[ "$value" =~ ^([0-9]{1,4}[ymdh])+$ ]]; then
++    EXTRA_KEEP+=(--keep-within "$value")
++  else
++    log_line "Ignoring retention.within: \"$value\" is not a duration like 2d or 1y2m3d4h"
++  fi
++}
++
+ # ---------------------------------------------------------------------------
+ # Secrets
+ # ---------------------------------------------------------------------------
+@@ -620,8 +681,7 @@ LOG_FILE=""
+ open_log() {
+   local dir="$LOG_ROOT/$DEST_NAME"
+   mkdir -p -m 700 -- "$dir"
+-  LOG_FILE="$dir/$(date +%Y-%m-%d_%H%M%S).log"
+-  : > "$LOG_FILE"
++  LOG_FILE="$(mktemp -- "$dir/$(date +%Y-%m-%d_%H%M%S_%N)-XXXXXX.log")" || die "cannot create backup log"
+   chmod 600 -- "$LOG_FILE"
+ }
+ 
+@@ -1102,6 +1162,11 @@ cmd_backup() {
+   local -a sources missing
+   started="$(date -Iseconds)"
+   started_epoch="$(date +%s)"
++  RUN_STARTED="$started"
++  RUN_STARTED_EPOCH="$started_epoch"
++  trap 'die "Backup interrupted by SIGTERM"' TERM
++  trap 'die "Backup interrupted by SIGINT"' INT
++  trap 'die "Backup interrupted by SIGHUP"' HUP
+ 
+   # A run that dies before its cleanup -- a config error, a kill -- leaves its
+   # scratch file behind. Sweep them here rather than only on the happy path,
+@@ -1233,6 +1298,7 @@ cmd_backup() {
+     prune_old_logs
+   fi
+ 
++  RUN_STARTED=""
+   [ "$OPT_DRY_RUN" = "1" ] || record_status "$started" "$started_epoch" "$backup_exit" "$result" "$summary"
+ 
+   progress_write "$([ "$result" = "failed" ] && echo failed || echo done)" backup 1 \
+@@ -1329,7 +1395,9 @@ unreadable_reason() {
+ run_forget() {
+   log_line ""
+   log_line "Removing old snapshots..."
++  optional_keep_flags
+   restic_run forget \
++    ${EXTRA_KEEP+"${EXTRA_KEEP[@]}"} \
+     --keep-daily "$(keep_value daily 7)" \
+     --keep-weekly "$(keep_value weekly 4)" \
+     --keep-monthly "$(keep_value monthly 12)" \

@@ -1,0 +1,17 @@
+{
+  "pre-upgrade": {
+    "parent": null,
+    "sequence": 0,
+    "readonly": true
+  },
+  "post-upgrade": {
+    "parent": "pre-upgrade",
+    "sequence": 1,
+    "readonly": true
+  },
+  "manual": {
+    "parent": null,
+    "sequence": 2,
+    "readonly": true
+  }
+}

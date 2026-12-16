@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+The workstation's playlist adapter loses tracks with spaces and treats flag-shaped titles as player options. Repair executable `bin/queue`. With one or more track operands it must invoke the supplied `libexec/desktop-bus` once with `enqueue`, then `--`, then every original operand in order, preserving duplicates and empty strings. With no arguments exit nonzero without invoking the bus. The caller may run from any directory. Leave the bus implementation unchanged. On successful dispatch, pass the bridge response through to stdout.

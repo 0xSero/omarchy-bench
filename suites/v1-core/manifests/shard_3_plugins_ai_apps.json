@@ -1,0 +1,358 @@
+[
+  {
+    "id": "oma-dev-55",
+    "slug": "recent-menu",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/shell/plugins/menu/manifest.json",
+    "summary": "Restore pinned and recent entries in a command menu.",
+    "verification_checks": [
+      "Pinned/recent merge after uninstall",
+      "Stable deduplication and global limit",
+      "Headless menu refresh and manifest validation",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-56",
+    "slug": "battery-tray",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-plugin/SKILL.md",
+    "summary": "Fix the dual-battery tray widget on mixed packs.",
+    "verification_checks": [
+      "Unit conversion across dissimilar batteries",
+      "Missing, offline and overfull packs",
+      "Headless refresh and valid tray placement",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-57",
+    "slug": "launcher-search",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/basecamp/omarchy/pull/6231",
+    "summary": "Restore launcher ranking and literal input paths.",
+    "verification_checks": [
+      "Search ranking and Unicode folding",
+      "Hidden entries and deterministic ties",
+      "QML Process with literal punctuation and spaces",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-58",
+    "slug": "notification-replay",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/shell/plugins/notifications/manifest.json",
+    "summary": "Rebuild notification history after a shell restart.",
+    "verification_checks": [
+      "App-scoped replace and close",
+      "Ordering after repeat notification and clear",
+      "Manifest and offscreen service replay",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-59",
+    "slug": "settings-overrides",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-plugin/SKILL.md",
+    "summary": "Keep portable settings overrides when theme defaults change.",
+    "verification_checks": [
+      "Recursive sparse overrides",
+      "New null and empty settings",
+      "Manifest and live offscreen settings panel",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-60",
+    "slug": "gateway-aliases",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy-local-ai",
+    "summary": "Route gateway requests through chained local model aliases.",
+    "verification_checks": [
+      "Chained routing and canonical precedence",
+      "Cycle and dangling target rejection",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-61",
+    "slug": "compose-profile-plan",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy-local-ai/tree/master/images",
+    "summary": "Plan a local inference stack from Compose profiles.",
+    "verification_checks": [
+      "Compose profiles and ready-queue tie breaks",
+      "Disabled, missing and cyclic dependencies",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-62",
+    "slug": "stream-assembler",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy-local-ai",
+    "summary": "Assemble offline chat streams with interleaved tool calls.",
+    "verification_checks": [
+      "Interleaved indexed function fragments",
+      "CRLF, comments and choice filtering",
+      "Truncation and end sentinel",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-63",
+    "slug": "decode-metrics",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy-local-ai/tree/master/bench",
+    "summary": "Correct the token timing summary for local model runs.",
+    "verification_checks": [
+      "Weighted decode and median TTFT",
+      "Invalid trials and model isolation",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-64",
+    "slug": "gguf-shard-plan",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy-local-ai",
+    "summary": "Verify a split GGUF installation before selecting its first shard.",
+    "verification_checks": [
+      "Literal stem and complete shard numbering",
+      "Binary header and 64-bit tensor counts",
+      "Interrupted or mixed install rejection",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-65",
+    "slug": "task-journal",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-app/SKILL.md",
+    "summary": "Persist keyboard task actions across TUI restarts.",
+    "verification_checks": [
+      "Persistent mutations and idempotent undo",
+      "Compatibility with existing SQLite IDs",
+      "Ordering and literal Unicode titles",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-66",
+    "slug": "notebook-links",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/plain",
+    "summary": "Audit relative links in a portable Markdown notebook.",
+    "verification_checks": [
+      "Recursive link resolution and URL decoding",
+      "Code fences, image and external link filtering",
+      "Stable ordered diagnostics",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-67",
+    "slug": "tile-replay",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-game/SKILL.md",
+    "summary": "Make 2048 replays deterministic across four directions.",
+    "verification_checks": [
+      "Single-consumption merges and score",
+      "Four orientations and no-op moves",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-68",
+    "slug": "mine-reveal",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-game/SKILL.md",
+    "summary": "Repair Minesweeper flood reveal and flag handling.",
+    "verification_checks": [
+      "Numbered frontier and diagonal neighbors",
+      "Flag barriers, mine clicks and boundaries",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-69",
+    "slug": "dungeon-keys",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-game/SKILL.md",
+    "summary": "Find a shortest dungeon replay through locked doors.",
+    "verification_checks": [
+      "Stateful key acquisition and revisits",
+      "Shortest-path tie order",
+      "Unreachable exit",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-70",
+    "slug": "tetromino-lock",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-game/SKILL.md",
+    "summary": "Lock pieces and compact cleared Tetris rows.",
+    "verification_checks": [
+      "Simultaneous clear and board height",
+      "Atomic rejection of overlap and out-of-bounds cells",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-71",
+    "slug": "folio-listing",
+    "category": "plugins-ai-apps",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/folio",
+    "summary": "Restore natural ordering in the headless file picker.",
+    "verification_checks": [
+      "Directory grouping without following symlinks",
+      "Natural numbers, case ties and hidden entries",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-72",
+    "slug": "media-playlist",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omaview",
+    "summary": "Resolve portable media playlists after a library move.",
+    "verification_checks": [
+      "BOM and CRLF decoding",
+      "Canonical ordered deduplication",
+      "Missing paths, directories and URIs",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-73",
+    "slug": "plain-range-edit",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/plain",
+    "summary": "Preserve newline conventions when replacing editor selections.",
+    "verification_checks": [
+      "Unicode offsets across CRLF and BOM",
+      "Insert/delete at boundaries",
+      "Invalid ranges preserve bytes",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-74",
+    "slug": "dictation-actions",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-dictation-voxtype",
+    "summary": "Turn corrected dictation segments into action items.",
+    "verification_checks": [
+      "Typed correction versus literal commands",
+      "Whole-token filler handling",
+      "Item boundaries and termination",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-75",
+    "slug": "hex-captions",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-dictation-hex",
+    "summary": "Convert timed dictation segments into clean subtitle cues.",
+    "verification_checks": [
+      "Sorted timestamps and overlap clipping",
+      "Blank and zero-length cues",
+      "Unicode SRT formatting and hour rollover",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-76",
+    "slug": "locale-fallback",
+    "category": "plugins-ai-apps",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/vornashev/OmaTranslate",
+    "summary": "Resolve catalog fallbacks for offline translation prompts.",
+    "verification_checks": [
+      "Regional and language fallback per key",
+      "Explicit empty translations, placeholders and repeats",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-77",
+    "slug": "gettext-bundle",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/vornashev/OmaTranslate",
+    "summary": "Compile contextual and plural translations for an offline helper.",
+    "verification_checks": [
+      "GNUTranslations integration",
+      "Contextual plurals and UTF-8 metadata",
+      "Invalid catalogs preserve prior output",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-78",
+    "slug": "picker-backport",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-app/SKILL.md",
+    "summary": "Backport the picker export without losing release ordering.",
+    "verification_checks": [
+      "Single-parent backport on release and source provenance",
+      "Clean worktree and preserved source refs",
+      "Release filtering with new JSON CLI",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-79",
+    "slug": "release-archive",
+    "category": "plugins-ai-apps",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-plugin/SKILL.md",
+    "summary": "Build byte-reproducible plugin release archives.",
+    "verification_checks": [
+      "Byte-identical gzip/tar outputs",
+      "Member ordering, normalized metadata and permissions",
+      "Only declared file payloads",
+      "Packaged Omarchy tree integrity"
+    ]
+  },
+  {
+    "id": "oma-dev-80",
+    "slug": "staged-theme-install",
+    "category": "plugins-ai-apps",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/default/agents/skills/omarchy-make-theme/SKILL.md",
+    "summary": "Stage theme assets for Arch packaging with a reversible installer.",
+    "verification_checks": [
+      "DESTDIR/PREFIX and independent working directory",
+      "Source permissions and selected wallpaper assets",
+      "Idempotent removal and user-file preservation",
+      "Packaged Omarchy tree integrity"
+    ]
+  }
+]

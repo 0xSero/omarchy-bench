@@ -1,0 +1,45 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  205.4MB
+Step 1/11 : FROM node:24@sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0
+ ---> 14078204b6bb
+Step 2/11 : USER root
+ ---> Running in 8f7c25b332a3
+ ---> Removed intermediate container 8f7c25b332a3
+ ---> 99647dd327ec
+Step 3/11 : ENTRYPOINT []
+ ---> Running in 5259cfdf9dc8
+ ---> Removed intermediate container 5259cfdf9dc8
+ ---> c170bf48d83e
+Step 4/11 : CMD ["sleep","infinity"]
+ ---> Running in 96edf35b271a
+ ---> Removed intermediate container 96edf35b271a
+ ---> e1affd991ae6
+Step 5/11 : RUN useradd -m -s /bin/bash omarchy
+ ---> Running in 47763b062741
+ ---> Removed intermediate container 47763b062741
+ ---> 5cdf7b0e92ec
+Step 6/11 : ADD go-linux-amd64.tar.gz /opt/go/
+ ---> c20ae48c79d5
+Step 7/11 : ENV GOROOT=/opt/go PATH=/opt/go/bin:$PATH GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOTELEMETRY=off GOFLAGS="-mod=vendor -buildvcs=false -p=2" GOMAXPROCS=2 HOME=/home/omarchy
+ ---> Running in 0c7c8d8b7eab
+ ---> Removed intermediate container 0c7c8d8b7eab
+ ---> 48079973a3dc
+Step 8/11 : WORKDIR /home/omarchy/elephant
+ ---> Running in a24a54f421a0
+ ---> Removed intermediate container a24a54f421a0
+ ---> 8c8b78d24aff
+Step 9/11 : ADD vendor.tar.gz ./
+ ---> 19be13e3e93d
+Step 10/11 : COPY --chown=omarchy:omarchy elephant/ ./
+ ---> e0bb712ac921
+Step 11/11 : RUN chown omarchy:omarchy . && runuser -u omarchy -- go build -trimpath -o /tmp/elephant ./cmd/elephant && runuser -u omarchy -- go build -trimpath -buildmode=plugin -o /tmp/clipboard.so ./internal/providers/clipboard && runuser -u omarchy -- go test -vet=off -run '^$' ./internal/providers/clipboard && rm -f /tmp/elephant /tmp/clipboard.so
+ ---> Running in a8be4f33d844
+ok  	github.com/abenz1267/elephant/v2/internal/providers/clipboard	0.006s [no tests to run]
+ ---> Removed intermediate container a8be4f33d844
+ ---> bfa319eb25ee
+Successfully built bfa319eb25ee
+Successfully tagged oma-v4-b05-clipboard-history:shardb
+build_seconds=136 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

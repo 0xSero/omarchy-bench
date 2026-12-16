@@ -1,0 +1,159 @@
+SETUP_OK
+FFFFFF...                                                                [100%]
+=================================== FAILURES ===================================
+________________ test_effective_preset_configs[paths0-kernels0] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed92a30>
+paths = ['usr/bin/cryptsetup'], kernels = ['both']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert ['-P'] == ['-p']
+E         
+E         At index 0 diff: '-P' != '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths1-kernels1] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed93060>
+paths = ['usr/bin/lvm'], kernels = ['both', 'rescue']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert ['-P'] == ['-p', '-p']
+E         
+E         At index 0 diff: '-P' != '-p'
+E         Right contains one more item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths2-kernels2] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed92a30>
+paths = ['usr/lib/libcryptsetup.so'], kernels = ['normal']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert [] == ['-p']
+E         
+E         Right contains one more item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths3-kernels3] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed931c0>
+paths = ['usr/bin/pdata_tools'], kernels = ['both', 'rescue']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert [] == ['-p', '-p']
+E         
+E         Right contains 2 more items, first extra item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths4-kernels4] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed91850>
+paths = ['usr/lib/systemd/systemd'], kernels = ['normal']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert ['-P'] == ['-p']
+E         
+E         At index 0 diff: '-P' != '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths5-kernels5] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x72ae3ed938a0>
+paths = ['usr/bin/pdata_tools', 'usr/bin/cryptsetup', 'usr/bin/lvm']
+kernels = ['both', 'rescue']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert ['-P'] == ['-p', '-p']
+E         
+E         At index 0 diff: '-P' != '-p'
+E         Right contains one more item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths0-kernels0]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths1-kernels1]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths2-kernels2]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths3-kernels3]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths4-kernels4]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths5-kernels5]
+6 failed, 3 passed in 0.08s
+VERIFIER_EXIT=1 REWARD=0

@@ -1,0 +1,91 @@
+SETUP_OK
+PASS fzf filter
+=== RUN   TestFuzzyMatch
+--- PASS: TestFuzzyMatch (0.00s)
+=== RUN   TestFuzzyMatchBackward
+--- PASS: TestFuzzyMatchBackward (0.00s)
+=== RUN   TestExactMatchNaive
+--- PASS: TestExactMatchNaive (0.00s)
+=== RUN   TestExactMatchNaiveBackward
+--- PASS: TestExactMatchNaiveBackward (0.00s)
+=== RUN   TestPrefixMatch
+--- PASS: TestPrefixMatch (0.00s)
+=== RUN   TestSuffixMatch
+--- PASS: TestSuffixMatch (0.00s)
+=== RUN   TestEmptyPattern
+--- PASS: TestEmptyPattern (0.00s)
+=== RUN   TestNormalize
+--- PASS: TestNormalize (0.00s)
+=== RUN   TestLongString
+--- PASS: TestLongString (0.00s)
+=== RUN   TestLongStringWithNormalize
+--- PASS: TestLongStringWithNormalize (0.00s)
+=== RUN   TestResultPositionsWithReusedSlab
+    algo_test.go:239: positions differ with reused slab: [10 1 0] vs [10 6 5]
+--- FAIL: TestResultPositionsWithReusedSlab (0.00s)
+=== RUN   TestIndexByteTwo
+=== RUN   TestIndexByteTwo/empty
+=== RUN   TestIndexByteTwo/single_b1
+=== RUN   TestIndexByteTwo/single_b2
+=== RUN   TestIndexByteTwo/single_none
+=== RUN   TestIndexByteTwo/b1_first
+=== RUN   TestIndexByteTwo/b2_first
+=== RUN   TestIndexByteTwo/same_byte
+=== RUN   TestIndexByteTwo/at_end
+=== RUN   TestIndexByteTwo/not_found
+=== RUN   TestIndexByteTwo/long_b1_at_3000
+=== RUN   TestIndexByteTwo/long_b2_at_3000
+--- PASS: TestIndexByteTwo (0.02s)
+    --- PASS: TestIndexByteTwo/empty (0.00s)
+    --- PASS: TestIndexByteTwo/single_b1 (0.00s)
+    --- PASS: TestIndexByteTwo/single_b2 (0.00s)
+    --- PASS: TestIndexByteTwo/single_none (0.00s)
+    --- PASS: TestIndexByteTwo/b1_first (0.00s)
+    --- PASS: TestIndexByteTwo/b2_first (0.00s)
+    --- PASS: TestIndexByteTwo/same_byte (0.00s)
+    --- PASS: TestIndexByteTwo/at_end (0.00s)
+    --- PASS: TestIndexByteTwo/not_found (0.00s)
+    --- PASS: TestIndexByteTwo/long_b1_at_3000 (0.00s)
+    --- PASS: TestIndexByteTwo/long_b2_at_3000 (0.00s)
+=== RUN   TestLastIndexByteTwo
+=== RUN   TestLastIndexByteTwo/empty
+=== RUN   TestLastIndexByteTwo/single_b1
+=== RUN   TestLastIndexByteTwo/single_b2
+=== RUN   TestLastIndexByteTwo/single_none
+=== RUN   TestLastIndexByteTwo/b1_last
+=== RUN   TestLastIndexByteTwo/b2_last
+=== RUN   TestLastIndexByteTwo/same_byte
+=== RUN   TestLastIndexByteTwo/at_start
+=== RUN   TestLastIndexByteTwo/both_present
+=== RUN   TestLastIndexByteTwo/not_found
+=== RUN   TestLastIndexByteTwo/long_b1_at_3000
+=== RUN   TestLastIndexByteTwo/long_b2_at_end
+--- PASS: TestLastIndexByteTwo (0.01s)
+    --- PASS: TestLastIndexByteTwo/empty (0.00s)
+    --- PASS: TestLastIndexByteTwo/single_b1 (0.00s)
+    --- PASS: TestLastIndexByteTwo/single_b2 (0.00s)
+    --- PASS: TestLastIndexByteTwo/single_none (0.00s)
+    --- PASS: TestLastIndexByteTwo/b1_last (0.00s)
+    --- PASS: TestLastIndexByteTwo/b2_last (0.00s)
+    --- PASS: TestLastIndexByteTwo/same_byte (0.00s)
+    --- PASS: TestLastIndexByteTwo/at_start (0.00s)
+    --- PASS: TestLastIndexByteTwo/both_present (0.00s)
+    --- PASS: TestLastIndexByteTwo/not_found (0.00s)
+    --- PASS: TestLastIndexByteTwo/long_b1_at_3000 (0.00s)
+    --- PASS: TestLastIndexByteTwo/long_b2_at_end (0.00s)
+=== RUN   TestStableAmbiguousAlignments
+=== RUN   TestStableAmbiguousAlignments/Baa-B-
+    stable_test.go:19: history 1: got {Start:2 End:6 Score:61} &[5 3 2], want {Start:1 End:6 Score:61} [5 3 1]
+=== RUN   TestStableAmbiguousAlignments/ACC__-
+    stable_test.go:19: history 1: got {Start:2 End:6 Score:61} &[5 3 2], want {Start:1 End:6 Score:61} [5 3 1]
+=== RUN   TestStableAmbiguousAlignments/Abb__B
+=== RUN   TestStableAmbiguousAlignments/_/_/bA
+--- FAIL: TestStableAmbiguousAlignments (0.00s)
+    --- FAIL: TestStableAmbiguousAlignments/Baa-B- (0.00s)
+    --- FAIL: TestStableAmbiguousAlignments/ACC__- (0.00s)
+    --- PASS: TestStableAmbiguousAlignments/Abb__B (0.00s)
+    --- PASS: TestStableAmbiguousAlignments/_/_/bA (0.00s)
+FAIL
+FAIL	github.com/junegunn/fzf/src/algo	0.035s
+FAIL
+VERIFIER_EXIT=1 REWARD=0

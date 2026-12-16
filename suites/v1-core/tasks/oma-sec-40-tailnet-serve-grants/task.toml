@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-40-tailnet-serve-grants"
+description = "Keep a local status proxy on the tailnet and restrict its inbound grant."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "tailnet-serve-grants"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "medium"
+source_ref = "https://github.com/tailscale/tailscale/issues/14682"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

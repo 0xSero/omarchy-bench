@@ -1,0 +1,12 @@
+RUN_VERIFIER
+PASS cross-provider cards, session identity across projects, counters and heatmap
+bun test v1.3.5 (1e86cebd)
+RESULT exit=0 reward=1
+
+collector.test.ts:
+(pass) history collection > parses Grok prompts and redacts secrets from recent tasks [88.00ms]
+
+ 1 pass
+ 0 fail
+ 4 expect() calls
+Ran 1 test across 1 file. [107.00ms]

@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 459B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 50.68MB 0.1s done
+#4 DONE 0.2s
+
+#5 [1/7] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.4s done
+#5 DONE 0.5s
+
+#6 [2/7] COPY node.gz /tmp/
+#6 CACHED
+
+#7 [3/7] COPY node.LICENSE /usr/local/share/licenses/node/LICENSE
+#7 CACHED
+
+#8 [4/7] RUN gzip -dc /tmp/node.gz > /usr/local/bin/node && chmod 755 /usr/local/bin/node && rm /tmp/node.gz && node --version
+#8 CACHED
+
+#9 [5/7] WORKDIR /home/omarchy/project
+#9 CACHED
+
+#10 [6/7] RUN chown omarchy:omarchy .
+#10 CACHED
+
+#11 [7/7] COPY --chown=omarchy:omarchy repo/ ./
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:a756ae326a3f870f75dcc7cab834f3f5bf90b77e70f3d77fb0d8723e02bfc336 0.0s done
+#12 exporting config sha256:263850adb6dfc7836a9e990b6027c75378471e7a342a0d33b8f6565667c8ca3c
+#12 exporting config sha256:263850adb6dfc7836a9e990b6027c75378471e7a342a0d33b8f6565667c8ca3c 0.2s done
+#12 exporting attestation manifest sha256:3a8df5bc20909aa747c4aa891efbe9cd12ba03486ca1582c2aadaf47b62ba775
+#12 exporting attestation manifest sha256:3a8df5bc20909aa747c4aa891efbe9cd12ba03486ca1582c2aadaf47b62ba775 0.4s done
+#12 exporting manifest list sha256:1458f16e9b8346240ac63421f8f782ee287c8fdc40d93dab3d394711af13eab0
+#12 exporting manifest list sha256:1458f16e9b8346240ac63421f8f782ee287c8fdc40d93dab3d394711af13eab0 0.3s done
+#12 naming to docker.io/library/oma-v4-d02-terminal-badge-ownership:latest
+#12 naming to docker.io/library/oma-v4-d02-terminal-badge-ownership:latest 0.0s done
+#12 unpacking to docker.io/library/oma-v4-d02-terminal-badge-ownership:latest 0.1s done
+#12 DONE 1.3s

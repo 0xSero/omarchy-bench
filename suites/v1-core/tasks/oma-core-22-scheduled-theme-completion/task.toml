@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-core-22-scheduled-theme-completion"
+description = "Finish theme retints before a scheduled service exits"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "core-desktop", "scheduled-theme-completion"]
+
+[metadata]
+category = "core-desktop"
+difficulty = "medium"
+source_ref = "https://github.com/omacom/omarchy/blob/v4.6.0/docs/theming.md"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

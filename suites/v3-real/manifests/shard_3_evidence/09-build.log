@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 683B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.1s done
+#5 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 10.99MB 0.0s done
+#4 DONE 0.0s
+
+#6 [2/6] WORKDIR /home/omarchy/omarchy-time-machine
+#6 DONE 0.3s
+
+#7 [3/6] COPY --chown=omarchy:omarchy omarchy-time-machine/ ./
+#7 DONE 0.7s
+
+#8 [4/6] COPY restic.bz2 /tmp/restic.bz2
+#8 DONE 0.8s
+
+#9 [5/6] COPY restic-LICENSE /usr/local/share/licenses/restic/LICENSE
+#9 DONE 0.4s
+
+#10 [6/6] RUN echo '680838f19d67151adba227e1570cdd8af12c19cf1735783ed1ba928bc41f363d  /tmp/restic.bz2' | sha256sum -c - && python3 -c 'import bz2, pathlib; pathlib.Path("/usr/local/bin/restic").write_bytes(bz2.open("/tmp/restic.bz2").read())' && chmod 755 /usr/local/bin/restic && rm /tmp/restic.bz2 && restic version
+#10 0.513 /tmp/restic.bz2: OK
+#10 1.407 restic 0.18.1 compiled with go1.25.1 on linux/amd64
+#10 DONE 1.4s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.1s done
+#11 exporting manifest sha256:027e9854b59afda9a71697d5f611ec67028bc96d3d02d9450fce1933215536b9 0.0s done
+#11 exporting config sha256:724a104d7a98ad58735b35ed05e68c2b84de41ffd79b9bc27479683ed1ef7ca0 0.0s done
+#11 exporting attestation manifest sha256:a1f02feb20960b955a2ffdaa2ee1dfac3c7eee8fa2d04fc02ef96c79c38e2df3
+#11 exporting attestation manifest sha256:a1f02feb20960b955a2ffdaa2ee1dfac3c7eee8fa2d04fc02ef96c79c38e2df3 0.1s done
+#11 exporting manifest list sha256:5181b0b1eaf46026ea524d451758576ac1f3400a63e79be850b79009f583d184 0.0s done
+#11 naming to docker.io/library/oma-shard3-eaba4c1c:09 0.0s done
+#11 unpacking to docker.io/library/oma-shard3-eaba4c1c:09
+#11 unpacking to docker.io/library/oma-shard3-eaba4c1c:09 0.5s done
+#11 DONE 2.9s

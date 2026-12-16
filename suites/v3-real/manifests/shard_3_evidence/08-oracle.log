@@ -1,0 +1,23 @@
+PASS packaged Omarchy integrity
+...                                                                      [100%]
+3 passed in 0.14s
+Quickshell authorization integration passed.
+Quickshell startup identity integration passed.
+Quickshell asynchronous speaker control integration passed.
+Quickshell app smoke test passed.
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.mHzJoFuhfl/app/shell.qml"
+  INFO: Shell ID: "bb46cb6df77178d9f68be8cb5e2e47f7" Path ID "bb46cb6df77178d9f68be8cb5e2e47f7"
+  INFO: Saving logs to "/tmp/tmp.JTNOAL5yPP/quickshell/by-id/13z92qpt/log.qslog"
+  INFO: Configuration Loaded
+  WARN: Process failed to start, likely because the binary could not be found. Command: QList("/tmp/tmp.mHzJoFuhfl/app/plugin/scripts/configure-spotifyd.sh")
+  WARN: Process failed to start, likely because the binary could not be found. Command: QList("/tmp/tmp.mHzJoFuhfl/app/plugin/scripts/setup-playback.sh")
+dbus-daemon[108]: [session uid=1000 pid=108 pidfd=5] Activating service name='org.freedesktop.secrets' requested by ':1.1' (uid=1000 pid=118 comm="/usr/sbin/secret-tool lookup service quickshell-sp")
+** Message: 11:25:11.839: couldn't access control socket: /tmp/tmp.JTNOAL5yPP/keyring/control: No such file or directory
+discover_other_daemon: 0dbus-daemon[108]: [session uid=1000 pid=108 pidfd=5] Successfully activated service 'org.freedesktop.secrets'
+ DEBUG qml: PASS pending versus unavailable credentials
+ DEBUG qml: PASS per-device mute and restore
+ DEBUG qml: PLAYBACK_PASS
+PASS packaged Omarchy integrity
+REWARD=1

@@ -1,0 +1,73 @@
+RUN_VERIFIER
+qml: MODEL_PASS offscreen QML runtime
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.uWE309oW3a/project/shell.qml"
+  INFO: Shell ID: "8f53957f50e2f9144a1ddda31efb4c93" Path ID "8f53957f50e2f9144a1ddda31efb4c93"
+  INFO: Crash handling disabled.
+  INFO: Saving logs to "/tmp/tmp.uWE309oW3a/runtime/quickshell/by-id/41vajspt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  WARN quickshell.io.socket: Socket error for Socket(0x74527fbf28c0) QLocalSocket::ServerNotFoundError
+  INFO: Configuration Loaded
+ DEBUG qml: BENCH_PASS repeated adopted, foreign and reclaimed status events
+TAP version 13
+# Subtest: display previews keep a shell-level confirmation across monitor rebuilds
+ok 1 - display previews keep a shell-level confirmation across monitor rebuilds
+  ---
+  duration_ms: 3.842232
+  type: 'test'
+  ...
+# Subtest: the guard drops an adopted preview once another client holds it again
+ok 2 - the guard drops an adopted preview once another client holds it again
+  ---
+  duration_ms: 2.76325
+  type: 'test'
+  ...
+# Subtest: the guard keeps its own preview and an adopted one it is confirming
+not ok 3 - the guard keeps its own preview and an adopted one it is confirming
+  ---
+  duration_ms: 1.948196
+  type: 'test'
+  location: '/tmp/tmp.uWE309oW3a/project/tests/model.test.js:2591:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'idle' !== 'confirm'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'confirm'
+  actual: 'idle'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/tmp.uWE309oW3a/project/tests/model.test.js:2597:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the guard steps aside when the daemon says another client holds the preview
+ok 4 - the guard steps aside when the daemon says another client holds the preview
+  ---
+  duration_ms: 1.523579
+  type: 'test'
+  ...
+# Subtest: the panel drops an adopted preview once another client holds it again
+ok 5 - the panel drops an adopted preview once another client holds it again
+  ---
+  duration_ms: 1.996206
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.492763
+RESULT exit=1 reward=0

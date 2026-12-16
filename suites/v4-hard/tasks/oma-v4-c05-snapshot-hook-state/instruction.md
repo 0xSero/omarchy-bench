@@ -1,0 +1,3 @@
+A single pacman transaction runs snap-pac for several Snapper configs. With root, home and a scratch volume configured, changing their order changes which ones get snapshots. Sometimes the home snapshot has the root description or the wrong cleanup policy.
+
+Enable both pre and post snapshots for one non-root config, give it custom descriptions and a cleanup algorithm, and leave another non-root config at defaults. In any order, each enabled config should get its own correctly paired pre/post snapshots with its own settings. Root should still work with defaults and the unconfigured non-root volume should be skipped.

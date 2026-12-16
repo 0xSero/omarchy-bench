@@ -1,0 +1,2 @@
+# command('pkexec', 'status')
+display("command('pkexec', 'status')")

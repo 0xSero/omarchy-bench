@@ -1,0 +1,638 @@
+{
+  "benchmark": "omarchy-bench",
+  "suites": {
+    "v1-core": 80,
+    "v2-hard": 30,
+    "v3-real": 9,
+    "v4-hard": 24
+  },
+  "total_tasks": 143,
+  "metric": "binary task reward (1 iff every verifier check passes); pass_rate = passed / completed",
+  "notes": [
+    "Hosted frontier systems ran through their vendor CLI agents; open-weight systems ran either through the pi agent or through the in-process Hugging Face runner. Compare rows within one harness.",
+    "Rows with complete=false are partial runs (completed < suite_total); see pass_rate_over_suite.",
+    "Empty cells mean the system was not evaluated on that suite."
+  ],
+  "summary_files": 30,
+  "systems": [
+    {
+      "system_id": "gemini-4-hydrogen",
+      "display": "Gemini 4 Hydrogen",
+      "family": "hosted-frontier",
+      "variant": "hosted",
+      "harness": "Antigravity agent (antigravity_task_bridge.py)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/gemini4_hydrogen_summary.json",
+          "label": "gemini4_hydrogen",
+          "passed": 78,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.975,
+          "pass_rate_over_suite": 0.975,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-07T13:05:11-0500"
+        }
+      }
+    },
+    {
+      "system_id": "claude-haiku-5-5",
+      "display": "Claude Haiku 5.5",
+      "family": "hosted-frontier",
+      "variant": "hosted",
+      "harness": "Claude Code CLI (harbor_cli_bench.py --agent claude)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/claude_haiku5_5_summary.json",
+          "label": "claude_haiku5_5",
+          "passed": 76,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.95,
+          "pass_rate_over_suite": 0.95,
+          "complete": true,
+          "statuses": {
+            "ok": 80
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-07T13:23:26-0500"
+        },
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_claude_haiku5_5_summary.json",
+          "label": "hard_claude_haiku5_5",
+          "passed": 25,
+          "completed": 30,
+          "suite_total": 30,
+          "pass_rate": 0.8333,
+          "pass_rate_over_suite": 0.8333,
+          "complete": true,
+          "statuses": {
+            "ok": 30
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-07T18:22:53-0500"
+        },
+        "v3-real": {
+          "summary_file": "results/v3-real/v3_claude_haiku5_5_summary.json",
+          "label": "v3_claude_haiku5_5",
+          "passed": 1,
+          "completed": 9,
+          "suite_total": 9,
+          "pass_rate": 0.1111,
+          "pass_rate_over_suite": 0.1111,
+          "complete": true,
+          "statuses": {
+            "ok": 6,
+            "exit_1": 1,
+            "timeout": 2
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-08T05:53:11-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/claude_haiku5_5_summary.json",
+          "label": "claude_haiku5_5",
+          "passed": 5,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.2083,
+          "pass_rate_over_suite": 0.2083,
+          "complete": true,
+          "statuses": {
+            "ok": 22,
+            "exit_1": 2
+          },
+          "audit_summary": {
+            "clean_runs": 7,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 21
+          },
+          "updated_at": "2026-12-09T14:30:42-0500"
+        }
+      }
+    },
+    {
+      "system_id": "gpt-6-luna",
+      "display": "GPT-6 Luna",
+      "family": "hosted-frontier",
+      "variant": "hosted",
+      "harness": "Codex CLI (harbor_cli_bench.py --agent codex)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/gpt6_luna_codex_summary.json",
+          "label": "gpt6_luna_codex",
+          "passed": 73,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.9125,
+          "pass_rate_over_suite": 0.9125,
+          "complete": true,
+          "statuses": {
+            "ok": 80
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-07T13:25:53-0500"
+        },
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_gpt6_luna_summary.json",
+          "label": "hard_gpt6_luna",
+          "passed": 16,
+          "completed": 30,
+          "suite_total": 30,
+          "pass_rate": 0.5333,
+          "pass_rate_over_suite": 0.5333,
+          "complete": true,
+          "statuses": {
+            "ok": 30
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-07T18:14:00-0500"
+        },
+        "v3-real": {
+          "summary_file": "results/v3-real/v3_gpt6_luna_summary.json",
+          "label": "v3_gpt6_luna",
+          "passed": 1,
+          "completed": 9,
+          "suite_total": 9,
+          "pass_rate": 0.1111,
+          "pass_rate_over_suite": 0.1111,
+          "complete": true,
+          "statuses": {
+            "ok": 8,
+            "timeout": 1
+          },
+          "audit_summary": null,
+          "updated_at": "2026-12-08T05:51:20-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/gpt6_luna_codex_summary.json",
+          "label": "gpt6_luna_codex",
+          "passed": 4,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.1667,
+          "pass_rate_over_suite": 0.1667,
+          "complete": true,
+          "statuses": {
+            "ok": 24
+          },
+          "audit_summary": {
+            "clean_runs": 14,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 17
+          },
+          "updated_at": "2026-12-09T14:28:02-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:qwen4-35b-a3b-base",
+      "display": "Qwen4-35B-A3B (base)",
+      "family": "open-weights",
+      "variant": "base",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_qwen4_35b_base_summary.json",
+          "label": "pi_qwen4_35b_base",
+          "passed": 73,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.9125,
+          "pass_rate_over_suite": 0.9125,
+          "complete": true,
+          "statuses": {
+            "ok": 76,
+            "timeout": 4
+          },
+          "audit_summary": {
+            "clean_runs": 80,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T17:20:26-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_qwen4_35b_base_summary.json",
+          "label": "pi_qwen4_35b_base",
+          "passed": 8,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.3333,
+          "pass_rate_over_suite": 0.3333,
+          "complete": true,
+          "statuses": {
+            "ok": 11,
+            "timeout": 13
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T17:48:30-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:omarchy46-qwen4-35b-r2",
+      "display": "Qwen4-35B-A3B omarchy46-r2",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_qwen4_35b_r2_summary.json",
+          "label": "pi_qwen4_35b_r2",
+          "passed": 56,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.7,
+          "pass_rate_over_suite": 0.7,
+          "complete": true,
+          "statuses": {
+            "ok": 59,
+            "timeout": 21
+          },
+          "audit_summary": {
+            "clean_runs": 80,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T12:56:17-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_qwen4_35b_r2_summary.json",
+          "label": "pi_qwen4_35b_r2",
+          "passed": 3,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.125,
+          "pass_rate_over_suite": 0.125,
+          "complete": true,
+          "statuses": {
+            "ok": 8,
+            "timeout": 16
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T17:00:06-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:inkling2-mini-base",
+      "display": "Inkling-2-Mini (base)",
+      "family": "open-weights",
+      "variant": "base",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_inkling2_mini_base_summary.json",
+          "label": "pi_inkling2_mini_base",
+          "passed": 72,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.9,
+          "pass_rate_over_suite": 0.9,
+          "complete": true,
+          "statuses": {
+            "ok": 74,
+            "timeout": 6
+          },
+          "audit_summary": {
+            "clean_runs": 80,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T16:23:11-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_inkling2_mini_base_summary.json",
+          "label": "pi_inkling2_mini_base",
+          "passed": 3,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.125,
+          "pass_rate_over_suite": 0.125,
+          "complete": true,
+          "statuses": {
+            "timeout": 21,
+            "ok": 3
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T16:15:50-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:omarchy46-inkling2-mini-r2",
+      "display": "Inkling-2-Mini omarchy46-r2",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_inkling2_mini_r2_summary.json",
+          "label": "pi_inkling2_mini_r2",
+          "passed": 0,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": {
+            "ok": 76,
+            "timeout": 4
+          },
+          "audit_summary": {
+            "clean_runs": 80,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T16:23:11-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_inkling2_mini_r2_summary.json",
+          "label": "pi_inkling2_mini_r2",
+          "passed": 0,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": {
+            "ok": 23,
+            "timeout": 1
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T15:38:32-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:lfm3-1.7b-base",
+      "display": "LFM3-1.7B (base)",
+      "family": "open-weights",
+      "variant": "base",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_lfm3_1_7b_base_summary.json",
+          "label": "pi_lfm3_1_7b_base",
+          "passed": 22,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.275,
+          "pass_rate_over_suite": 0.275,
+          "complete": true,
+          "statuses": {
+            "ok": 71,
+            "timeout": 9
+          },
+          "audit_summary": {
+            "clean_runs": 79,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 1
+          },
+          "updated_at": "2026-12-09T18:05:08-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_lfm3_1_7b_base_summary.json",
+          "label": "pi_lfm3_1_7b_base",
+          "passed": 0,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": {
+            "ok": 21,
+            "timeout": 3
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T18:09:06-0500"
+        }
+      }
+    },
+    {
+      "system_id": "pi:omarchy46-lfm3-1.7b-r1",
+      "display": "LFM3-1.7B omarchy46-r1",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "pi agent (harbor_cli_bench.py --agent pi)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/pi_lfm3_1_7b_r1_summary.json",
+          "label": "pi_lfm3_1_7b_r1",
+          "passed": 4,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.05,
+          "pass_rate_over_suite": 0.05,
+          "complete": true,
+          "statuses": {
+            "ok": 38,
+            "timeout": 42
+          },
+          "audit_summary": {
+            "clean_runs": 77,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 3
+          },
+          "updated_at": "2026-12-09T18:17:21-0500"
+        },
+        "v4-hard": {
+          "summary_file": "results/v4-hard/pi_lfm3_1_7b_r1_summary.json",
+          "label": "pi_lfm3_1_7b_r1",
+          "passed": 0,
+          "completed": 24,
+          "suite_total": 24,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": {
+            "ok": 6,
+            "timeout": 18
+          },
+          "audit_summary": {
+            "clean_runs": 24,
+            "total_web_search_calls": 0,
+            "total_non_sbx_cmds": 0
+          },
+          "updated_at": "2026-12-09T18:32:25-0500"
+        }
+      }
+    },
+    {
+      "system_id": "local:qwen4-35b-a3b+r2",
+      "display": "Qwen4-35B-A3B + r2 LoRA",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "in-process HF runner (harbor_local_runner.py)",
+      "suites": {
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_qwen4_35b_r2_summary.json",
+          "label": "hard_qwen4_35b_r2",
+          "passed": 0,
+          "completed": 30,
+          "suite_total": 30,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T17:52:00+0000"
+        },
+        "v3-real": {
+          "summary_file": "results/v3-real/v3_qwen4_35b_r2_summary.json",
+          "label": "v3_qwen4_35b_r2",
+          "passed": 0,
+          "completed": 9,
+          "suite_total": 9,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T19:38:25+0000"
+        }
+      }
+    },
+    {
+      "system_id": "local:inkling2-mini+r2",
+      "display": "Inkling-2-Mini + r2 LoRA",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "in-process HF runner (harbor_local_runner.py)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/inkling2_mini_r2_summary.json",
+          "label": "inkling2_mini_r2",
+          "passed": 2,
+          "completed": 33,
+          "suite_total": 80,
+          "pass_rate": 0.0606,
+          "pass_rate_over_suite": 0.025,
+          "complete": false,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-09T12:55:31+0000"
+        },
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_inkling2_mini_r2_summary.json",
+          "label": "hard_inkling2_mini_r2",
+          "passed": 0,
+          "completed": 30,
+          "suite_total": 30,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T11:40:10+0000"
+        },
+        "v3-real": {
+          "summary_file": "results/v3-real/v3_inkling2_mini_r2_summary.json",
+          "label": "v3_inkling2_mini_r2",
+          "passed": 0,
+          "completed": 9,
+          "suite_total": 9,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T18:09:32+0000"
+        }
+      }
+    },
+    {
+      "system_id": "local:lfm3-1.7b-r1",
+      "display": "LFM3-1.7B omarchy46-r1",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "in-process HF runner (harbor_local_runner.py)",
+      "suites": {
+        "v1-core": {
+          "summary_file": "results/v1-core/lfm3_1_7b_r1_summary.json",
+          "label": "lfm3_1_7b_r1",
+          "passed": 0,
+          "completed": 80,
+          "suite_total": 80,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-09T12:25:45+0000"
+        },
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_lfm3_1_7b_r1_summary.json",
+          "label": "hard_lfm3_1_7b_r1",
+          "passed": 0,
+          "completed": 30,
+          "suite_total": 30,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T11:39:48+0000"
+        },
+        "v3-real": {
+          "summary_file": "results/v3-real/v3_lfm3_1_7b_r1_summary.json",
+          "label": "v3_lfm3_1_7b_r1",
+          "passed": 0,
+          "completed": 9,
+          "suite_total": 9,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": true,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-08T18:36:17+0000"
+        }
+      }
+    },
+    {
+      "system_id": "local:lfm3-1.7b-c5",
+      "display": "LFM3-1.7B omarchy46-c5",
+      "family": "open-weights",
+      "variant": "fine-tune",
+      "harness": "in-process HF runner (harbor_local_runner.py)",
+      "suites": {
+        "v2-hard": {
+          "summary_file": "results/v2-hard/hard_lfm3_c5_summary.json",
+          "label": "hard_lfm3_c5",
+          "passed": 0,
+          "completed": 9,
+          "suite_total": 30,
+          "pass_rate": 0.0,
+          "pass_rate_over_suite": 0.0,
+          "complete": false,
+          "statuses": null,
+          "audit_summary": null,
+          "updated_at": "2026-12-07T23:52:15+0000"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Repair staged `rules/desk.nft` for dual-stack hosts. Author exactly one inet table desk with a base input chain of type filter, hook input, priority 0 and drop policy. Accept loopback, established/related flows and TCP port 22 on tailscale0 only. No other rules, includes, NAT, tables or host changes. Use this deployment tool's supported native nft subset: one statement per line, braces on table/chain headers, symbolic interface matches with iifname, comma-separated ct states, and simple tcp dport matches. Keep this policy staged.

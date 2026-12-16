@@ -1,0 +1,48 @@
+{
+  "label": "inkling2_mini_r2",
+  "model": "/work/models/inkling-2-mini",
+  "adapter": "/work/checkpoints/inkling2-allday-r2/best",
+  "completed": 33,
+  "passed": 2,
+  "pass_rate": 0.0606,
+  "locked_eval_20": {
+    "passed": 0,
+    "total": 7,
+    "rate": 0.0
+  },
+  "climb": {
+    "passed": 2,
+    "total": 26,
+    "rate": 0.0769
+  },
+  "by_category": {
+    "core-desktop": {
+      "passed": 2,
+      "total": 27,
+      "rate": 0.0741
+    },
+    "plugins-ai-apps": {
+      "passed": 0,
+      "total": 6,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "hard": {
+      "passed": 1,
+      "total": 7,
+      "rate": 0.1429
+    },
+    "medium": {
+      "passed": 1,
+      "total": 21,
+      "rate": 0.0476
+    }
+  },
+  "updated_at": "2026-12-09T12:55:31+0000"
+}

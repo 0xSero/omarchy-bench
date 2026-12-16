@@ -1,0 +1,8 @@
+host=eval-host case=baseline repetition=2 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f
+=== RUN   TestActivateRemoveDoesNotDeadlock
+    clipboard_test.go:45: removing a clipboard item deadlocked
+--- FAIL: TestActivateRemoveDoesNotDeadlock (1.00s)
+FAIL
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

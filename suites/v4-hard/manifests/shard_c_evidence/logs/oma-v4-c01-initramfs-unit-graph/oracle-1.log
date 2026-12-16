@@ -1,0 +1,10 @@
+SETUP_OK
+1..7
+ok 1 add_systemd_unit follows BindsTo and its transitive dependencies
+ok 2 add_systemd_unit skips device and specifier dependencies
+ok 3 add_systemd_unit stops dependency cycles and retains sibling dependencies
+ok 4 add_systemd_unit scans dependencies again on independent calls
+ok 5 add_systemd_unit follows OnFailure, OnSuccess and .requires dependencies
+ok 6 add_systemd_unit does not pull in Wants dependencies
+ok 7 an error-handler loop keeps sibling executables and concrete sockets
+VERIFIER_EXIT=0 REWARD=1

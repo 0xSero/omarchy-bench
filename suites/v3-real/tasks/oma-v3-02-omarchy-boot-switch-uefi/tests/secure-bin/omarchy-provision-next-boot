@@ -1,0 +1,2 @@
+#!/bin/bash
+printf 'omarchy-provision-next-boot %s\n' "$*" >>"${CALL_LOG:?}"

@@ -1,0 +1,42 @@
+{
+  "label": "v3_gpt6_luna",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "completed": 9,
+  "passed": 1,
+  "pass_rate": 0.1111,
+  "by_category": {
+    "desktop-integration": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "desktop-plugin": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 6,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333
+    }
+  },
+  "statuses": {
+    "ok": 8,
+    "timeout": 1
+  },
+  "updated_at": "2026-12-08T05:51:20-0500"
+}

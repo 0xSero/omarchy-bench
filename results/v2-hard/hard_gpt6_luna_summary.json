@@ -1,0 +1,36 @@
+{
+  "label": "hard_gpt6_luna",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "completed": 30,
+  "passed": 16,
+  "pass_rate": 0.5333,
+  "by_category": {
+    "deep-systems": {
+      "passed": 5,
+      "total": 10,
+      "rate": 0.5
+    },
+    "plugin-runtime": {
+      "passed": 5,
+      "total": 10,
+      "rate": 0.5
+    },
+    "security-marketplace": {
+      "passed": 6,
+      "total": 10,
+      "rate": 0.6
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 16,
+      "total": 30,
+      "rate": 0.5333
+    }
+  },
+  "statuses": {
+    "ok": 30
+  },
+  "updated_at": "2026-12-07T18:14:00-0500"
+}

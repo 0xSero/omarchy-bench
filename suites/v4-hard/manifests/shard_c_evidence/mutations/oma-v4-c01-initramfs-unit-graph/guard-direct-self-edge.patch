@@ -1,0 +1,26 @@
+--- a/install/systemd
++++ b/install/systemd
+@@ -13,6 +13,9 @@
+         return 1
+     fi
+ 
++    [[ "$unit" == "${systemd_parent_unit:-}" ]] && return 0
++    local systemd_parent_unit="$unit"
++
+     add_file "$unit"
+ 
+     shopt -s nullglob
+@@ -23,9 +26,11 @@
+         read -ra values <<< "$values"
+ 
+         case $key in
+-            Requires|OnFailure|OnSuccess)
++            Requires|BindsTo|OnFailure|OnSuccess)
+                 # only add hard dependencies (not Wants)
+-                map add_systemd_unit "${values[@]}"
++                for dep in "${values[@]}"; do
++                    [[ "$dep" == *%* || "$dep" == *.device ]] || add_systemd_unit "$dep"
++                done
+                 ;;
+             Exec*)
+                 # do not add binaries unless they are required,

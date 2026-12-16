@@ -1,0 +1,56 @@
+SETUP_OK
+..FF.....                                                                [100%]
+=================================== FAILURES ===================================
+________________ test_effective_preset_configs[paths2-kernels2] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x71082d5b5bc0>
+paths = ['usr/lib/libcryptsetup.so'], kernels = ['normal']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert [] == ['-p']
+E         
+E         Right contains one more item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+________________ test_effective_preset_configs[paths3-kernels3] ________________
+
+dispatch = <function dispatch.<locals>.run at 0x71082d5b6da0>
+paths = ['usr/bin/pdata_tools'], kernels = ['both', 'rescue']
+
+    @pytest.mark.parametrize(("paths","kernels"), [
+        (["usr/bin/cryptsetup"],["both"]),
+        (["usr/bin/lvm"],["both","rescue"]),
+        (["usr/lib/libcryptsetup.so"],["normal"]),
+        (["usr/bin/pdata_tools"],["both","rescue"]),
+        (["usr/lib/systemd/systemd"],["normal"]),
+        (["usr/bin/pdata_tools","usr/bin/cryptsetup","usr/bin/lvm"],["both","rescue"]),
+        (["usr/bin/mdadm"],[]),
+        (["usr/share/doc/lvm"],[]),
+    ])
+    def test_effective_preset_configs(dispatch, paths, kernels):
+        args = dispatch(*paths)
+>       assert args[::2] == ["-p"] * len(kernels)
+E       AssertionError: assert [] == ['-p', '-p']
+E         
+E         Right contains 2 more items, first extra item: '-p'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths2-kernels2]
+FAILED ../../../tests/test_behavior.py::test_effective_preset_configs[paths3-kernels3]
+2 failed, 7 passed in 0.17s
+VERIFIER_EXIT=1 REWARD=0

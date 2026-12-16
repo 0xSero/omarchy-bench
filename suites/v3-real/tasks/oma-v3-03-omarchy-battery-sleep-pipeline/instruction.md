@@ -1,0 +1,3 @@
+Repair the battery history in `/home/omarchy/omarchy-power`. After unplugged sleep, the power panel should show the measured Deep sleep draw and the estimated Stand-by time remaining. On dual-battery laptops the estimate currently misses part of the charge. A reboot loses recent sleep information, while an old reading or sleep on AC should not be presented as a fresh battery measurement.
+
+The unfinished hour in the usage history can also disappear when the session ends abruptly. Keep recent level changes and regular progress on disk, without writing for every small fluctuation. On resume, the sleeping interval must not become screen-on time. Preserve the existing command and panel behavior for ordinary awake usage, and leave the installed Omarchy tree intact.

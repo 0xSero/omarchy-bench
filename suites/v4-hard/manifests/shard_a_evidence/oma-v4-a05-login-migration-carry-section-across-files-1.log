@@ -1,0 +1,36 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - a user with autologin gets the login screen and the initial session
+ok - autologin starts the Omarchy session
+ok - greetd leaves the console in the boot splash's graphics mode
+ok - sessions run under Omarchy's PAM service only once it is installed
+ok - --no-autologin keeps the user and drops the initial session
+ok - a user alone gets no autologin
+ok - a refused user leaves the configuration as it was
+ok - SDDM's autologin user carries over with autologin
+ok - SDDM's pending one-boot autologin does not become permanent
+ok - a disabled one-boot cleanup does not suppress permanent autologin
+ok - SDDM's last user carries over without autologin
+ok - an SDDM user whose account is gone leaves the login screen to nobody in particular
+ok - nothing from SDDM leaves the login screen to nobody in particular
+ok - --reset forgets the user and the autologin
+ok - SDDM autologin in a custom sddm.conf.d drop-in carries over
+ok - a later sddm.conf.d drop-in overrides an earlier autologin user (CRLF and comments)
+ok - /etc/sddm.conf overrides sddm.conf.d, handles UTF-8 BOM, and ignores User= outside [Autologin]
+ok - an empty User= in /etc/sddm.conf clears drop-in autologin
+ok - drop-ins follow locale-aware ordering like SDDM (Z-override.conf after autologin.conf)
+# The login screen and autologin, written by omarchy-system-login: run it
+# again to change them rather than editing this file.
+
+[terminal]
+vt = 1
+text_mode = false
+
+[default_session]
+command = "/usr/share/omarchy/default/splash/greeter bob"
+user = "greeter"
+
+[initial_session]
+command = "/usr/share/omarchy/default/splash/login-session"
+user = "bob"
+not ok - vendor sddm.conf.d autologin carries over and section resets per file
+TEST_EXIT=1 REWARD=0

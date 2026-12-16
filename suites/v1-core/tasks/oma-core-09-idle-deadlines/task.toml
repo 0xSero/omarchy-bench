@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-core-09-idle-deadlines"
+description = "Correct Quattro\u2019s cumulative idle deadlines"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "core-desktop", "idle-deadlines"]
+
+[metadata]
+category = "core-desktop"
+difficulty = "easy"
+source_ref = "https://github.com/omacom/omarchy/blob/v4.6.0/docs/omarchy-shell.md"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

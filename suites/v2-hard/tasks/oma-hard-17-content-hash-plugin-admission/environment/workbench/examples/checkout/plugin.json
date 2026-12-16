@@ -1,0 +1,6 @@
+{
+  "id": "desktop.widget",
+  "entryPoints": [
+    "widget.view"
+  ]
+}

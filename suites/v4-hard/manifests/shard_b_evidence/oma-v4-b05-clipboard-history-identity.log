@@ -1,0 +1,7 @@
+upstream_tree=a5644af1c457e5109e600f9b8a0dd5a896834be2
+image_tree=a5644af1c457e5109e600f9b8a0dd5a896834be2
+x86_64
+omarchy
+lo
+go version go1.26.7 linux/amd64
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0

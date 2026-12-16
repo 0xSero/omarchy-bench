@@ -1,0 +1,217 @@
+loading packages...
+resolving dependencies...
+looking for conflicting packages...
+
+Package (1)  Old Version  New Version           Net Change
+
+quickshell   0.3.2-1      0.3.2.r7.g2b4501a-15    0.01 MiB
+
+Total Installed Size:  6.07 MiB
+Net Upgrade Size:      0.01 MiB
+
+:: Proceed with installation? [Y/n] 
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Running pre-transaction hooks...
+(1/2) Checking Omarchy update entrypoint...
+(2/2) Waiting for limine-snapper-sync to finish...
+:: Processing package changes...
+upgrading quickshell...
+:: Running post-transaction hooks...
+(1/4) Arming ConditionNeedsUpdate...
+(2/4) Rebuilding the boot images for the updated boot splash...
+ERROR: FAT32 EFI system partition not found. Make sure it is mounted or configure ESP_PATH in /etc/default/limine. 
+(3/4) Updating icon theme caches...
+error: command failed to execute correctly
+(4/4) Updating the desktop file MIME type cache...
+plugin host-command contract passed: /usr/share/omarchy
+predecessor baseline regression passed (quickshell-dots-d0896fc-v2-deec8103; portable pinned fixture)
+baseline contract regression passed (installed-package-v4.6.0; complete subtrees verified)
+documentation regression passed
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 268.506s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 7.212s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.616s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.262s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+.F..E..keep-settings assertion control retained-positive: exit=0; identical complete State entry
+keep-settings assertion control reinstall-positive: exit=0; identical complete State entry
+keep-settings assertion control without-keep-settings: exit=1; keep-settings uninstall canonical State settings are missing or invalid
+keep-settings assertion control reinstall-reset: exit=1; reinstall changed the complete State settings entry
+keep-settings assertion control lost-unknown-field: exit=1; reinstall changed the complete State settings entry
+keep-settings assertion control duplicate-entry: exit=1; keep-settings uninstall canonical State settings are missing or invalid
+keep-settings assertion control wrong-schema: exit=1; keep-settings uninstall canonical State settings are missing or invalid
+keep-settings assertion control live-reset: exit=1; reinstall live State settings differ from file snapshot
+keep-settings assertion control payload-leftover: exit=1; Shibumi plugin entry remains after uninstall
+keep-settings assertion control hidden-leftover: exit=1; hidden lifecycle artifacts remain after uninstall
+keep-settings assertion control purge-rejects-dormant-entry: exit=1; uninstall did not restore a Shibumi-free config
+....FF...evidence gate start: fixture-nonzero (timeout=2s)
+evidence gate result: fixture-nonzero failed (exit=7)
+evidence gate duration: fixture-nonzero 12ms
+evidence gate start: fixture-start-error (timeout=1800s)
+evidence gate result: fixture-start-error start-error (exit=none)
+evidence gate duration: fixture-start-error 1ms
+...evidence gate start: fixture-pass (timeout=2s)
+evidence gate result: fixture-pass passed (exit=0)
+evidence gate duration: fixture-pass 12ms
+evidence gate start: fixture-linked (timeout=2s)
+evidence gate start: fixture-existing (timeout=2s)
+.evidence gate start: unchanged-control (timeout=2s)
+evidence gate result: unchanged-control passed (exit=0)
+evidence gate duration: unchanged-control 39ms
+evidence gate start: transient-replacement (timeout=2s)
+evidence gate result: transient-replacement passed (exit=0)
+evidence gate duration: transient-replacement 60ms
+evidence gate start: baseline-precheck-drift (identity validation)
+evidence gate result: baseline-precheck-drift input-drift (exit=none)
+evidence gate duration: baseline-precheck-drift 0ms
+evidence gate start: baseline-during-gate (timeout=2s)
+evidence gate result: baseline-during-gate input-drift (exit=0)
+evidence gate duration: baseline-during-gate 51ms
+evidence gate start: candidate-mode-during-gate (timeout=2s)
+evidence gate result: candidate-mode-during-gate input-drift (exit=0)
+evidence gate duration: candidate-mode-during-gate 36ms
+.evidence gate start: fixture-redaction (timeout=2s)
+evidence gate result: fixture-redaction passed (exit=0)
+evidence gate duration: fixture-redaction 13ms
+evidence gate start: fixture-bounded-63 (timeout=2s)
+evidence gate result: fixture-bounded-63 passed (exit=0)
+evidence gate duration: fixture-bounded-63 13ms
+evidence gate start: fixture-bounded-64 (timeout=2s)
+evidence gate result: fixture-bounded-64 passed (exit=0)
+evidence gate duration: fixture-bounded-64 12ms
+evidence gate start: fixture-per-gate-limit (timeout=2s)
+evidence gate result: fixture-per-gate-limit output-limit (exit=-15)
+evidence gate duration: fixture-per-gate-limit 61ms
+evidence gate start: fixture-redacted-limit (timeout=2s)
+evidence gate result: fixture-redacted-limit output-limit (exit=0)
+evidence gate duration: fixture-redacted-limit 12ms
+evidence gate start: fixture-total-first (timeout=2s)
+evidence gate result: fixture-total-first passed (exit=0)
+evidence gate duration: fixture-total-first 12ms
+evidence gate start: fixture-total-second (timeout=2s)
+evidence gate result: fixture-total-second output-limit (exit=-15)
+evidence gate duration: fixture-total-second 62ms
+evidence gate start: fixture-total-raw-exhausted (timeout=2s)
+evidence gate result: fixture-total-raw-exhausted output-limit (exit=none)
+evidence gate duration: fixture-total-raw-exhausted 0ms
+evidence gate start: fixture-total-redacted-first (timeout=2s)
+evidence gate result: fixture-total-redacted-first passed (exit=0)
+evidence gate duration: fixture-total-redacted-first 12ms
+evidence gate start: fixture-total-redacted-second (timeout=2s)
+evidence gate result: fixture-total-redacted-second output-limit (exit=0)
+evidence gate duration: fixture-total-redacted-second 12ms
+...E...
+======================================================================
+ERROR: test_publication_admission_requires_the_resource_gate_to_pass (__main__.PackageReleaseTests.test_publication_admission_requires_the_resource_gate_to_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/shibumi-shell/tests/test_package_release.py", line 655, in test_publication_admission_requires_the_resource_gate_to_pass
+    parsed = subprocess.run(
+        ["ruby", "-e", ruby_parser, str(workflow_path)],
+    ...<2 lines>...
+        text=True,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ruby'
+
+======================================================================
+ERROR: test_release_workflow_requires_revision_bound_lifecycle_evidence (__main__.PackageReleaseTests.test_release_workflow_requires_revision_bound_lifecycle_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/shibumi-shell/tests/test_package_release.py", line 596, in test_release_workflow_requires_revision_bound_lifecycle_evidence
+    parsed = subprocess.run(
+        ["ruby", "-e", ruby_parser, str(ROOT / ".github/workflows/package-release.yml")],
+    ...<2 lines>...
+        text=True,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ruby'
+
+======================================================================
+FAIL: test_lifecycle_contract_pins_exact_release_identities (__main__.PackageReleaseTests.test_lifecycle_contract_pins_exact_release_identities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/shibumi-shell/tests/test_package_release.py", line 427, in test_lifecycle_contract_pins_exact_release_identities
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        states[current_id]["pluginDigests"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        current_plugin_digests,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: {'hancore.shibumi.ai': '30d244f397583a19e8d7a6745c422070f3f[2232 chars]3f5'} != {'hancore.shibumi.bar': '0c35e20e5b218e0501181eafe875b4db8d[2232 chars]6f6'}
+Diff is 2462 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_release_archive_rejects_invalid_commit_binding (__main__.PackageReleaseTests.test_release_archive_rejects_invalid_commit_binding) (expected='short')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/shibumi-shell/tests/test_package_release.py", line 2001, in test_release_archive_rejects_invalid_commit_binding
+    self.assertIn(message, result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'full lowercase commit id' not found in "fatal: not a git repository (or any of the parent directories): .git\nCommand '['git', '-c', 'core.fsmonitor=false', 'replace', '-l']' returned non-zero exit status 128.\n"
+
+======================================================================
+FAIL: test_release_archive_rejects_invalid_commit_binding (__main__.PackageReleaseTests.test_release_archive_rejects_invalid_commit_binding) (expected='0000000000000000000000000000000000000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/omarchy/shibumi-shell/tests/test_package_release.py", line 2001, in test_release_archive_rejects_invalid_commit_binding
+    self.assertIn(message, result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'HEAD mismatch' not found in "fatal: not a git repository (or any of the parent directories): .git\nCommand '['git', '-c', 'core.fsmonitor=false', 'replace', '-l']' returned non-zero exit status 128.\n"
+
+----------------------------------------------------------------------
+Ran 27 tests in 7.483s
+
+FAILED (failures=3, errors=2)

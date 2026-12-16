@@ -1,0 +1,5 @@
+# Restore launcher ranking and literal input paths
+
+Work in `/home/omarchy/.config/omarchy/plugins/workshop.launcher-search`. Use `python3 tool.py [INPUT.json]`. With no argument it reads one JSON value from stdin. Write one JSON value to stdout on success. Input contains query and apps with id, name and optional hidden. Trim and casefold query and names for matching. Exclude hidden apps. Rank matches by exact name, then name prefix, then initials prefix (first character of each whitespace-separated word), then substring. Sort ties by casefolded trimmed name and then id. Empty query lists visible apps alphabetically. Return IDs. Repair Main.qml refresh() so its Process invokes the helper with the entire inputFile as a single literal argument, including whitespace and punctuation. Preserve the plugin ID workshop.launcher-search, its menu entry point and the public QML interface (inputFile, refresh(), result). Its manifest must pass omarchy-plugin-validate.
+
+Keep all changes local to the project. Never modify `/usr/share/omarchy/`.

@@ -1,0 +1,12 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - omarchy system completes its arguments beside its subcommands
+ok - hidden nested commands exclude both their name and parent choices
+ok - feature flags still complete their actions
+refresh
+region
+reinstall
+reminder
+remove
+restart
+not ok - omarchy re completes the reboot alias
+TEST_EXIT=1 REWARD=0

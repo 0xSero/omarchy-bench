@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Deterministic per-address NVML adapter; an invocation itself wakes hardware."""
+import sys
+from pathlib import Path
+from store import Store
+
+def main():
+    directory, address = sys.argv[1:]
+    store = Store(directory)
+    with store.lock("driver"):
+        calls = store.read("calls.json", [])
+        calls.append(address)
+        store.write("calls.json", calls)
+    sample = Path(directory)/"sys/bus/pci/devices"/address/"sample"
+    try:
+        print(sample.read_text().strip())
+    except OSError:
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

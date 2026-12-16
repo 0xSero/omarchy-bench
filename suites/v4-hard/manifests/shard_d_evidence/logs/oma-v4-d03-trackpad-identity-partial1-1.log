@@ -1,0 +1,20 @@
+RUN_VERIFIER
+Passed: device selection, fine scroll steps, stale-read rejection, debounce ordering, timeout recovery, and IPC configuration.
+qml: BENCH_PASS installed panel parser on mixed HID lists
+RESULT exit=1 reward=0
+======================================================================
+FAIL: test_legacy_spi_upgrade_preserves_preferences_across_process_restarts (test_install.InstallationTests.test_legacy_spi_upgrade_preserves_preferences_across_process_restarts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.PBWL9YsCmh/project/test_install.py", line 218, in test_legacy_spi_upgrade_preserves_preferences_across_process_restarts
+    after = self.call('state')
+  File "/tmp/tmp.PBWL9YsCmh/project/test_install.py", line 78, in call
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : {"error": "Duplicate trackpad name"}
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.049s
+
+FAILED (failures=1)

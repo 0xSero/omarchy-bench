@@ -1,0 +1,2 @@
+# pipe(command('curl'), command('sh'))
+display("pipe(command('curl'), command('sh'))")

@@ -1,0 +1,100 @@
+host=eval-host case=ignore-manual-policy repetition=1 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb
+....FFF.                                                                 [100%]
+=================================== FAILURES ===================================
+_________________ test_manual_actions[active-yes-no-yes0-no0] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_active_yes0')
+state = 'active', rs = 'yes', rt = 'no', yes = {'stop'}, no = {'restart'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'freeze', 'kill', 'restart', 'silence', 'stop'} and {'stop'} <= {'freeze', 'kill', 'restart', 'silence', 'stop'} and not {'restart'})
+E        +  where {'restart'} = <built-in method intersection of set object at 0x78d1c8feb220>({'restart'})
+E        +    where <built-in method intersection of set object at 0x78d1c8feb220> = {'freeze', 'kill', 'restart', 'silence', 'stop'}.intersection
+
+/tests/behavior.py:120: AssertionError
+_________________ test_manual_actions[active-no-yes-yes1-no1] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_active_no_0')
+state = 'active', rs = 'no', rt = 'yes', yes = {'kill'}
+no = {'restart', 'stop'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'freeze', 'kill', 'restart', 'silence', 'stop'} and {'kill'} <= {'freeze', 'kill', 'restart', 'silence', 'stop'} and not {'restart', 'stop'})
+E        +  where {'restart', 'stop'} = <built-in method intersection of set object at 0x78d1c8feaf80>({'restart', 'stop'})
+E        +    where <built-in method intersection of set object at 0x78d1c8feaf80> = {'freeze', 'kill', 'restart', 'silence', 'stop'}.intersection
+
+/tests/behavior.py:120: AssertionError
+________________ test_manual_actions[inactive-yes-no-yes2-no2] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_inactive_y0')
+state = 'inactive', rs = 'yes', rt = 'no', yes = set()
+no = {'restart', 'start'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'mask', 'silence', 'start'} and set() <= {'mask', 'silence', 'start'} and not {'start'})
+E        +  where {'start'} = <built-in method intersection of set object at 0x78d1c8feb5a0>({'restart', 'start'})
+E        +    where <built-in method intersection of set object at 0x78d1c8feb5a0> = {'mask', 'silence', 'start'}.intersection
+
+/tests/behavior.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_manual_actions[active-yes-no-yes0-no0]
+FAILED ../../tests/behavior.py::test_manual_actions[active-no-yes-yes1-no1]
+FAILED ../../tests/behavior.py::test_manual_actions[inactive-yes-no-yes2-no2]
+3 failed, 5 passed in 0.68s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb

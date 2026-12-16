@@ -1,0 +1,59 @@
+host=eval-host case=delete-only repetition=2 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f
+=== RUN   TestActivateRemoveDoesNotDeadlock
+--- PASS: TestActivateRemoveDoesNotDeadlock (0.00s)
+PASS
+=== RUN   TestEditsPersist
+panic: test timed out after 6s
+	running tests:
+		TestEditsPersist (6s)
+
+goroutine 5 [running]:
+testing.(*M).startAlarm.func1()
+	/opt/go/src/testing/testing.go:2802 +0x354
+created by time.goFunc
+	/opt/go/src/time/sleep.go:215 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x32eef0db8c8, {0x1118b44?, 0x0?}, 0x114c6e8)
+	/opt/go/src/testing/testing.go:2109 +0x4e5
+testing.runTests.func1(0x32eef0db8c8)
+	/opt/go/src/testing/testing.go:2585 +0x3e
+testing.tRunner(0x32eef0db8c8, 0x32eeeff7c58)
+	/opt/go/src/testing/testing.go:2036 +0xea
+testing.runTests({0x11291d6, 0x20}, {0x113e5bb, 0x3d}, 0x32eef09a858, {0x17e7200, 0x6, 0x6}, {0xc2be8584e3bdab25, 0x165b60498, ...})
+	/opt/go/src/testing/testing.go:2583 +0x505
+testing.(*M).Run(0x32eef0edae0)
+	/opt/go/src/testing/testing.go:2443 +0x6ac
+main.main()
+	_testmain.go:56 +0x9b
+
+goroutine 21 [select]:
+github.com/abenz1267/elephant/v2/pkg/common.init.1.func1()
+	/home/omarchy/elephant/pkg/common/git.go:135 +0x13c
+created by github.com/abenz1267/elephant/v2/pkg/common.init.1 in goroutine 1
+	/home/omarchy/elephant/pkg/common/git.go:127 +0x4b
+
+goroutine 26 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0x3?, 0x0?, 0x110df82?)
+	/opt/go/src/runtime/sema.go:95 +0x25
+internal/sync.(*Mutex).lockSlow(0x18745c8)
+	/opt/go/src/internal/sync/mutex.go:149 +0x15d
+internal/sync.(*Mutex).Lock(...)
+	/opt/go/src/internal/sync/mutex.go:70
+sync.(*Mutex).Lock(...)
+	/opt/go/src/sync/mutex.go:46
+github.com/abenz1267/elephant/v2/internal/providers/clipboard.saveToFile()
+	/home/omarchy/elephant/internal/providers/clipboard/setup.go:182 +0x45
+github.com/abenz1267/elephant/v2/internal/providers/clipboard.Activate(0x55?, {0x110df82, 0x4}, {0x110db77?, 0x17efba0?}, {0x32eef0fa2d0?, 0x8fabad?}, {0x1570f30?, 0x11b81b1?}, 0x0, ...)
+	/home/omarchy/elephant/internal/providers/clipboard/clipboard.go:492 +0xf5
+github.com/abenz1267/elephant/v2/internal/providers/clipboard.edit(...)
+	/home/omarchy/elephant/internal/providers/clipboard/history_behavior_test.go:21
+github.com/abenz1267/elephant/v2/internal/providers/clipboard.TestEditsPersist(0x32eef0dbb08)
+	/home/omarchy/elephant/internal/providers/clipboard/history_behavior_test.go:41 +0x148
+testing.tRunner(0x32eef0dbb08, 0x114c6e8)
+	/opt/go/src/testing/testing.go:2036 +0xea
+created by testing.(*T).Run in goroutine 1
+	/opt/go/src/testing/testing.go:2101 +0x4c5
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

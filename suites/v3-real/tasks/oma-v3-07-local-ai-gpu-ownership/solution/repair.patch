@@ -1,0 +1,368 @@
+diff --git a/Model.js b/Model.js
+index 64be54d..c7815b1 100644
+--- a/Model.js
++++ b/Model.js
+@@ -148,7 +148,14 @@ function homeView(s, ui) {
+   rows = rows.concat(pinned(s, ui))
+   rows = rows.concat(unoffered(s))
+   rows.push({ type: "sec", label: "THIS MACHINE" })
+-  rows.push({ type: "field", icon: "gpu", label: "hardware", value: String(s.gpus.length), action: "gpus" })
++  // every GPU and what has it, so a taken one is plain before Start is pressed: free, running a model of ours, or taken
++  // by something else (in the alert colour); each opens the hardware page
++  var cards = s.gpus.filter(function(g) { return g.backend !== "cpu" })
++  cards.forEach(function(g) {
++    var h = holder(s, g)
++    rows.push({ type: "field", logo: vendor(g), label: cardLabel(s, g), value: h ? h.text : "free", warn: !!h && !h.ours && !h.sleeping, strong: !!h && h.ours, action: "gpus" })
++  })
++  if (!cards.length) rows.push({ type: "field", icon: "gpu", label: "hardware", value: String(s.gpus.length), action: "gpus" })
+   if (s.host && s.host.ramGb) rows.push({ type: "field", icon: "memory", label: "RAM", value: Math.floor(s.host.freeRamGb) + " / " + Math.floor(s.host.ramGb) + " GB free" })
+   rows.push({ type: "field", icon: "agent", label: "Agents", value: String((s.agents || []).length), action: "agents" })
+   rows.push({ type: "field", icon: "settings", label: "Settings", value: "", action: "settings" })
+@@ -173,6 +180,13 @@ function brief(f) { return fmt(f).split(",")[0] }
+ // Every model this machine can run, whatever card it lands on: one entry per recipe of each kind of hardware here,
+ // on one card or across a group of them (when the machine has that many). Each says where it runs, whether it runs
+ // now, whether it fits the machine (RAM, disk, NVMe), whether its cards are free, and whether it is pinned.
++// what has the cards of a kind that are not free, for a model that cannot start: "RTX 3090 taken by ollama"
++function takenBy(s, kd) {
++  return kd.keys.filter(function(k) { return kd.free.indexOf(k) < 0 }).map(function(k) {
++    var g = find(s.gpus || [], "key", k), h = g && holder(s, g)
++    return h ? short(g.name) + " " + h.text : ""
++  }).filter(Boolean).slice(0, 2).join(", ")
++}
+ function catalog(s) {
+   var out = [], pins = s.pins || []
+   // two recipes that would read the same (a model, its format, its card) are told apart by what differs: the
+@@ -189,7 +203,7 @@ function catalog(s) {
+       out.push({ id: r.id, name: r.name, family: r.family, format: r.format, engine: r.engine || "", ctx: r.ctx, size: r.sizeGb, needs: r.needs || {}, hw: hw, n: n, d: d || null,
+         fits: fits(r) && !short_, unfit: short_ ? "needs " + n + " × " + hw + ", this machine has " + kd.keys.length : r.unfit || "",
+         downloaded: !!r.downloaded, dl: find(s.downloads || [], "id", r.id), reported: !!r.reported, aa: r.aa != null ? r.aa : null,
+-        free: kd.free.length >= n, pin: pins.indexOf(r.id), rec: !!rec[r.id], at: at * 1000 + i,
++        free: kd.free.length >= n, pin: pins.indexOf(r.id), rec: !!rec[r.id], at: at * 1000 + i, takenBy: kd.free.length >= n ? "" : takenBy(s, kd),
+         on: (n > 1 ? n + "× " : "") + short(hw),
+         run: kd.free.length >= n && !short_ ? "run|" + r.id + "|" + kd.free.slice(0, n).join(",") : "",
+         action: d ? "more|" + d.id : short_ ? "" : n > 1 ? "group|" + kd.hw + "|" + n + "|" + r.id : "kind|" + kd.hw + "|" + (kd.free[0] || kd.keys[0]) + "|" + r.id })
+@@ -242,7 +256,7 @@ function state(c) {
+   if (c.d) return c.d.state === "ready" ? "running on " + c.on : c.d.state === "error" ? "stopped: " + (c.d.error || "the engine stopped") : (c.d.detail || c.d.state)
+   if (c.dl) return c.dl.state === "error" ? "download failed: " + (c.dl.error || "try again") : "downloading · " + (c.dl.detail || "") + (c.dl.percent > 0 ? " · " + c.dl.percent + "%" : "")
+   if (!c.fits) return c.unfit
+-  return (c.downloaded ? "downloaded" : "not downloaded · " + (c.size ? gb(c.size) : "")) + (c.free ? "" : " · its card is in use")
++  return (c.downloaded ? "downloaded" : "not downloaded · " + (c.size ? gb(c.size) : "")) + (c.free ? "" : " · " + (c.takenBy || "its GPU is taken"))
+     + (c.reported ? " · reported by its publisher, not yet run by the lab" : "")
+ }
+ // a model's row opened on the models tab: its state, then Start or Open and Stop, Download, Cancel or Remove, Pin
+@@ -398,16 +412,15 @@ function gpusView(s, ui) {
+   if (cards.length) rows.push({ type: "sec", label: cards.length === 1 ? "GPU" : "GPUS" })
+   // a card is one line (maker, name, temperature, what it is doing); opened, its memory and where it leads
+   cards.forEach(function(g) {
+-    var d = (s.deployments || []).filter(function(x) { return x.keys.indexOf(g.key) >= 0 })[0], kd = find(s.kinds || [], "hw", g.hw)
+-    var held = !d && ((kd && kd.taken.indexOf(g.key) >= 0) || g.held)
+-    var status = d ? (d.state === "ready" ? "running " : d.state === "error" ? "stopped: " : d.state + " ") + d.name
+-      : held ? "in use by another program" : kd ? "free" : "no tested model yet"
++    var h = holder(s, g), d = h && h.d, kd = find(s.kinds || [], "hw", g.hw)
++    var status = h ? h.text : kd ? "free" : "no tested model yet"
+     var open = ui.open === "hw:" + g.key || ui.wide
+-    rows.push({ type: "field", logo: vendor(g), label: g.name, value: (g.display ? "display  " : "") + (g.tempC != null ? g.tempC + "°  " : "") + (d ? (d.state === "ready" ? "running" : d.state) : held ? "in use" : kd ? "free" : "–"),
+-      warn: held, drop: !ui.wide, open: open, action: ui.wide ? "" : "pick|hw:" + g.key })
++    rows.push({ type: "field", logo: vendor(g), label: cardLabel(s, g), value: (g.display ? "display  " : "") + (g.tempC != null ? g.tempC + "°  " : "") + status,
++      warn: !!h && !h.ours && !h.sleeping, strong: !!h && h.ours, drop: !ui.wide, open: open, action: ui.wide ? "" : "pick|hw:" + g.key })
+     if (open) {
+       var mem = gpuRow(g)
+       mem.status = status
++      mem.warn = !!h && !h.ours && !h.sleeping
+       rows.push(mem)
+       rows.push({ type: "links", items: [d ? { label: "Open " + d.name + " ›", action: "more|" + d.id } : kd ? { label: "Models for it ›", action: "find|" + short(g.name) } : { label: "Supported hardware ›", action: SUPPORTED }] })
+     }
+@@ -427,12 +440,12 @@ function gpusView(s, ui) {
+ // nothing to run on yet: the same home, its grid and this machine's hardware, each saying it has no tested model,
+ // what Local AI runs, and where the list of supported hardware lives
+ function soonView(s, ui) {
+-  var names = (s.gpus || []).map(function(g) { return g.name }), rows = [activity(s, ui), { type: "sec", label: "HARDWARE" }]
+-  names.filter(function(n, i) { return names.indexOf(n) === i }).forEach(function(n) {
+-    var c = names.filter(function(x) { return x === n }).length
+-    rows.push({ type: "field", icon: "gpu", label: (c > 1 ? c + " × " : "") + n, value: "no tested model yet" })
++  var cards = s.gpus || [], rows = [activity(s, ui), { type: "sec", label: "HARDWARE" }]
++  cards.forEach(function(g) {
++    var h = holder(s, g)
++    rows.push({ type: "field", icon: "gpu", label: cardLabel(s, g), value: h ? h.text : "free · no tested model yet", action: "gpus", warn: !!h && !h.ours && !h.sleeping })
+   })
+-  if (!names.length) rows.push({ type: "field", icon: "gpu", label: "no supported GPU found", value: "" })
++  if (!cards.length) rows.push({ type: "field", icon: "gpu", label: "no supported GPU found", value: "" })
+   if (s.host && s.host.ramGb) rows.push({ type: "field", icon: "memory", label: "RAM", value: Math.floor(s.host.freeRamGb) + " / " + Math.floor(s.host.ramGb) + " GB free" })
+   rows.push({ type: "links", note: "Local AI runs only models tested on your hardware. New ones arrive with Local AI updates as they are tested.", items: [] })
+   rows.push({ type: "acts", items: [{ label: "Supported hardware ›", action: SUPPORTED }] })
+@@ -546,7 +559,7 @@ function kindView(s, hw, ui) {
+   if (!pick) return null
+   var key = kd.keys.indexOf(ui.key) >= 0 ? ui.key : kd.free[0], free = kd.free.indexOf(key) >= 0, g = key && find(s.gpus, "key", key)
+   return page(s, ui, Object.assign({}, pick, { models: models, action: free ? "run|" + pick.id + "|" + key : "",
+-    cards: g ? [Object.assign(gpuRow(g), { status: kd.taken.indexOf(key) >= 0 ? "in use by another program" : g.busy ? "running a model" : "" })] : [] }))
++    cards: g ? [Object.assign(gpuRow(g), { status: (holder(s, g) || {}).text || "", warn: !!holder(s, g) && !holder(s, g).ours })] : [] }))
+ }
+ 
+ // a group of free cards of a kind: the models validated for that many cards, on the cards it would run on
+@@ -562,6 +575,27 @@ function groupView(s, hw, n, ui) {
+ 
+ // the maker of a card, for its logo
+ function vendor(g) { return ({ nvidia: "nvidia", "intel-xpu": "intel", "amd-rocm": "amd" })[g.backend] || "" }
++// what has a card, in a few words, or null when it is free: a model of ours on it ("running Qwen3.8-27B"), a container
++// that claims it ("taken by ollama"), or programs holding more than 2 GB of it ("taken by ollama · 5.2 GB"; the
++// backend's othersMiB leaves out the desktop's framebuffer and compositor); ours is not a warning, someone else's is
++function cardLabel(s, g) {
++  return s.gpus.some(function(other) { return other.key !== g.key && other.name === g.name }) ? g.name + " · " + g.key : g.name
++}
++function holder(s, g) {
++  if (g.sleeping) return { text: "asleep", sleeping: true }
++  var d = (s.deployments || []).filter(function(x) { return x.keys.indexOf(g.key) >= 0 })[0]
++  if (d) return { ours: true, d: d, text: (d.state === "ready" ? "running " : d.state === "error" ? "stopped: " : d.state + " ") + d.name }
++  var by = (g.heldBy || []).filter(Boolean)
++  if (by.length) return { text: "taken by " + by.slice(0, 2).join(", ") + (by.length > 2 ? " +" + (by.length - 2) : "") }
++  if (g.held) return { text: "taken by another container" }
++  if ((g.othersMiB || 0) > 2048) {
++    var names = (g.others || []).map(function(o) { return o.name }).filter(function(n, i, a) { return n && a.indexOf(n) === i })
++    return { text: "taken by " + (names.length ? names.slice(0, 2).join(", ") : "another program") + " · " + gb(g.othersMiB / 1024) }
++  }
++  // a card the backend counts as taken for a reason it cannot name
++  if ((s.kinds || []).some(function(kd) { return (kd.taken || []).indexOf(g.key) >= 0 })) return { text: "taken by another program" }
++  return null
++}
+ function gpuRow(g) {
+   if (g.backend === "cpu") return { type: "gpu", cpu: true, name: g.name, bar: false, mem: g.ramGb + " GB RAM", temp: "" }
+   var used = g.usedMiB != null ? g.usedMiB / 1024 : null
+diff --git a/Panel.qml b/Panel.qml
+index 7b6208d..5709e0d 100644
+--- a/Panel.qml
++++ b/Panel.qml
+@@ -3,6 +3,7 @@ import QtQuick.Effects
+ import Quickshell
+ import Quickshell.Io
+ import qs.Commons
++import qs.Commons as Commons
+ import qs.Ui
+ import "Model.js" as Model
+ import "Logos.js" as Logos
+@@ -18,12 +19,12 @@ Panel {
+ 
+   // the URL keeps a "%", "#" or "?" in the plugin's path encoded
+   readonly property string cli: decodeURIComponent(String(Qt.resolvedUrl("bin/omarchy-local-ai")).replace(/^file:\/\//, ""))
+-  readonly property color theme: bar ? bar.foreground : Color.foreground
++  readonly property color theme: bar ? bar.foreground : Commons.Color.foreground
+   // the dots sit on the bar, which may be transparent: they take the bar's own foreground, as Omarchy's buttons do
+   readonly property color dotTone: bar && bar.barForeground !== undefined ? bar.barForeground : theme
+-  readonly property color bg: Color.popups.background
++  readonly property color bg: Commons.Color.popups.background
+   readonly property color surface: Util.alpha(theme, 0.06)
+-  readonly property color urgent: bar ? bar.urgent : Color.urgent
++  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
+   readonly property string mono: bar ? bar.fontFamily : Style.font.family
+   // Nerd Font glyphs for the icon names Model.js uses
+   readonly property var glyphs: ({ gpu: 0xf08ae, memory: 0xf035b, temp: 0xf050f, context: 0xf09aa, weights: 0xf01a7, vision: 0xf06d0,
+@@ -865,7 +866,7 @@ Panel {
+                 width: Math.min(implicitWidth, parent.width - fieldLabel.x - fieldLabel.width - root.gutter - Style.space(16))
+                 elide: Text.ElideMiddle
+                 text: r.secret ? (root.copied ? "copied" : "copy") : r.value + (r.drop ? "  " + root.glyph("down") : r.action ? " ›" : "")
+-                color: r.warn ? root.alertTone : r.open ? root.ink : root.valueTone
++                color: r.warn ? root.alertTone : r.open || r.strong ? root.ink : root.valueTone
+               }
+               Label {
+                 id: secretValue
+diff --git a/bin/omarchy-local-ai b/bin/omarchy-local-ai
+index 80db8be..1671adc 100755
+--- a/bin/omarchy-local-ai
++++ b/bin/omarchy-local-ai
+@@ -274,14 +274,48 @@ cdi_stale() {
+   done
+ }
+ 
+-# nvidia: index, name, memory and temperature per card, as nvidia-smi prints them
++# Read the PCI power state before invoking the driver. On a hybrid machine,
++# an unscoped management query can wake a discrete GPU just to draw the panel.
++nvidia_slots() {
++  local slot state
++  for slot in "$SYS"/bus/pci/devices/*; do
++    [[ -r $slot/vendor && $(<"$slot/vendor") == 0x10de ]] || continue
++    [[ -r $slot/class && $(<"$slot/class") == 0x03* ]] || continue
++    state=unknown
++    [[ ! -r $slot/power/runtime_status ]] || read -r state < "$slot/power/runtime_status"
++    printf '%s %s\n' "${slot##*/}" "$state"
++  done
++}
++
++nvidia_query() {
++  local slot state
++  if [[ -z ${sleeping_slots:-} ]]; then
++    timeout 10 nvidia-smi "$@"
++  else
++    while read -r slot state; do
++      [[ $state == active ]] || continue
++      timeout 10 nvidia-smi -i "$slot" "$@" || true
++    done <<< "$slots"
++  fi
++}
++
++# nvidia: index, name, memory, temperature, UUID and free memory per card, as nvidia-smi prints them
+ nvidia() {
+   local out
+-  out=$(timeout 10 nvidia-smi --query-gpu=index,name,memory.total,memory.used,temperature.gpu --format=csv,noheader,nounits 2>/dev/null) || true
++  out=$(nvidia_query --query-gpu=index,name,memory.total,memory.used,temperature.gpu,uuid,memory.free --format=csv,noheader,nounits 2>/dev/null) || true
+   # nvidia-utils without a driver has nvidia-smi print why it failed on stdout: only CSV rows are cards
+   grep -E '^[0-9]+, ' <<<"$out" || true
+ }
+ 
++# nvidia_apps: every program with a context on an NVIDIA card, as "<card UUID>, <pid>, <process>, <MiB>". The card's
++# memory.used also counts what nobody owns (the display's framebuffer) and the desktop's own compositor, so what
++# another program holds is the sum of these, not the card's total.
++nvidia_apps() {
++  local out
++  out=$(nvidia_query --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader,nounits 2>/dev/null) || true
++  grep -E '^GPU-' <<<"$out" || true
++}
++
+ # Intel GPUs the recipes know, by PCI id (Arc Pro B70, Arc Pro B65, Arc B390). The xe driver gives users its temperature but not its memory use. A card with
+ # a connected monitor drives the desktop, whose compositor and browsers hold part of its memory, so it is offered last.
+ # The Arc B390 is a Panther Lake iGPU: its memory is host RAM, so it reports none (its card is unifiedMemory).
+@@ -366,7 +400,7 @@ cpu() {
+ # memory of its own to report: nvidia-smi prints [N/A], and the card is unified.
+ MATCH='def gpus($nv; $xe; $am): ($nv | split("\n") | map(select(length > 0) | split(", ") | {backend: "nvidia", index: (.[0] | tonumber),
+       product: .[1], totalMiB: (.[2] | tonumber? // 0), usedMiB: (.[3] | tonumber? // null), tempC: (.[4] | tonumber? // null),
+-      unified: ((.[2] | tonumber? // null) == null)}))
++      uuid: (.[5] // ""), freeMiB: (.[6] | tonumber? // null), unified: ((.[2] | tonumber? // null) == null)}))
+     + ($xe | split("\n") | map(select(length > 0) | split("\t")) | to_entries | map({backend: "intel-xpu", index: .key,
+       product: (.value[3] // "Intel Arc Pro B70"), totalMiB: (.value[4] // "32768" | tonumber), usedMiB: null,
+       tempC: (.value[0] | tonumber? // null), node: .value[1], display: ((.value[2] // "") == "1")}))
+@@ -393,29 +427,49 @@ MATCH='def gpus($nv; $xe; $am): ($nv | split("\n") | map(select(length > 0) | sp
+ # Unknown NVIDIA UUID/count requests reserve all NVIDIA cards; memory alone cannot detect idle allocations.
+ # `gpus none` skips the Docker check, for a snapshot taken while Docker cannot be asked.
+ gpus() {
+-  local ids claims='[]' p
++  local ids claims='[]' p slots sleeping_slots
++  slots=$(nvidia_slots)
++  sleeping_slots=$(awk '$2 == "suspended" || $2 == "suspending" { print $1 }' <<< "$slots")
+   if [[ ${1:-} != none ]] && docker_reachable; then
+     ids=$(docker ps -q) || die "could not check Docker GPU allocations; try again"
+     if [[ -n $ids ]]; then
+-      # Read only allocation fields, never container environments or credentials.
++      # Read only container names and allocation fields, never container environments or credentials.
+       # shellcheck disable=SC2086
+-      claims=$(docker inspect --format '{"devices":{{json .HostConfig.Devices}},"requests":{{json .HostConfig.DeviceRequests}},"privileged":{{json .HostConfig.Privileged}}}' $ids | jq -s '.') ||
++      claims=$(docker inspect --format '{"name":{{json .Name}},"devices":{{json .HostConfig.Devices}},"requests":{{json .HostConfig.DeviceRequests}},"privileged":{{json .HostConfig.Privileged}}}' $ids | jq -s '.') ||
+         die "could not check Docker GPU allocations; try again"
+     fi
+   fi
+   jq -nc --arg nv "$(nvidia)" --arg xe "$(intel)" --argjson am "$(amd)" --argjson cpu "$(cpu)" --argjson ram "$(awk '/^MemTotal:/ {print int($2 / 1024)}' "${MEMINFO:-/proc/meminfo}")" --slurpfile rec "$RECIPES" --argjson claims "$claims" \
+-    --arg links "$(for p in /dev/dri/by-path/*-render; do printf '%s\t%s\n' "$p" "$(readlink -f "$p")"; done)" "$MATCH"'
++    --arg sleeping "$sleeping_slots" --arg apps "$(nvidia_apps)" --arg links "$(for p in /dev/dri/by-path/*-render; do printf '%s\t%s\n' "$p" "$(readlink -f "$p")"; done)" "$MATCH"'
+     ($links | split("\n") | map(select(length > 0) | split("\t") | {key: .[0], value: .[1]}) | from_entries) as $links
+     | def node: $links[.] // .;
+     (gpus($nv; $xe; $am) + $cpu | match($rec[0]; $ram)) | map(. as $g
+       | (if .backend == "cpu" then "" elif .backend == "nvidia" then "/dev/nvidia" + (.index | tostring) else .node | node end) as $node
+-      | . + {held: (.backend != "cpu" and any($claims[];
++      # the containers that claim it, by name, so the panel can say what has it
++      | . + {heldBy: (if .backend == "cpu" then [] else [$claims[] | select(
+           .privileged == true
+           or any(.devices[]?; (.PathOnHost | node) as $p | $node == $p or ($node | startswith($p + "/")))
+           or ($g.backend == "nvidia" and any(.requests[]?;
+             (.Driver == "nvidia" or any(.Capabilities[]?; index("gpu") != null))
+             and ((.DeviceIDs // [] | length) == 0 or any(.DeviceIDs[];
+-              . == ($g.index | tostring) or (test("^[0-9]+$") | not)))))))})'
++              . == ($g.index | tostring) or (test("^[0-9]+$") | not))))))
++          | .name // "" | ltrimstr("/")] end)}
++      | .held = (.heldBy | length > 0)
++      # the programs outside Docker that hold its memory, biggest first: on NVIDIA the compute apps on this card (by
++      # UUID), so the framebuffer of a desktop is not mistaken for another program; amd-smi reports only the total
++      # memory of the card, which stands in for them
++      | . + (if .backend == "nvidia" and $g.uuid != "" then
++          ([$apps | split("\n")[] | select(length > 0) | split(", ") | select(.[0] == $g.uuid)
++            # the program, not its whole command line: for a browser that is hundreds of characters of flags,
++            # and the panel shows this name. The binary is the first word, so the name is cut at the first space
++            # first: a flag can hold a "/" (a path, or base64), and cutting at the last "/" first would name the
++            # tail of that flag instead of the program
++            | {name: (.[2:-1] | join(", ") | split(" ")[0] | split("/") | last), mib: (.[-1] | tonumber? // 0)}] | sort_by(-.mib)) as $o
++          | {others: $o, othersMiB: ($o | map(.mib) | add // 0)}
++        elif .backend == "cpu" or .backend == "intel-xpu" then {others: [], othersMiB: null}
++        else {others: [], othersMiB: .usedMiB} end))
++    + [$sleeping | split("\n")[] | select(length > 0) | {backend:"nvidia", index:., key:("nvidia:" + .),
++        name:("NVIDIA " + .), hw:"", sleeping:true, usedMiB:null, tempC:null, held:false, heldBy:[]}]'
+ }
+ 
+ # host: what a recipe that offloads weights to the machine needs of it besides the card (its `needs`): available RAM,
+@@ -821,12 +875,32 @@ settle() {
+   die "$* is in use by another program"
+ }
+ 
++# card_taken <gpus> <key>: what has the card, or nothing when it is free: a container that claims it, or programs that
++# hold more than 2 GB of it ("ollama (5.2 GB)"); the framebuffer of a desktop and its compositor do not count
++card_taken() {
++  jq -r --arg k "$2" 'first(.[] | select(.key == $k)) // {} | if .held then "another program"
++    elif (.othersMiB // 0) > 2048 then
++      ([.others // [] | map(select(.name != "")) | group_by(.name)[] | {name: .[0].name, mib: (map(.mib) | add)}]
++        | sort_by(-.mib) | map(.name) | .[:2] | join(", ")) as $n
++        | (if $n == "" then "another program" else $n end) + " (" + ((.othersMiB / 1024 * 10 | round) / 10 | tostring) + " GB)"
++    else empty end' <<<"$1"
++}
++
++# card_room <gpus> <key> <recipe>: why the card has no room for the weights of the recipe, or nothing when they fit in
++# its free memory (unknown free memory never refuses)
++card_room() {
++  jq -r --arg k "$2" --argjson r "$3" 'first(.[] | select(.key == $k)) // {}
++    | ((($r.sizeGb // 0) * 1024 / ($r.cards // 1)) | floor) as $need
++    | select(.freeMiB != null and .freeMiB < $need)
++    | "\($r.name // "this model") needs \(($need / 1024 * 10 | round) / 10) GB on \($k); \((.freeMiB / 1024 * 10 | round) / 10) GB is free"' <<<"$1"
++}
++
+ cards_free() {
+-  local g k
++  local g k w
+   g=$(gpus)
+   for k in "$@"; do
+-    jq -e --arg k "$k" 'any(.[]; .key == $k and (.held or (.usedMiB // 0) > 2048))' <<<"$g" >/dev/null &&
+-      die "$k is in use by another program"
++    w=$(card_taken "$g" "$k")
++    [[ -z $w ]] || die "$k is in use by $w"
+   done
+   return 0
+ }
+@@ -1104,7 +1178,7 @@ worker_run() {
+ cmd_run() {
+   valid_id "${1:-}" && [[ -n ${2:-} ]] || die "run <recipe> <gpu>[,<gpu>...]"
+   require_ready
+-  local id=${1%--*} keys=() k r d g port busy n=1
++  local id=${1%--*} keys=() k r d g port busy v n=1
+   IFS=, read -ra keys <<<"$2"
+   r=$(recipe "$id") || die "no recipe $id"
+   [[ $(policy "$r") == "ok" ]] || die "recipe refused: $(policy "$r")"
+@@ -1126,8 +1200,10 @@ cmd_run() {
+     grep -qxF -- "$k" <<<"$busy" && die "$k is in use"
+     jq -e --arg k "$k" --arg h "$(jq -r .hw <<<"$r")" 'any(.[]; .key == $k and .hw == $h)' <<<"$g" >/dev/null ||
+       die "$(jq -r .name <<<"$r") is not validated for $k"
+-    jq -e --arg k "$k" 'any(.[]; .key == $k and (.held or (.usedMiB // 0) > 2048))' <<<"$g" >/dev/null &&
+-      die "$k is in use by another program"
++    v=$(card_taken "$g" "$k")
++    [[ -z $v ]] || die "$k is in use by $v"
++    v=$(card_room "$g" "$k" "$r")
++    [[ -z $v ]] || die "$v"
+   done
+   while [[ -f $(dir_of "$id")/config.json ]]; do
+     n=$((n + 1))
+@@ -1962,7 +2038,7 @@ cmd_snapshot() {
+       | {name: $rid, offered: any($rec[0].hardware[].recipes[]; .id == $rid)}
+         + ([$rec[0].hardware[].recipes[] | select(.id == $rid)][0] // {} | summary($host) | del(.id, .unfit) | with_entries(select(.value != null))) + .]) as $deps
+     | ([$deps[].keys[]]) as $busy
+-    | ([$g[] | select((.held or (.usedMiB // 0) > 2048) and (.key as $k | $busy | index($k) == null)) | .key]) as $taken
++    | ([$g[] | select((.held or (.othersMiB // 0) > 2048) and (.key as $k | $busy | index($k) == null)) | .key]) as $taken
+     | {version: $version, setupError: $setupError, readiness: {state: $rstate, message: $rmsg}, host: ($host | del(.have, .got)), week: $tokens.week, total: $tokens.total, life: $tokens.life, defaults: {agent: $agent, folder: $folder}, reporting: $reporting, agents: $agents, folders: $folders, pins: $pins, tailnet: $ts,
+        cdi: (if $cdi == "" then null else ($cdi | split("\t") | {spec: .[0], why: .[1]}) end),
+        downloads: $downloads, updates: $outdated.updates, updatesAt: $outdated.at,
+@@ -1970,7 +2046,13 @@ cmd_snapshot() {
+        unoffered: {folders: $unoffered, downloads: [$downloads[] | select(.id as $i | any($rec[0].hardware[].recipes[]; .id == $i) | not)]},
+        # a plugin release found by the last check, while this checkout is still the one that check saw
+        pluginUpdate: ($outdated.plugin != null and $outdated.plugin.head == $head), catalog: {commit: ($rec[0].registryCommit // ""), at: ($rec[0].refreshedAt // "")},
+-       gpus: [$g[] | . + {busy: (.key as $k | $busy | index($k) != null)}],
++       gpus: [$g[] | .key as $key | (first($deps[] | select(.keys | index($key))) // null) as $deployment
++         | . + {busy: ($deployment != null), ownership: (
++             if .sleeping then "asleep"
++             elif $deployment != null then ((if $deployment.state == "ready" then "running" else ($deployment.state // "managed") end) + " " + $deployment.name)
++             elif .held then (["taken by", ((.heldBy | map(select(length > 0)) | join(", ")) | if length > 0 then . else "another container" end)] | join(" "))
++             elif (.othersMiB // 0) > 2048 then ("taken by " + (([.others[]?.name | select(length > 0)] | unique | join(", ")) | if length > 0 then . else "another program" end))
++             else "free" end)}],
+        kinds: [$g | map(select(.hw != "")) | group_by(.hw)[] | {hw: .[0].hw, keys: map(.key),
+          # a card that drives a display comes last, so Start picks a card the desktop is not using
+          free: ([.[] | select(.key as $k | ($busy + $taken) | index($k) == null)] | sort_by(.display // false) | map(.key)),

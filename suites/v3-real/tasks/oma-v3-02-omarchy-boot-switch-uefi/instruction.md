@@ -1,0 +1,5 @@
+Repair the two commands in `/home/omarchy/omarchy-boot-repo`. On machines whose firmware remembers a removed boot entry, an otherwise successful trial can fail to become the default. The other installed operating systems must remain bootable in their original relative order, including after reverting a trial. If the required loader disappears, the switch must report failure without promoting the trial.
+
+Users with an EFI system partition on an MBR disk get too far through the switch before learning systemd-boot cannot use it. The eligibility check should distinguish a supported layout from an unsupported or unreadable partition table before staging changes.
+
+When Secure Boot is off in User Mode and the keys are already enrolled, accepting the final restart sends the machine straight back to the OS with Secure Boot still off. Guide the user to the firmware setting, preserve cancellation and the working restart paths for other firmware states. Keep the system-installed Omarchy tree intact.

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "local.weather",
+  "name": "Weather",
+  "version": "1",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "defaultSection": "right"
+  }
+}

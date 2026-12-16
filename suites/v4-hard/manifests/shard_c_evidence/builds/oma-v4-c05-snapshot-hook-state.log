@@ -1,0 +1,41 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 238B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#4 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 35.26kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /home/omarchy/snap-pac
+#6 CACHED
+
+#7 [3/4] COPY --chown=omarchy:omarchy snap-pac/ ./
+#7 CACHED
+
+#8 [4/4] RUN chown omarchy:omarchy .
+#8 DONE 0.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.4s done
+#9 exporting manifest sha256:97ed105e3e8585c72669e981ab7ba55eca58ce4a8ffe40201022f29f0c35adf3 0.1s done
+#9 exporting config sha256:9f5201dca4dfd9e35f4831049c0e2dbb5ecaf0840dd66c342ffc8e05f4666d4d 0.1s done
+#9 exporting attestation manifest sha256:848e79a08c9680466d98dce89dafb4347c422174c70d8d48ed06febac5ca0d29 0.1s done
+#9 exporting manifest list sha256:099834af187d70d7ea7b9dc940f523daa5140b07561615b284d8b0d89f04e910
+#9 exporting manifest list sha256:099834af187d70d7ea7b9dc940f523daa5140b07561615b284d8b0d89f04e910 0.0s done
+#9 naming to docker.io/library/oma-v4-c05-snapshot-hook-state:shardc 0.0s done
+#9 unpacking to docker.io/library/oma-v4-c05-snapshot-hook-state:shardc 0.1s done
+#9 DONE 0.8s

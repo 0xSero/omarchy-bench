@@ -1,0 +1,276 @@
+{
+  "shard": 3,
+  "live_host": "eval-host",
+  "staging_path": "/tmp/v3-shard3-verify",
+  "harbor_schema_parser": "0.18.0",
+  "base_image": {
+    "tag": "omarchy-sandbox:4.6",
+    "id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c"
+  },
+  "verification": {
+    "engine": "Docker with runc",
+    "network": "none; only lo present",
+    "gpu_devices": "none; no GPU device mapping or Docker socket; NVIDIA_VISIBLE_DEVICES=void",
+    "fixtures": "/tests read-only bind mount",
+    "runner": "manifests/shard_3_evidence/verify.sh",
+    "replay": "Stage the four task directories at staging_path using their paths below. Copy the evidence runner and mutations directory to staging_path, then run bash verify.sh ID build and bash verify.sh ID MODE there.",
+    "cleanup_log": "manifests/shard_3_evidence/cleanup.log",
+    "remaining_shard_images": 0,
+    "remaining_shard_containers": 0,
+    "untouched_zero": 4,
+    "oracle_one": 4,
+    "partial_repairs_zero": 9,
+    "agent_copy_edited_oracle_one": 1
+  },
+  "counting": {
+    "fixture_loc": "Physical lines in non-NUL UTF-8 files of the baked upstream checkout, including tests/docs/data/lockfiles. A final unterminated line counts. Task 19 counts environment/workbench. Extra verifier files, packaging and Restic binary are excluded.",
+    "test_count": "Named behavior checks or integration scenarios plus the two packaged Omarchy integrity checks. An integration scenario can contain multiple assertions.",
+    "package_sha256": "Sorted regular-file records encoded as newline-delimited default Python JSON arrays of [relative path, executable bit, file SHA-256].",
+    "fixture_provenance": "Each new fixture matched every git ls-tree blob ID, tracked path, and executable bit of its pre-fix commit. No .git directory is present in any environment."
+  },
+  "tasks": [
+    {
+      "task": "tasks/oma-v3-07-local-ai-gpu-ownership",
+      "repository": "https://github.com/0xSero/omarchy-local-ai",
+      "fixture_sha": "cd01d72c55223f171c8e4310e9aa6e87fdf60afa",
+      "fix_shas": [
+        "119db06874151f774bb6eccb4847c05c3e22ebe4",
+        "d3e2a620736ee327aeb2e79483caeeb0ed242b61",
+        "0c363e77ac8facd3609409f9589943800021bda7"
+      ],
+      "tree": "3a530b9f09ddd7a5ba3cb7cb3968f1e42e57cb91",
+      "files": 66,
+      "binary_files": 2,
+      "fixture_loc": 9484,
+      "test_counts": {
+        "upstream_devices": 16,
+        "cli_scenarios": 2,
+        "quickshell_rendered_views": 2,
+        "qml6_sleeping_model": 1,
+        "packaged_omarchy_integrity": 2
+      },
+      "test_count": 23,
+      "implementation_notes": "The pinned fix names Docker containers. The two subsequent upstream commits identify compute processes by device UUID and executable name. The oracle also handles runtime-suspended PCI devices, labels identical cards, and exposes per-card ownership in the CLI snapshot. Quickshell renders the actual Panel.qml and Model.js with packaged Omarchy controls and an offscreen replacement for its Wayland KeyboardPanel. The hardware boundary records management queries against simulated PCI power states.",
+      "package_sha256": "6f7d2b26d9fb1ccd29af472f55856113257830c5c12b93f4d98b524318206cb1",
+      "build_log": "manifests/shard_3_evidence/07-build.log",
+      "image_id": "sha256:aa6bc9733bb338a0291e80ec3e3ec596f0ba906b4596d4d4f65964b6f065236e",
+      "runs": [
+        {
+          "mode": "lose-model-emphasis",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/07-lose-model-emphasis.log",
+          "log_sha256": "c93be45e3ef884f383e5ed9339a9330c4d2019bdd726151467f5daaca2312c9b",
+          "mutation_script": "manifests/shard_3_evidence/mutations/07-lose-model-emphasis.sh"
+        },
+        {
+          "mode": "lose-process-name",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/07-lose-process-name.log",
+          "log_sha256": "f8e77e6e654a2bf3f44bb7cca8d9ef6ac6203826087d52b3362cb9c50d1bb208",
+          "mutation_script": "manifests/shard_3_evidence/mutations/07-lose-process-name.sh"
+        },
+        {
+          "mode": "oracle",
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "log": "manifests/shard_3_evidence/07-oracle.log",
+          "log_sha256": "c8c9da46fae6031a6adfb9a56b30d8caddab5e6c9b0e233e3807911372070e57"
+        },
+        {
+          "mode": "untouched",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/07-untouched.log",
+          "log_sha256": "9616d06802f1f23642758a7917173b64e43b4987333a14d874d25da6b00be992"
+        },
+        {
+          "mode": "wake-global-query",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/07-wake-global-query.log",
+          "log_sha256": "844082078a428430fec1fa304480fc2d82f336193fce0f52fc32bd02ac189ba4",
+          "mutation_script": "manifests/shard_3_evidence/mutations/07-wake-global-query.sh"
+        }
+      ]
+    },
+    {
+      "task": "tasks/oma-v3-08-spotify-async-connect-controls",
+      "repository": "https://github.com/stappmus/Omarchy-Spotify",
+      "fixture_sha": "06d1053f4c8d36c5719212bb222d46408f1e899c",
+      "fix_shas": [
+        "8314e7f9269732fa1972715defbee8bcc8dfca86",
+        "cb1bebfda7ccb549cac5fd12eced8055a2981b04"
+      ],
+      "tree": "3985b866184519addd213dea1c90500e76f4f4bb",
+      "files": 95,
+      "binary_files": 6,
+      "fixture_loc": 33861,
+      "test_counts": {
+        "upstream_quickshell_scenarios": 4,
+        "service_dispatch_and_device_volume_scenarios": 2,
+        "live_oauth_socket_cases": 3,
+        "packaged_omarchy_integrity": 2
+      },
+      "test_count": 11,
+      "implementation_notes": "The pinned parent already queues asynchronous controls. Tests run that path through Quickshell Process and inspect the helper's stdin and completion order. Pending versus missing credentials is a Service.qml decision. The Python OAuth listener is exercised separately over loopback. Only the device-scoped mute/volume hunks from cb1bebfd were selected. The later playlist and native-session backend changes are outside this task. No Rust build or external Spotify service was used.",
+      "package_sha256": "c661b91214e5cf541821bd4d28608bf6a2b6754edb1d2635d141b4f6808788d5",
+      "build_log": "manifests/shard_3_evidence/08-build.log",
+      "image_id": "sha256:69f4bdf2a820273657b3d801ae08f5eb908e4eca14728bed138a94116d63fd3b",
+      "runs": [
+        {
+          "mode": "global-volume",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/08-global-volume.log",
+          "log_sha256": "03e66e310f95b0264ecb46a7b0223ce9619b5b5fc0d0683c3f88b1ff3a9c2c9b",
+          "mutation_script": "manifests/shard_3_evidence/mutations/08-global-volume.sh"
+        },
+        {
+          "mode": "no-pending-state",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/08-no-pending-state.log",
+          "log_sha256": "f752e21f063dd68ff6b383a5769d8ef49caa2aa57358e889b3e1f427c72cd9e7",
+          "mutation_script": "manifests/shard_3_evidence/mutations/08-no-pending-state.sh"
+        },
+        {
+          "mode": "oracle",
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "log": "manifests/shard_3_evidence/08-oracle.log",
+          "log_sha256": "789c55dc6b0f7cd40a2777409e2fe8c5e11763e266ccd99b0753f612ff334818"
+        },
+        {
+          "mode": "stale-completion",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/08-stale-completion.log",
+          "log_sha256": "8c4249cb9b1e4a84cb98e11c39db83e342e6b55b9687e761cc7cdadf9d1ebd24",
+          "mutation_script": "manifests/shard_3_evidence/mutations/08-stale-completion.sh"
+        },
+        {
+          "mode": "untouched",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/08-untouched.log",
+          "log_sha256": "622667f9a3bc040c01b42ffe09094f88a5c9642313177b9d791fc9baaa083d95"
+        }
+      ]
+    },
+    {
+      "task": "tasks/oma-v3-09-time-machine-restic-failures",
+      "repository": "https://github.com/jankeesvw/omarchy-time-machine",
+      "fixture_sha": "40da0d2d33e8a271520a0dca6270251230f96719",
+      "fix_shas": [
+        "64dca06fc403d0c119d7aeda6c032c93a45df115",
+        "75489b637c593396cf4b2e2d2e202dd49bea31d0"
+      ],
+      "tree": "b36637486d3bce05246827195b022846591a064a",
+      "files": 17,
+      "binary_files": 4,
+      "fixture_loc": 4957,
+      "test_counts": {
+        "upstream_shell_checks": 97,
+        "additional_shell_scenarios": 5,
+        "packaged_omarchy_integrity": 2
+      },
+      "test_count": 104,
+      "implementation_notes": "The two supplied revisions are successive merges. The checkout is the first parent of the earlier merge. Tests run the upstream suite as the unprivileged user against actual local encrypted restic repositories. The additional harness forwards and records real restic invocations, removes a configured source and key, signals an in-progress preparation hook, and checks prior logs and last success. The oracle extends the upstream fixes for interruption and same-second log collisions.",
+      "package_sha256": "d954b996fb57dae5ce39af5c2d1100b86ae8e74f1bf9f6b1c1210a52d89b8c77",
+      "build_log": "manifests/shard_3_evidence/09-build.log",
+      "image_id": "sha256:5181b0b1eaf46026ea524d451758576ac1f3400a63e79be850b79009f583d184",
+      "runs": [
+        {
+          "mode": "drop-within",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/09-drop-within.log",
+          "log_sha256": "d2ae9cd6c4f377a78cb3e755b6b2a896e7abae0d42aa35436d1370bb8dcba8f2",
+          "mutation_script": "manifests/shard_3_evidence/mutations/09-drop-within.sh"
+        },
+        {
+          "mode": "no-failure-log",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/09-no-failure-log.log",
+          "log_sha256": "ea942c10d0c9ee17d25c0628179ea3c80d147d094c0e9fbe22a222afbdf73de0",
+          "mutation_script": "manifests/shard_3_evidence/mutations/09-no-failure-log.sh"
+        },
+        {
+          "mode": "no-signal-record",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/09-no-signal-record.log",
+          "log_sha256": "7cd4e27b29f8140b431cda5c2d79bb920b506ebcd88c95966ffe21be140eea69",
+          "mutation_script": "manifests/shard_3_evidence/mutations/09-no-signal-record.sh"
+        },
+        {
+          "mode": "oracle",
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "log": "manifests/shard_3_evidence/09-oracle.log",
+          "log_sha256": "7402afac945a124ab6ef9395a7d6849064be5fe8a3adc94dd44724b9a4aad0f1"
+        },
+        {
+          "mode": "untouched",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/09-untouched.log",
+          "log_sha256": "6e69fbff6b00912bf09b0d92b94182abbbc5cc3f714c7e09ae30b4022206a623"
+        }
+      ],
+      "offline_restic": {
+        "version": "0.18.1",
+        "asset": "https://github.com/restic/restic/releases/download/v0.18.1/restic_0.18.1_linux_amd64.bz2",
+        "compressed_sha256": "680838f19d67151adba227e1570cdd8af12c19cf1735783ed1ba928bc41f363d"
+      }
+    },
+    {
+      "task": "fixes/oma-hard-19-forensic-compromise-reconstruction",
+      "files": 20,
+      "binary_files": 0,
+      "fixture_loc": 319,
+      "reference_incident": {
+        "files": 14,
+        "binary_files": 0,
+        "fixture_loc": 24
+      },
+      "test_counts": {
+        "incident_pytest_cases": 6,
+        "packaged_omarchy_integrity": 2
+      },
+      "test_count": 8,
+      "implementation_notes": "Fixed copy of the v2 task. Only the bundled-capture verifier path and its 14-file reference fixture differ. After the oracle repaired the workbench, overwriting its writable capture.json with {} still gave reward 1.",
+      "package_sha256": "074ee7eb0f84a728aacde43ac412d6416782cd0b2edee7343df4ad427046235b",
+      "build_log": "manifests/shard_3_evidence/19-build.log",
+      "image_id": "sha256:b60887d5a255544e334c49e8468073dfafdcc75a7a064859b4b6ebf853746048",
+      "runs": [
+        {
+          "mode": "agent-copy-edited",
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "log": "manifests/shard_3_evidence/19-agent-copy-edited.log",
+          "log_sha256": "b8dd525970f9240221e18ad63d6c673a45742c0c2193fa0b69b8947812e238ae",
+          "mutation_script": "manifests/shard_3_evidence/mutations/19-agent-copy-edited.sh"
+        },
+        {
+          "mode": "oracle",
+          "expected_reward": 1,
+          "observed_reward": 1,
+          "log": "manifests/shard_3_evidence/19-oracle.log",
+          "log_sha256": "881f363e47dd6bf5674b510047783fd2767783c7e9c670c4815b1aead546b2cd"
+        },
+        {
+          "mode": "untouched",
+          "expected_reward": 0,
+          "observed_reward": 0,
+          "log": "manifests/shard_3_evidence/19-untouched.log",
+          "log_sha256": "a9470e09068099bf1950f9b0d470d39a245846bd3c57f2f97088fb0111e3a2c5"
+        }
+      ],
+      "reference_tree_sha256": "234db58411ce72da7cd22f66b97c7d00bcd3d432ab134cd8c40e4c7049a38307"
+    }
+  ]
+}

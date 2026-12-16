@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-42-reviewed-source-export"
+description = "Export only reviewed Git blobs and exclude local agent configuration."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "reviewed-source-export"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "hard"
+source_ref = "Omarchy 4.6 scenario: clean source handoff from an untrusted agent checkout"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

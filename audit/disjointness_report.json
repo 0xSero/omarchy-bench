@@ -1,0 +1,192 @@
+{
+  "schema": "omarchy-bench.disjointness.v1",
+  "generated_utc": "2026-12-16T15:22:42Z",
+  "bench": {
+    "suites": {
+      "v1-core": 80,
+      "v2-hard": 30,
+      "v3-real": 9,
+      "v4-hard": 24
+    },
+    "total": 143
+  },
+  "rl": {
+    "release": "omarchy-rl-100-v1",
+    "release_tasks": 100,
+    "env_families": 50,
+    "procedural_samples": 600,
+    "samples_per_tier": 3,
+    "generation_errors": {},
+    "inputs": [
+      "releases/omarchy-rl-100-v1/tasks/*/instruction.md",
+      "envs/**.py (via core.registry)",
+      "core/firewall.py",
+      "core/eval_exclusion_manifest.json"
+    ]
+  },
+  "thresholds": {
+    "ngram_jaccard_fail": 0.35,
+    "common_token_run_fail": 25
+  },
+  "id_overlap": {
+    "bench_task_ids": 143,
+    "rl_release_task_ids": 100,
+    "rl_env_families": 50,
+    "exact_id_overlap_vs_release_pkg_ids": [],
+    "exact_id_overlap_vs_release_task_ids": [],
+    "exact_id_overlap_vs_family_names": [],
+    "bare_slug_overlap": []
+  },
+  "release_prompt_overlap": {
+    "comparison": "omarchy-bench (143) vs omarchy-rl-100-v1 (100 RL release tasks)",
+    "bench_prompts": 143,
+    "other_prompts": 100,
+    "pairs_compared": 14300,
+    "exact_raw_sha256_overlap": 0,
+    "exact_normalized_sha256_overlap": 0,
+    "max_char8_jaccard": 0.0493,
+    "max_word8_jaccard": 0.0,
+    "mean_char8_jaccard": 0.01325,
+    "pairs_at_or_above_firewall_threshold": 0,
+    "pairs_at_or_above_0.10": 0,
+    "pairs_sharing_any_word8gram": 0,
+    "longest_common_token_run": {
+      "tokens": 0,
+      "bench": null,
+      "other": null
+    },
+    "max_jaccard_by_bench_suite": {
+      "v1-core": 0.0493,
+      "v2-hard": 0.0248,
+      "v3-real": 0.032,
+      "v4-hard": 0.0422
+    },
+    "top_pairs": [
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "oma-rl-050-xdg-mime-portal-stack",
+        "char8_jaccard": 0.0493,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "oma-rl-100-xdg-mime-portal-stack",
+        "char8_jaccard": 0.0492,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-26-kitty-stow-reconciliation",
+        "other": "oma-rl-066-hypr-config-graph",
+        "char8_jaccard": 0.0485,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-26-kitty-stow-reconciliation",
+        "other": "oma-rl-016-hypr-config-graph",
+        "char8_jaccard": 0.0485,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-sec-45-user-unit-write-boundary",
+        "other": "oma-rl-059-container-compose-sandbox",
+        "char8_jaccard": 0.046,
+        "word8_jaccard": 0.0
+      }
+    ]
+  },
+  "family_prompt_overlap": {
+    "comparison": "omarchy-bench (143) vs procedural samples from 50 RL families",
+    "bench_prompts": 143,
+    "other_prompts": 600,
+    "pairs_compared": 85800,
+    "exact_raw_sha256_overlap": 0,
+    "exact_normalized_sha256_overlap": 0,
+    "max_char8_jaccard": 0.0501,
+    "max_word8_jaccard": 0.0,
+    "mean_char8_jaccard": 0.01323,
+    "pairs_at_or_above_firewall_threshold": 0,
+    "pairs_at_or_above_0.10": 0,
+    "pairs_sharing_any_word8gram": 0,
+    "longest_common_token_run": {
+      "tokens": 0,
+      "bench": null,
+      "other": null
+    },
+    "max_jaccard_by_bench_suite": {
+      "v1-core": 0.0501,
+      "v2-hard": 0.0248,
+      "v3-real": 0.0322,
+      "v4-hard": 0.0422
+    },
+    "top_pairs": [
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "xdg_mime_portal_stack:t3:s100001",
+        "char8_jaccard": 0.0501,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "xdg_mime_portal_stack:t3:s100000",
+        "char8_jaccard": 0.0494,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "xdg_mime_portal_stack:t1:s100002",
+        "char8_jaccard": 0.0494,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "xdg_mime_portal_stack:t2:s100002",
+        "char8_jaccard": 0.0494,
+        "word8_jaccard": 0.0
+      },
+      {
+        "bench": "oma-core-07-dock-pin-identities",
+        "other": "xdg_mime_portal_stack:t1:s100001",
+        "char8_jaccard": 0.0494,
+        "word8_jaccard": 0.0
+      }
+    ]
+  },
+  "firewall": {
+    "manifest_pin_verified": true,
+    "manifest_sha256": "2dc1d1cfa1792ebdef6b788e8482355bb700602edf547eab674d3dbf9aa7b4a0",
+    "threshold": 0.35,
+    "bench_ids_in_manifest": 143,
+    "bench_prompt_hashes_in_manifest": 143,
+    "bench_blocked": 143,
+    "bench_blocked_by_prompt_alone": 143,
+    "bench_total": 143,
+    "rl_release_allowed": 100,
+    "rl_release_total": 100,
+    "rl_release_max_jaccard_vs_manifest": 0.0571,
+    "bench_not_blocked": [],
+    "bench_not_in_manifest": [],
+    "rl_release_rejected": [],
+    "bench_block_reasons_histogram": {
+      "evaluation_identifier": 143,
+      "exact_prompt": 143,
+      "ngram_overlap": 143
+    }
+  },
+  "checks": {
+    "task_id_overlap_zero": true,
+    "release_exact_prompt_overlap_zero": true,
+    "release_ngram_below_firewall_threshold": true,
+    "release_no_copied_passages": true,
+    "family_exact_prompt_overlap_zero": true,
+    "family_ngram_below_firewall_threshold": true,
+    "family_no_copied_passages": true,
+    "families_all_generated": true,
+    "firewall_manifest_pin_verified": true,
+    "firewall_lists_all_bench_ids": true,
+    "firewall_lists_all_bench_prompt_hashes": true,
+    "firewall_blocks_all_bench_prompts": true,
+    "firewall_allows_all_rl_release_prompts": true
+  },
+  "passed": true,
+  "elapsed_s": 12.7
+}

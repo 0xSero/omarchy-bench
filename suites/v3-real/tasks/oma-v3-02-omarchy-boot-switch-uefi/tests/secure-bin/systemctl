@@ -1,0 +1,20 @@
+#!/bin/bash
+printf 'systemctl %s\n' "$*" >>"${CALL_LOG:?}"
+state=${OMARCHY_SECURE_BOOT_TEST_ROOT:?}/var/lib/omarchy/boot/state
+case $1 in
+show)
+  [[ -n ${FAKE_CONFIRM_BUSY:-} ]] || exit 0
+  left=$(<"$FAKE_CONFIRM_BUSY")
+  if (( left > 0 )); then
+    echo $(( left - 1 )) >"$FAKE_CONFIRM_BUSY"
+    echo activating
+  else
+    echo "phase=active" >"$state"
+  fi
+  ;;
+restart)
+  if [[ -n ${FAKE_RESTART_FINISHES:-} ]]; then
+    echo "phase=active" >"$state"
+  fi
+  ;;
+esac

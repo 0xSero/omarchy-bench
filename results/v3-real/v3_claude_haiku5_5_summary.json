@@ -1,0 +1,43 @@
+{
+  "label": "v3_claude_haiku5_5",
+  "agent": "claude",
+  "model": "claude-haiku-5-5",
+  "completed": 9,
+  "passed": 1,
+  "pass_rate": 0.1111,
+  "by_category": {
+    "desktop-integration": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "desktop-plugin": {
+      "passed": 0,
+      "total": 3,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 6,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 3,
+      "rate": 0.3333
+    }
+  },
+  "statuses": {
+    "ok": 6,
+    "exit_1": 1,
+    "timeout": 2
+  },
+  "updated_at": "2026-12-08T05:53:11-0500"
+}

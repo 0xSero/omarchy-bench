@@ -1,0 +1,25 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - audio-output-set-default reads sink-inputs in the C locale
+ok - audio-output-sink reads sink-inputs in the C locale
+ok - audio-output-switch reads pactl outputs in the C locale
+ok - audio-output-volume reads pactl outputs in the C locale
+ok - audio-output-volume preserves stereo balance
+ok - audio-output-volume still adjusts a 32-channel sink
+ok - audio-tuning app_streams reads sink-inputs in the C locale
+ok - input mute says there is no microphone, and toggles nothing
+ok - input mute still toggles a microphone and shows what it became
+ok - source availability reports an empty jack input unavailable
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (de_DE.UTF-8): No such file or directory
+ok - sink availability reports an empty headphone jack unavailable, in the C locale
+ok - input set-default moves apps but not a filter's own capture
+ok - input set-default still moves every other recording
+ok - audio-tuning restarts wireplumber to recover a dropped speaker sink
+ok - audio-tuning distinguishes a missing speaker sink from a stopped audio server
+ok - audio-tuning skips wireplumber restart when no audio server is running
+ok - audio-tuning waits for WirePlumber to persist default-nodes
+ok - audio-tuning re-applies and persists tuning after automatic HDMI fallback
+ok - audio-tuning respects a user output switch during the flush wait
+ok - audio-tuning recovers when WirePlumber reloads the raw speaker sink from default-nodes
+ok - clamping a four-channel mix preserves silence and both non-peak ratios
+ok - a failed write does not unmute the device or announce success
+TEST_EXIT=0 REWARD=1

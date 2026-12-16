@@ -1,0 +1,46 @@
+{
+  "label": "claude_haiku5_5",
+  "agent": "claude",
+  "model": "claude-haiku-5-5",
+  "completed": 80,
+  "passed": 76,
+  "pass_rate": 0.95,
+  "by_category": {
+    "core-desktop": {
+      "passed": 24,
+      "total": 27,
+      "rate": 0.8889
+    },
+    "plugins-ai-apps": {
+      "passed": 26,
+      "total": 26,
+      "rate": 1.0
+    },
+    "security-sysops": {
+      "passed": 26,
+      "total": 27,
+      "rate": 0.963
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 8,
+      "total": 9,
+      "rate": 0.8889
+    },
+    "hard": {
+      "passed": 21,
+      "total": 23,
+      "rate": 0.913
+    },
+    "medium": {
+      "passed": 47,
+      "total": 48,
+      "rate": 0.9792
+    }
+  },
+  "statuses": {
+    "ok": 80
+  },
+  "updated_at": "2026-12-07T13:23:26-0500"
+}

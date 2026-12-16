@@ -1,0 +1,52 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 459B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.33MB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.1s done
+#5 DONE 0.1s
+
+#6 [2/7] COPY node.gz /tmp/
+#6 CACHED
+
+#7 [3/7] COPY node.LICENSE /usr/local/share/licenses/node/LICENSE
+#7 CACHED
+
+#8 [4/7] RUN gzip -dc /tmp/node.gz > /usr/local/bin/node && chmod 755 /usr/local/bin/node && rm /tmp/node.gz && node --version
+#8 CACHED
+
+#9 [5/7] WORKDIR /home/omarchy/project
+#9 CACHED
+
+#10 [6/7] RUN chown omarchy:omarchy .
+#10 CACHED
+
+#11 [7/7] COPY --chown=omarchy:omarchy repo/ ./
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:baf3f7faf1f018d4676b996c6b3452ce86ee6e13a318d4afa8e4d0308ae1e679 0.0s done
+#12 exporting config sha256:9e2213f75699cbe813794fc51a0d2572418e38d68a2a8b3c4eaf71a486841ee8 0.0s done
+#12 exporting attestation manifest sha256:4afdbcee5eb214af845ec196999ba6b537c890cb77d9a9f79092fc389d56e715
+#12 exporting attestation manifest sha256:4afdbcee5eb214af845ec196999ba6b537c890cb77d9a9f79092fc389d56e715 0.1s done
+#12 exporting manifest list sha256:0f6dcd703f4adad12b9f30b23125a2c5d2b4bb6b6344478e134565275e04bb79
+#12 exporting manifest list sha256:0f6dcd703f4adad12b9f30b23125a2c5d2b4bb6b6344478e134565275e04bb79 0.2s done
+#12 naming to docker.io/library/oma-v4-d03-trackpad-identity:latest
+#12 naming to docker.io/library/oma-v4-d03-trackpad-identity:latest 0.0s done
+#12 unpacking to docker.io/library/oma-v4-d03-trackpad-identity:latest
+#12 unpacking to docker.io/library/oma-v4-d03-trackpad-identity:latest 0.2s done
+#12 DONE 0.9s

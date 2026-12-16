@@ -1,0 +1,22 @@
+SETUP_OK
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_bind_and_subvolume_together _______________________
+
+generate = <function generate.<locals>.run at 0x70a3c97b6a30>
+
+    def test_bind_and_subvolume_together(generate):
+        rows = generate([("/dev/root","","btrfs","rw,subvol=/@,subvolid=256","/@"),
+                         ("/dev/data","/srv/docs","ext4","rw,nosuid","/user/docs"),
+                         ("/dev/data","/archive","ext4","rw","/")])
+>       assert rows["/srv/docs"][:3] == ["/rootfs/user/docs","/srv/docs","none"]
+E       AssertionError: assert ['/tmp/pytest...docs', 'none'] == ['/rootfs/use...docs', 'none']
+E         
+E         At index 0 diff: '/tmp/pytest-of-root/pytest-0/test_bind_and_subvolume_togeth0/stage/rootfs/user/docs' != '/rootfs/user/docs'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:55: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_bind_and_subvolume_together - As...
+1 failed, 4 passed in 0.32s
+VERIFIER_EXIT=1 REWARD=0

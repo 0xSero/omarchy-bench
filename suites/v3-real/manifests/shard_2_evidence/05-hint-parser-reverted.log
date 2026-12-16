@@ -1,0 +1,164 @@
+.............FF.F                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_service[security] ____________________________
+
+desktop = {'HOSTNAME': '658e07802d6e', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_security_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_security_0')
+case = 'security'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+>       assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+E       AssertionError: [33m  WARN[0m: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+E         
+E         [32m  INFO[0m: Launching config: "/tmp/pytest-of-root/pytest-0/test_service_security_0/shell/shell.qml"
+E         [32m  INFO[0m: Shell ID: "fbd95dce005c2282ae70cb837a72065f" Path ID "fbd95dce005c2282ae70cb837a72065f"
+E         [32m  INFO[0m: Saving logs to "/tmp/pytest-of-root/pytest-0/test_service_security_0/runtime/quickshell/by-id/a4km2qpt/log.qslog"
+E         [33m  WARN[0m: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+E         [31m ERROR[97m quickshell.service.pipewire.loop[0m: Failed to connect pipewire context. Errno: 112
+E         [33m  WARN[97m scene[0m: @Plugin/Service.qml[82:-1]: TypeError: Cannot read property 'background' of undefined
+E         [32m  INFO[0m: Configuration Loaded
+E         [31m ERROR[97m qml[0m: Error: /usr/bin/xdg-open
+E         
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['dbus-run-session', '--', 'quickshell', '-p', '/tmp/pytest-of-root/pytest-0/test_service_securi...undefined\n\x1b[32m  INFO\x1b[0m: Configuration Loaded\n\x1b[31m ERROR\x1b[97m qml\x1b[0m: Error: /usr/bin/xdg-open\n').returncode
+
+/tests/test_pager.py:92: AssertionError
+____________________________ test_service[taildrop] ____________________________
+
+desktop = {'HOSTNAME': '658e07802d6e', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_taildrop_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_taildrop_0')
+case = 'taildrop'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+        assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+        print("quickshell: pager passed", case)
+        if case == "taildrop-refused":
+            time.sleep(.25)
+            assert not calls(desktop)
+        if case in {"crash", "taildrop"}:
+            for _ in range(60):
+                if calls(desktop):
+                    break
+                time.sleep(.05)
+>           assert calls(desktop) == ([["741"]] if case == "crash" else [["open", desktop["DROP_FILE"]]])
+E           AssertionError: assert [] == [['open', '/t...(final).txt']]
+E             
+E             Right contains one more item: ['open', '/tmp/pytest-of-root/pytest-0/test_service_taildrop_0/received #1 (final).txt']
+E             Use -v to get more diff
+
+/tests/test_pager.py:102: AssertionError
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop
+_____________________________ test_service[crash] ______________________________
+
+desktop = {'HOSTNAME': '658e07802d6e', 'OMARCHY_PATH': '/tmp/pytest-of-root/pytest-0/test_service_crash_0/distribution', 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1', 'PWD': '/home/omarchy/omapager', ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_service_crash_0')
+case = 'crash'
+
+    @pytest.mark.parametrize("case", ["rapid", "stack", "selected", "security", "taildrop", "taildrop-refused", "crash"])
+    def test_service(desktop, tmp_path, case):
+        config = tmp_path / "shell"
+        plugin = config / "Plugin"
+        plugin.mkdir(parents=True)
+        for name in ("Commons", "Ui"):
+            (config / name).symlink_to(Path("/usr/share/omarchy/shell") / name)
+        for path in [*PLUGIN.glob("*.js"), PLUGIN / "bin"]:
+            (plugin / path.name).symlink_to(path)
+        # Offscreen has no PanelWindow backend. Exclude only the final visual Variants,
+        # leaving the real service, layout, exit state, IPC and activation code intact.
+        service = (PLUGIN / "Service.qml").read_text()
+        service, marker, visual = service.rpartition("\n  Variants {")
+        assert marker and "PanelWindow {" in visual
+        service = service.replace('    target: "notifications"', '    id: notificationIpc\n    target: "notifications"')
+        (plugin / "Service.qml").write_text(service + "\n  property alias fixtureToasts: toasts\n"
+                                             "  property alias fixtureNotifications: notificationIpc\n}\n")
+        shutil.copyfile(TESTS / "pager-probe.qml", config / "shell.qml")
+        if case == "taildrop-refused":
+            Path(desktop["DROP_FILE"]).chmod(0o755)
+        proc = subprocess.run(["dbus-run-session", "--", "quickshell", "-p", str(config)],
+                              env={**desktop, "CASE": case}, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, timeout=10)
+        assert proc.returncode == 0 and "pager passed " + case in proc.stdout, proc.stdout
+        print("quickshell: pager passed", case)
+        if case == "taildrop-refused":
+            time.sleep(.25)
+            assert not calls(desktop)
+        if case in {"crash", "taildrop"}:
+            for _ in range(60):
+                if calls(desktop):
+                    break
+                time.sleep(.05)
+>           assert calls(desktop) == ([["741"]] if case == "crash" else [["open", desktop["DROP_FILE"]]])
+E           AssertionError: assert [] == [['741']]
+E             
+E             Right contains one more item: ['741']
+E             Use -v to get more diff
+
+/tests/test_pager.py:102: AssertionError
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed crash
+==================================== PASSES ====================================
+________________________ test_direct_activation[crash] _________________________
+----------------------------- Captured stdout call -----------------------------
+observed helper dispatch crash [['315']]
+_______________________ test_direct_activation[taildrop] _______________________
+----------------------------- Captured stdout call -----------------------------
+observed helper dispatch taildrop [['open', '/tmp/pytest-of-root/pytest-0/test_direct_activation_taildro0/received #1 (final).txt']]
+_____________________________ test_service[rapid] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed rapid
+_____________________________ test_service[stack] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed stack
+____________________________ test_service[selected] ____________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed selected
+________________________ test_service[taildrop-refused] ________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop-refused
+3 failed, 14 passed in 8.59s
+verifier_rc=1 reward=0

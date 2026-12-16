@@ -1,0 +1,53 @@
+RUN_VERIFIER
+qml: MODEL_PASS offscreen QML runtime
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.J851DD9RDE/project/shell.qml"
+  INFO: Shell ID: "2ebd191112de93169de9e93d68cc265c" Path ID "2ebd191112de93169de9e93d68cc265c"
+  INFO: Crash handling disabled.
+  INFO: Saving logs to "/tmp/tmp.J851DD9RDE/runtime/quickshell/by-id/41qajspt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  WARN quickshell.io.socket: Socket error for Socket(0x771fd81e83c0) QLocalSocket::ServerNotFoundError
+  INFO: Configuration Loaded
+ DEBUG qml: BENCH_PASS repeated adopted, foreign and reclaimed status events
+TAP version 13
+# Subtest: display previews keep a shell-level confirmation across monitor rebuilds
+ok 1 - display previews keep a shell-level confirmation across monitor rebuilds
+  ---
+  duration_ms: 3.776453
+  type: 'test'
+  ...
+# Subtest: the guard drops an adopted preview once another client holds it again
+ok 2 - the guard drops an adopted preview once another client holds it again
+  ---
+  duration_ms: 2.575361
+  type: 'test'
+  ...
+# Subtest: the guard keeps its own preview and an adopted one it is confirming
+ok 3 - the guard keeps its own preview and an adopted one it is confirming
+  ---
+  duration_ms: 2.78902
+  type: 'test'
+  ...
+# Subtest: the guard steps aside when the daemon says another client holds the preview
+ok 4 - the guard steps aside when the daemon says another client holds the preview
+  ---
+  duration_ms: 0.882894
+  type: 'test'
+  ...
+# Subtest: the panel drops an adopted preview once another client holds it again
+ok 5 - the panel drops an adopted preview once another client holds it again
+  ---
+  duration_ms: 1.830977
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.755183
+RESULT exit=0 reward=1

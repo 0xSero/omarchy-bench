@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-v4-b06-desktop-visibility"
+description = "Apps disappear in a branded desktop session"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "desktop-component", "elephant"]
+
+[metadata]
+category = "desktop-component"
+difficulty = "hard"
+source_ref = "https://github.com/abenz1267/elephant"
+
+[verifier]
+timeout_sec = 600.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

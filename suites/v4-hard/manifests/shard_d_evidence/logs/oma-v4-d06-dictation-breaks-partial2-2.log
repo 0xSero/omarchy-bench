@@ -1,0 +1,102 @@
+RUN_VERIFIER
+RESULT exit=1 reward=0
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='retour à la ligne')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('\n ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='Nouveau paragraphe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('\n\n ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='titre nouveau paragraphe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('titre\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('titre\n\n ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='retour à la ligne')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('\n ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='Nouveau paragraphe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('\n\n ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='titre nouveau paragraphe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.TOc69e7dnZ/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('titre\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('titre\n\n ', retain=True)
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.456s
+
+FAILED (failures=6)

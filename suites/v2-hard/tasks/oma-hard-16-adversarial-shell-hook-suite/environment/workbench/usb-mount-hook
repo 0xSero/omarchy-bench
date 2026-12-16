@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(dirname -- "$0")
+state=$1
+shift
+(( $# >= 1 ))
+exec python "$here/event.py" mount "$@"

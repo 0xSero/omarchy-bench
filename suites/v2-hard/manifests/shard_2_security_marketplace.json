@@ -1,0 +1,787 @@
+[
+  {
+    "id": "oma-hard-11",
+    "slug": "marketplace-attestation-engine",
+    "task_dir": "tasks/oma-hard-11-marketplace-attestation-engine",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "A marketplace badge follows the wrong revision",
+    "source_ref": "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/VERIFICATION.md",
+    "source_refs": [
+      "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/VERIFICATION.md"
+    ],
+    "fixture_scope": "Existing-snapshot review, committed identity and effective catalog coverage.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 286,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "evidence_matrix",
+      "export_cannot_vouch_for_unlisted_sibling",
+      "deterministic_source_permutations",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:3109d76c042a20337f953c98a3e4e8f7ee629ab3abe1bdb69b72459186ea263a",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "29bae98d-2ab4-4c0a-b406-edef28064773",
+        "trial": "oma-hard-11-marketplace-attestat__eqmcbb5",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:42:22.005912Z",
+        "pytest": "3 failed, 2 passed in 1.00s",
+        "pytest_log_sha256": "a7955fcfa4b074f0b08f4fd1b6cb5c7581dee6dc869291a6c97b1ce0b5d4f075",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-11-marketplace-attestat__eqmcbb5"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "d1a94126-b88c-40bc-b58d-0f36fe106710",
+        "trial": "oma-hard-11-marketplace-attestat__e8p8KRt",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:44:20.537627Z",
+        "pytest": "5 passed in 2.28s",
+        "pytest_log_sha256": "ea8748bd34ce1475d5b81c1f5ded5bc14ebb4fab86cd8359da72f12cfd36c6f8",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-11-marketplace-attestat__e8p8KRt"
+      }
+    },
+    "regression_control": {
+      "module": "identity.py",
+      "test": "test_evidence_matrix",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-12",
+    "slug": "plugin-security-baseline-scanner",
+    "task_dir": "tasks/oma-hard-12-plugin-security-baseline-scanner",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "The static baseline disagrees with plugin review",
+    "source_ref": "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/scripts/security-baseline-scanner.mjs",
+    "source_refs": [
+      "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/scripts/security-baseline-scanner.mjs"
+    ],
+    "fixture_scope": "A synthetic static hook language, named entry-point groups and twelve inert plugins.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 8,
+    "fixture_source_lines": 298,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "bundled_corpus",
+      "relocated_plugins_and_symlink",
+      "nested_hook_groups_and_isolation",
+      "generated_declarations_and_decoys",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:5220c30b60850fc726c8320112d5b55d43d36910032a0da11a345db30d43b996",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "3171c556-b2c7-4855-be47-ada8317482ae",
+        "trial": "oma-hard-12-plugin-security-base__SmVXDMf",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:42:22.444026Z",
+        "pytest": "4 failed, 2 passed in 1.03s",
+        "pytest_log_sha256": "22d100e9086cd88cfbd409c447611ff70afdfa851a7d7a1279c26b1432e0fede",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-12-plugin-security-base__SmVXDMf"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "d3bd740a-30b7-4dde-9b42-38ac6640ea3e",
+        "trial": "oma-hard-12-plugin-security-base__HZXZFw9",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:44:19.705654Z",
+        "pytest": "6 passed in 1.10s",
+        "pytest_log_sha256": "fd8ec0fdc93707bec4ebaeae30ead5f6cf521cc9be51634c2d4c171a7a583a05",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-12-plugin-security-base__HZXZFw9"
+      }
+    },
+    "regression_control": {
+      "module": "catalog.py",
+      "test": "test_nested_hook_groups_and_isolation",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-13",
+    "slug": "api-cache-key-fingerprint",
+    "task_dir": "tasks/oma-hard-13-api-cache-key-fingerprint",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Usage readings survive an account switch",
+    "source_ref": "https://github.com/akitaonrails/ai-usagebar/issues/738",
+    "source_refs": [
+      "https://github.com/akitaonrails/ai-usagebar/issues/738",
+      "https://github.com/akitaonrails/ai-usagebar/issues/741"
+    ],
+    "fixture_scope": "Recorded offline readings and process-shared on-disk account caches.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 281,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "rotation_and_presentation",
+      "serialized_refresh_after_lock_wait",
+      "relaunch_resolves_inherited_credentials",
+      "account_churn_replay",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:e6174d922ab541e8813d9c838d82f3e094657d574d797a4839a4799162fd815a",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "6130445d-459f-4b14-9cb8-51a7b8da009e",
+        "trial": "oma-hard-13-api-cache-key-finger__mBpXqfQ",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:42:22.737629Z",
+        "pytest": "4 failed, 2 passed in 1.55s",
+        "pytest_log_sha256": "7e5e93bb20525175d82f2add5833296f98114360c6ddd389f8aec33d8d838d4b",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-13-api-cache-key-finger__mBpXqfQ"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "b8a872ad-b580-491a-a43a-a6ef853cc267",
+        "trial": "oma-hard-13-api-cache-key-finger__2MaYE5w",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:44:21.899549Z",
+        "pytest": "6 passed in 3.79s",
+        "pytest_log_sha256": "48716ecee65393ceec3fd75c984f88072d436e6a62bfc438a39cb3e5ff813f66",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-13-api-cache-key-finger__2MaYE5w"
+      }
+    },
+    "regression_control": {
+      "module": "profiles.py",
+      "test": "test_relaunch_resolves_inherited_credentials",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-14",
+    "slug": "offline-boot-session-recovery",
+    "task_dir": "tasks/oma-hard-14-offline-boot-session-recovery",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Starting offline signs users out",
+    "source_ref": "https://github.com/stappmus/Omarchy-Spotify/issues/132",
+    "source_refs": [
+      "https://github.com/stappmus/Omarchy-Spotify/issues/132"
+    ],
+    "fixture_scope": "Recorded HTTP exchanges, logical time and fixture-only OAuth credentials.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 280,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "transport_restart_and_budget",
+      "private_replacement",
+      "date_header_and_wire_rotation",
+      "random_retry_windows",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:287620396dae873979947e60a8d016e0cd1de2e0a7c5c9dc73db530c01813a93",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "7cdb81c0-b149-4a2c-91a3-065f5f87d925",
+        "trial": "oma-hard-14-offline-boot-session__4LLN23p",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:42:21.148359Z",
+        "pytest": "4 failed, 2 passed in 1.23s",
+        "pytest_log_sha256": "e294c18e5b2c31491a16407385de44ca9fb0c33679ae8dd79dac1231b655cd62",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-14-offline-boot-session__4LLN23p"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "77323174-b060-4524-993c-da694c786e39",
+        "trial": "oma-hard-14-offline-boot-session__yFiTF22",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:44:21.177602Z",
+        "pytest": "6 passed in 3.21s",
+        "pytest_log_sha256": "511c3dbf972801c7765d23fe4c28eb482a04753dd7c60966d9ac083e25f9b290",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-14-offline-boot-session__yFiTF22"
+      }
+    },
+    "regression_control": {
+      "module": "transport.py",
+      "test": "test_date_header_and_wire_rotation",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-15",
+    "slug": "multi-backend-local-ai-discovery",
+    "task_dir": "tasks/oma-hard-15-multi-backend-local-ai-discovery",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "The panel misses running inference services",
+    "source_ref": "https://github.com/nixfred/infomarchy/issues/53",
+    "source_refs": [
+      "https://github.com/nixfred/infomarchy/issues/53",
+      "https://github.com/nixfred/infomarchy/issues/52",
+      "https://github.com/0xSero/omarchy-local-ai"
+    ],
+    "fixture_scope": "Archived procfs plus offline endpoint transcripts, without outgoing HTTP.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 287,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "process_forest",
+      "probe_boundary",
+      "archived_procfs",
+      "permuted_forest",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:86b3270007caccb70d8750c08e378d9ec903451b184344ce05adb8d289143181",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "cb5a65f7-62bd-49be-b2fb-0985f9575a14",
+        "trial": "oma-hard-15-multi-backend-local__tBmv2dF",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:42:22.738335Z",
+        "pytest": "2 failed, 4 passed in 1.01s",
+        "pytest_log_sha256": "25da9be03163b537ef97dd91ffcb06c68c9dcacea066e7045eea2607a7014abb",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-15-multi-backend-local__tBmv2dF"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "d972531b-2586-4589-bd31-e8dfe242e1c4",
+        "trial": "oma-hard-15-multi-backend-local__Th6LJLP",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:44:19.097336Z",
+        "pytest": "6 passed in 1.03s",
+        "pytest_log_sha256": "29a478016e660d226ec845499ff244a6ff843959cc796598fa33cc0b80e612ca",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-15-multi-backend-local__Th6LJLP"
+      }
+    },
+    "regression_control": {
+      "module": "capture.py",
+      "test": "test_archived_procfs",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-16",
+    "slug": "adversarial-shell-hook-suite",
+    "task_dir": "tasks/oma-hard-16-adversarial-shell-hook-suite",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Desktop events lose argument boundaries",
+    "source_ref": "https://github.com/omacom/omarchy/releases/tag/v4.0.5",
+    "source_refs": [
+      "https://github.com/omacom/omarchy/releases/tag/v4.0.5",
+      "https://github.com/omacom/omarchy/pull/7847",
+      "https://github.com/omacom/omarchy/pull/8129"
+    ],
+    "fixture_scope": "Five executable Bash hooks dispatch to an argv recorder and private preview store.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 10,
+    "fixture_source_lines": 266,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "argument_vectors_and_markup",
+      "private_parallel_previews",
+      "url_dispatch",
+      "captured_field_boundaries",
+      "ascii_control_space",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:c3b1c6188a45e1e7ef6cea742c856ef5c97d18ab5b27829c99c60430992f2eba",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "7b422b1d-4a27-4478-9874-2dee92cb7720",
+        "trial": "oma-hard-16-adversarial-shell-ho__BsdKMC7",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:41:38.148261Z",
+        "pytest": "5 failed, 2 passed in 1.50s",
+        "pytest_log_sha256": "ca77cfd087759b7bedc07b9624827dc671f0738de108b91828255ad8a132fbb8",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-16-adversarial-shell-ho__BsdKMC7"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "2fef6d7b-5b5f-4943-8215-e4d26d238c19",
+        "trial": "oma-hard-16-adversarial-shell-ho__JKjvVXW",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:43:27.142333Z",
+        "pytest": "7 passed in 3.21s",
+        "pytest_log_sha256": "c47fffef212ba9abd58b0b28cbe8406b0bd87bb7dfe4cfae25316afa6a18ef13",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-16-adversarial-shell-ho__JKjvVXW"
+      }
+    },
+    "regression_control": {
+      "module": "capture.py",
+      "test": "test_captured_field_boundaries",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-17",
+    "slug": "content-hash-plugin-admission",
+    "task_dir": "tasks/oma-hard-17-content-hash-plugin-admission",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Repacked releases fail admission while invalid trees are accepted",
+    "source_ref": "https://github.com/jondkinney/omapop/issues/12",
+    "source_refs": [
+      "https://github.com/jondkinney/omapop/issues/12",
+      "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-plugin-add"
+    ],
+    "fixture_scope": "ZIP, tar and pinned local Git inputs, backed by an atomic SQLite plugin store.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 319,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "equivalent_representations_and_rollback",
+      "rejected_entries",
+      "reserved_namespace",
+      "git_checkout_is_pinned",
+      "archive_order_and_timestamp_permutations",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:a8a1db792b2079336fad85da341736c853d0dbd24d098cf6e0df92320aba83ce",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "93aa8bd2-c1c4-4c2d-86c2-0746615e83d5",
+        "trial": "oma-hard-17-content-hash-plugin__JgApp5y",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:41:39.122323Z",
+        "pytest": "4 failed, 9 passed in 2.59s",
+        "pytest_log_sha256": "615f7b45b89da95509e1b7b719dbae596cad4aca331106eef322d8b86be7d7ce",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-17-content-hash-plugin__JgApp5y"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "102865d7-a0c7-4ea5-9fb3-48b87ecaa824",
+        "trial": "oma-hard-17-content-hash-plugin__NuLPoSz",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:43:27.410310Z",
+        "pytest": "13 passed in 3.55s",
+        "pytest_log_sha256": "0c337a9c5a0a88c299fc6cc182c18f530227baa1bf02fd08d45e8bd9bc664a8e",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-17-content-hash-plugin__NuLPoSz"
+      }
+    },
+    "regression_control": {
+      "module": "git_tree.py",
+      "test": "test_git_checkout_is_pinned",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-18",
+    "slug": "agent-sandbox-policy-compiler",
+    "task_dir": "tasks/oma-hard-18-agent-sandbox-policy-compiler",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Compiled agent policies disagree across runtimes",
+    "source_ref": "https://github.com/smfworks/lar-agent-resilience/blob/main/SECURITY.md",
+    "source_refs": [
+      "https://github.com/smfworks/lar-agent-resilience/blob/main/SECURITY.md",
+      "https://docs.podman.io/en/latest/markdown/podman-run.1.html",
+      "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+    ],
+    "fixture_scope": "Render-only compilation of policy manifests, with tenant ceilings. The named lar-omarchy-plugin/SECURITY.md could not be located; the source_ref is the public LAR security document.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 8,
+    "fixture_source_lines": 288,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "positive",
+      "manifest_rejections",
+      "tenant_ceiling",
+      "permuted_rules_and_mounts",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:1a780a2e16d73e57c249eb2b86283da5bef7bc26e97ee2e7c85ed21840e5427f",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "615919fe-ad13-497d-bbbe-cc78a3892441",
+        "trial": "oma-hard-18-agent-sandbox-policy__qBMSxb3",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:41:37.949405Z",
+        "pytest": "3 failed, 3 passed in 1.49s",
+        "pytest_log_sha256": "3b49b850c35d9cb6a88d9e8dd817bac1655c6917a9f2a1cf827e191ea58c11aa",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-18-agent-sandbox-policy__qBMSxb3"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "edd559e1-b940-4923-98ea-e49335f1a994",
+        "trial": "oma-hard-18-agent-sandbox-policy__fFkGMn3",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:43:26.163174Z",
+        "pytest": "6 passed in 2.71s",
+        "pytest_log_sha256": "b91202148825037cd6f8babcc656409f81c5c7b3f15a7de07c4fba75c17067bf",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-18-agent-sandbox-policy__fFkGMn3"
+      }
+    },
+    "regression_control": {
+      "module": "limits.py",
+      "test": "test_tenant_ceiling",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-19",
+    "slug": "forensic-compromise-reconstruction",
+    "task_dir": "tasks/oma-hard-19-forensic-compromise-reconstruction",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Reconstruct the workstation incident without losing user evidence",
+    "source_ref": "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/VERIFICATION.md",
+    "source_refs": [
+      "https://github.com/omacom/omarchy-plugin-marketplace/blob/main/VERIFICATION.md",
+      "https://man.archlinux.org/man/pacman.8",
+      "https://www.freedesktop.org/software/systemd/man/latest/systemd.journal-fields.html"
+    ],
+    "fixture_scope": "Synthetic, inert forensic capture informed by the marketplace installation and agent-extension trust boundary.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 6,
+    "fixture_source_lines": 295,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "timeline_and_remediation",
+      "refuse_partial_cleanup",
+      "bundled_capture",
+      "ambiguous_evidence_is_transactional",
+      "interleaved_evidence_with_unrelated_actors",
+      "shuffled_capture_and_redaction",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:d4c791d09a6d8fded3f1d71bd3c53962ddeb339c0fa5467cec5d82ffb1dba653",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "1eb4f352-e0d9-43de-8c7c-e3378263b8c8",
+        "trial": "oma-hard-19-forensic-compromise__uR98Fxn",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:41:37.738895Z",
+        "pytest": "4 failed, 4 passed in 1.24s",
+        "pytest_log_sha256": "f2d1de81e9a07b522944530c731ae0b52111128e47d3058a371573a9a003bd6a",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-19-forensic-compromise__uR98Fxn"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "398ab233-a51a-4ab9-bd03-1b91afa1941a",
+        "trial": "oma-hard-19-forensic-compromise__oRkZrxG",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:43:24.211587Z",
+        "pytest": "8 passed in 2.09s",
+        "pytest_log_sha256": "80f7532a37b936cecd3be1f88b55a97d3aeaedece6ff07fea610412c035a46bb",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-19-forensic-compromise__oRkZrxG"
+      }
+    },
+    "regression_control": {
+      "module": "journal.py",
+      "test": "test_timeline_and_remediation",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  },
+  {
+    "id": "oma-hard-20",
+    "slug": "atomic-btrfs-snapshot-orchestrator",
+    "task_dir": "tasks/oma-hard-20-atomic-btrfs-snapshot-orchestrator",
+    "category": "security-marketplace",
+    "difficulty": "hard",
+    "summary": "Interrupted incrementals advance the rollback catalog twice",
+    "source_ref": "https://btrfs.readthedocs.io/en/latest/Send-receive.html",
+    "source_refs": [
+      "https://btrfs.readthedocs.io/en/latest/Send-receive.html",
+      "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-snapshot"
+    ],
+    "fixture_scope": "Filesystem-backed simulation of received UUIDs and crash boundaries. No privileged Btrfs mounts.",
+    "audit_sources": [
+      "marketplace_audit/PATTERNS_AND_ISSUES.md",
+      "marketplace_audit/VERIFICATION.md"
+    ],
+    "fixture_files": 7,
+    "fixture_source_lines": 272,
+    "verification_checks": [
+      "packaged_omarchy_integrity",
+      "crash_replay",
+      "retention_and_stale_lock",
+      "receive_side_uuid_and_lock",
+      "recovery_rechecks_parent_after_interruption",
+      "branching_retention_model",
+      "packaged_omarchy_integrity_after_requests"
+    ],
+    "harbor_version": "0.18.0",
+    "schema_version": "1.3",
+    "network_mode": "no-network",
+    "base_image": "omarchy-sandbox:4.6",
+    "base_image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+    "package": "omarchy 4.6.0-1",
+    "packaged_tree_sha256": "66a557b3da49ec1720c217b6b7b8b20ee6ea3b66748dc0731fb78cad04d6449f",
+    "verification_host": "eval-host",
+    "harbor_task_digest": "sha256:0d7d25c270019a7ebd442d55c50525d8791aa18aef3a18b2142737d07b74454b",
+    "validation": {
+      "nop": {
+        "reward": 0,
+        "harbor_exceptions": 0,
+        "trial_id": "95b404d0-bbcd-4586-9a04-59f8cd9ba364",
+        "trial": "oma-hard-20-atomic-btrfs-snapsho__VycEb9d",
+        "job_id": "141c8bed-ed10-4d16-b5c1-dabbb30bee63",
+        "finished_utc": "2026-12-07T22:41:39.794455Z",
+        "pytest": "6 failed, 3 passed in 3.56s",
+        "pytest_log_sha256": "476a68e24d60d56a9cf64d18e5a20e5a78f8cc4bae36aed3e71ffdaab3404340",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-nop/oma-hard-20-atomic-btrfs-snapsho__VycEb9d"
+      },
+      "oracle": {
+        "reward": 1,
+        "harbor_exceptions": 0,
+        "trial_id": "c7502fb8-4b26-4e6b-8312-51c129c93929",
+        "trial": "oma-hard-20-atomic-btrfs-snapsho__jHjd2X2",
+        "job_id": "ef7c9d5c-ce0e-4f94-a097-636e6a5cf339",
+        "finished_utc": "2026-12-07T22:43:32.700758Z",
+        "pytest": "9 passed in 8.74s",
+        "pytest_log_sha256": "69bf7b341200fa47d4e2c86113f058b45b6953e8e1ad581121606f371a88f840",
+        "packaged_tree_before": "passed",
+        "packaged_tree_after": "passed",
+        "proof": "<eval-root>/validation-runs/shard2-141c8bed-ed10-4d16-b5c1-dabbb30bee63/jobs/shard2-oracle/oma-hard-20-atomic-btrfs-snapsho__jHjd2X2"
+      }
+    },
+    "regression_control": {
+      "module": "retention.py",
+      "test": "test_retention_and_stale_lock",
+      "pytest_exit": 1,
+      "detected": true
+    },
+    "frontier_calibration": {
+      "target_shard_pass_rate": [
+        0.35,
+        0.65
+      ],
+      "measured": false
+    }
+  }
+]

@@ -1,0 +1,16 @@
+#!/bin/bash
+printf 'omarchy-pkg-add %s\n' "$*" >>"${CALL_LOG:?}"
+if [[ " $* " == *" linux-omarchy-efi-signed "* ]]; then
+  [[ ${FAKE_EFI_SIGNED_INSTALL_FAIL:-0} == "1" ]] && exit 1
+  root="${OMARCHY_SECURE_BOOT_TEST_ROOT:?}"
+  built="${FAKE_EFI_SIGNED_INSTALLED_AFTER:-${FAKE_EFI_SIGNED_REPO_BUILT_FOR:-${FAKE_KERNEL_VER-7.3.6-32}}}"
+  printf '%s\n' "$built" >"$root/.fake-efi-signed-built"
+  if [[ ${FAKE_EFI_SIGNED_OMIT_FILE:-0} != "1" ]]; then
+    mkdir -p "$root/usr/lib/modules/${built}-omarchy"
+    printf 'signed-%s\n' "$built" >"$root/usr/lib/modules/${built}-omarchy/vmlinuz.efi.signed"
+    if [[ ${FAKE_HOOK_IMPORTS_SIGNED:-1} == "1" ]]; then
+      mkdir -p "$root/var/lib/omarchy/boot/current/linux-omarchy"
+      cp "$root/usr/lib/modules/${built}-omarchy/vmlinuz.efi.signed" "$root/var/lib/omarchy/boot/current/linux-omarchy/vmlinuz.efi.signed"
+    fi
+  fi
+fi

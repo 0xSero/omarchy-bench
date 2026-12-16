@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+if (( $# == 0 )); then
+  cat /tests/firmware-table
+  exit
+fi
+printf 'attempt %s\n' "$*" >>"$EFI_LOG"
+[[ $1 == --quiet && $2 == --bootorder ]]
+IFS=, read -ra entries <<<"$3"
+for entry in "${entries[@]}"; do
+  grep -Eiq "^Boot${entry}([* ]|$)" /tests/firmware-table || exit 1
+done
+printf 'written %s\n' "$3" >>"$EFI_LOG"

@@ -1,0 +1,96 @@
+..FFFF.....                                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_firewall[overlays0-ports0] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays0_ports00/store')
+overlays = (), ports = [8123, 10921]
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: /tmp/pytest-of-root/pytest-0/test_firewall_overlays0_ports00/session %i bundle/policy.nft:5:32-45: Error: datatype mismatch, expected internet network service, expression has type IPv4 address
+E                 oifname "lo" tcp dport @allowed_ports accept
+E                              ~~~~~~~~~ ^^^^^^^^^^^^^^
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/sbin/nft', '-c', '-f', PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays0_po...e IPv4 address\n        oifname "lo" tcp dport @allowed_ports accept\n                     ~~~~~~~~~ ^^^^^^^^^^^^^^\n').returncode
+
+/tests/test_policy.py:59: AssertionError
+_______________________ test_firewall[overlays1-ports1] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays1_ports10/store')
+overlays = ('restrict', 'unrelated'), ports = [8123]
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: /tmp/pytest-of-root/pytest-0/test_firewall_overlays1_ports10/session %i bundle/policy.nft:5:32-45: Error: datatype mismatch, expected internet network service, expression has type IPv4 address
+E                 oifname "lo" tcp dport @allowed_ports accept
+E                              ~~~~~~~~~ ^^^^^^^^^^^^^^
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/sbin/nft', '-c', '-f', PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays1_po...e IPv4 address\n        oifname "lo" tcp dport @allowed_ports accept\n                     ~~~~~~~~~ ^^^^^^^^^^^^^^\n').returncode
+
+/tests/test_policy.py:59: AssertionError
+_______________________ test_firewall[overlays2-ports2] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays2_ports20/store')
+overlays = ('unrelated', 'restrict'), ports = [8123]
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: /tmp/pytest-of-root/pytest-0/test_firewall_overlays2_ports20/session %i bundle/policy.nft:5:32-45: Error: datatype mismatch, expected internet network service, expression has type IPv4 address
+E                 oifname "lo" tcp dport @allowed_ports accept
+E                              ~~~~~~~~~ ^^^^^^^^^^^^^^
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/sbin/nft', '-c', '-f', PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays2_po...e IPv4 address\n        oifname "lo" tcp dport @allowed_ports accept\n                     ~~~~~~~~~ ^^^^^^^^^^^^^^\n').returncode
+
+/tests/test_policy.py:59: AssertionError
+_______________________ test_firewall[overlays3-ports3] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays3_ports30/store')
+overlays = ('empty',), ports = []
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: /tmp/pytest-of-root/pytest-0/test_firewall_overlays3_ports30/session %i bundle/policy.nft:5:32-45: Error: datatype mismatch, expected internet network service, expression has type IPv4 address
+E                 oifname "lo" tcp dport @allowed_ports accept
+E                              ~~~~~~~~~ ^^^^^^^^^^^^^^
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/sbin/nft', '-c', '-f', PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays3_po...e IPv4 address\n        oifname "lo" tcp dport @allowed_ports accept\n                     ~~~~~~~~~ ^^^^^^^^^^^^^^\n').returncode
+
+/tests/test_policy.py:59: AssertionError
+==================================== PASSES ====================================
+________________________________ test_user_unit ________________________________
+----------------------------- Captured stdout call -----------------------------
+systemd-analyze --user verify, parsed command: "/tmp/pytest-of-root/pytest-0/test_user_unit0/session %i bundle/run-plugin"
+__________________________ test_bubblewrap_execution ___________________________
+----------------------------- Captured stdout call -----------------------------
+real bwrap: bwrap: Creating new namespace failed: Operation not permitted
+unprivileged chroot payload, loader, scratch, environment and read-only checks passed
+4 failed, 7 passed in 1.06s
+verifier_rc=1 reward=0

@@ -1,0 +1,12 @@
+--- a/sandboxctl
++++ b/sandboxctl
+@@ -72,6 +72,9 @@
+     files, ports = capabilities(document(args.manifest)[args.plugin])
+     for overlay in args.overlays:
+         records = document(overlay)
++        if args.plugin not in records:
++            files.clear()
++            ports.clear()
+         if args.plugin in records:
+             allowed_files, allowed_ports = capabilities(records[args.plugin])
+             files &= allowed_files

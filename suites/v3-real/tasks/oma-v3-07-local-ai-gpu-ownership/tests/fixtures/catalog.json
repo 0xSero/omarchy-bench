@@ -1,0 +1,1 @@
+{"hardware":{"lab":{"match":{"backend":"nvidia","names":["rtx3090"],"vramGb":24},"recipes":[{"id":"local-model","name":"Maple Chat","family":"test","format":"FP16","cards":1,"weights":[]}]}}}

@@ -1,0 +1,5 @@
+# Fix the dual-battery tray widget on mixed packs
+
+Work in `/home/omarchy/.config/omarchy/plugins/workshop.battery-tray`. Use `python3 tool.py [INPUT.json]`. With no argument it reads one JSON value from stdin. Write one JSON value to stdout on success. Each element is a power_supply snapshot. Keep type Battery with present=1. Use energy_now and energy_full (µWh) when both exist, otherwise convert charge_now and charge_full (µAh) with that pack’s voltage_min_design (µV) divided by 1000000. Ignore incomplete packs and nonpositive full capacities. Report one integer percent, floor of the aggregate energy fraction times 100 clamped to 0..100. Return {"percent":null} when there is no usable pack. Install this bar widget in the tray by default. Preserve the plugin ID workshop.battery-tray, its bar-widget entry point and the public QML interface (inputFile, refresh(), result). Its manifest must pass omarchy-plugin-validate.
+
+Keep all changes local to the project. Never modify `/usr/share/omarchy/`.

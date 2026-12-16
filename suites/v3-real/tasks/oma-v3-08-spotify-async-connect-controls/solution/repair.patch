@@ -1,0 +1,198 @@
+diff --git a/Api.js b/Api.js
+index f5a267d..cf6b59b 100644
+--- a/Api.js
++++ b/Api.js
+@@ -566,7 +566,7 @@ function shouldRememberVolume(value) {
+ }
+ 
+ function unmuteVolume(previous) {
+-  return Math.max(UNMUTE_FLOOR, Number(previous) || 0)
++  return shouldRememberVolume(previous) ? clampUnit(previous) : UNMUTE_FLOOR
+ }
+ 
+ function seekPosition(position, delta, length) {
+diff --git a/BarWidget.qml b/BarWidget.qml
+index 8d021a6..5f29ca4 100644
+--- a/BarWidget.qml
++++ b/BarWidget.qml
+@@ -36,7 +36,6 @@ BarWidget {
+   property bool popoutSwitchClosing: false
+   property bool miniCursorActive: false
+   property string miniCursor: "play"
+-  property real volumeBeforeMute: 0.5
+   property bool shortcutModeLatched: false
+   property int heldModifierFlags: 0
+   property bool pendingShortcutLatch: false
+@@ -364,9 +363,7 @@ BarWidget {
+ 
+   function setVolumeValue(value, live) {
+     if (!spotify || !spotify.volumeSupported) return false
+-    var next = Api.nextVolume(value, 0)
+-    if (Api.shouldRememberVolume(next)) volumeBeforeMute = next
+-    spotify.setVolume(next, live === true)
++    spotify.setVolume(Api.nextVolume(value, 0), live === true)
+     return true
+   }
+ 
+@@ -376,12 +373,7 @@ BarWidget {
+   }
+ 
+   function toggleMute() {
+-    if (!spotify || !spotify.volumeSupported) return
+-    var current = Api.nextVolume(spotify.volume, 0)
+-    if (Api.shouldRememberVolume(current)) {
+-      volumeBeforeMute = current
+-      spotify.setVolume(0)
+-    } else spotify.setVolume(Api.unmuteVolume(volumeBeforeMute))
++    if (spotify) spotify.toggleMute()
+   }
+ 
+   function activateMiniAction(action) {
+@@ -1339,7 +1331,7 @@ BarWidget {
+             step: 0.05
+             sourceValue: root.spotify ? root.spotify.volume : 0
+             sourcePending: root.spotify && root.spotify.volumePending
+-            contextKey: root.spotify ? root.spotify.playbackDeviceName : ""
++            contextKey: root.spotify ? root.spotify.volumeDeviceKey : ""
+             enabled: root.spotify && root.spotify.volumeSupported
+             liveCommit: true
+             onCommitted: function(value, live) {
+diff --git a/Panel.qml b/Panel.qml
+index 0a39195..645ed84 100644
+--- a/Panel.qml
++++ b/Panel.qml
+@@ -16,7 +16,6 @@ Item {
+   property bool opened: false
+   property bool closingFromHost: false
+   property bool escapeCloseArmed: false
+-  property real volumeBeforeMute: 0.5
+   property double lastVolumeAdjustAt: 0
+   property string currentTab: "home"
+   property bool openedForLogin: false
+@@ -1829,9 +1828,7 @@ Item {
+ 
+   function setPanelVolume(value, live) {
+     if (!service || !service.volumeSupported) return
+-    var next = Api.nextVolume(value, 0)
+-    if (Api.shouldRememberVolume(next)) volumeBeforeMute = next
+-    service.setVolume(next, live === true)
++    service.setVolume(Api.nextVolume(value, 0), live === true)
+   }
+ 
+   function adjustVolume(delta) {
+@@ -1843,12 +1840,7 @@ Item {
+   }
+ 
+   function toggleMute() {
+-    if (!service || !service.volumeSupported) return
+-    var current = Api.nextVolume(service.volume, 0)
+-    if (Api.shouldRememberVolume(current)) {
+-      volumeBeforeMute = current
+-      service.setVolume(0)
+-    } else service.setVolume(Api.unmuteVolume(volumeBeforeMute))
++    if (service) service.toggleMute()
+   }
+ 
+   function toggleShortcutHelp() {
+@@ -4505,7 +4497,7 @@ Item {
+                   step: 0.05
+                   sourceValue: root.service ? root.service.volume : 0
+                   sourcePending: root.service && root.service.volumePending
+-                  contextKey: root.service ? root.service.playbackDeviceName : ""
++                  contextKey: root.service ? root.service.volumeDeviceKey : ""
+                   liveCommit: true
+                   onCommitted: function(value, live) {
+                     root.setPanelVolume(value, live)
+diff --git a/Service.qml b/Service.qml
+index ca2e91c..617f55c 100644
+--- a/Service.qml
++++ b/Service.qml
+@@ -221,8 +221,16 @@ Item {
+   readonly property real volume: pendingSliderVolume >= 0
+     ? pendingSliderVolume : reportedSliderVolume
+   readonly property bool volumePending: pendingSliderVolume >= 0
+-  onReportedSliderVolumeChanged: reconcilePendingSliderVolume()
+-  onUseRemotePlaybackChanged: {
++  onReportedSliderVolumeChanged: {
++    reconcilePendingSliderVolume()
++    if (!useRemotePlayback && hasLocalPlayer && activePlayer.volumeSupported) {
++      var localVolume = Api.spotifydVolumeToSlider(activePlayer.volume)
++      if (Api.shouldRememberVolume(localVolume)) lastAudibleVolumes.local = localVolume
++    }
++  }
++  property var lastAudibleVolumes: ({})
++  readonly property string volumeDeviceKey: useRemotePlayback ? playbackDeviceKey(remoteDevice) : "local"
++  onVolumeDeviceKeyChanged: {
+     clearPendingSliderVolume()
+     volumeFlushQueued = false
+     volumeFlushCooling = false
+@@ -1013,6 +1021,10 @@ Item {
+     var timestamp = observedAt === undefined ? Date.now() : Number(observedAt)
+     if (rememberedRemoteVolumeDevice && Api.playbackDevicesMatch(rememberedRemoteVolumeDevice, device)
+         && timestamp < rememberedRemoteVolumeAt) return false
++    if (Api.shouldRememberVolume(volumePercent / 100)
++        && !(Api.pendingRemoteDeviceMatches(pendingRemoteVolume, device, timestamp)
++          && volumePercent !== pendingRemoteVolume.volumePercent))
++      lastAudibleVolumes[playbackDeviceKey(device)] = volumePercent / 100
+     rememberedRemoteVolumeAt = timestamp
+     rememberedRemoteVolumePercent = volumePercent
+     rememberedRemoteVolumeDevice = {
+@@ -2988,6 +3000,11 @@ Item {
+       sendPendingPlayback(Api.playbackTargetDeviceId(target, selectedDeviceExplicit))
+       return
+     }
++    if (!daemonManager.credentialsChecked && (!target || target.local)) {
++      fail("Local playback credentials are still being checked. Try again shortly.")
++      clearPendingPlayback()
++      return
++    }
+     if (!daemonManager.credentialsAvailable && (!target || target.local)) {
+       fail("Approve playback on this computer in Settings, then try again")
+       clearPendingPlayback()
+@@ -3409,8 +3426,18 @@ Item {
+     })
+   }
+ 
++  function toggleMute() {
++    if (!volumeSupported) return
++    var remembered = lastAudibleVolumes[volumeDeviceKey]
++    setVolume(Api.shouldRememberVolume(volume) ? 0
++      : Api.unmuteVolume(remembered === undefined ? 0.5 : remembered))
++  }
++
+   function setVolume(value, live) {
+     var sliderValue = Math.max(0, Math.min(1, Number(value) || 0))
++    var audible = Api.shouldRememberVolume(sliderValue) ? sliderValue : volume
++    if (Api.shouldRememberVolume(audible))
++      lastAudibleVolumes[volumeDeviceKey] = audible
+     noteActivity()
+     if (live === true) {
+       volumeLiveActive = true
+@@ -3687,6 +3714,7 @@ Item {
+     remotePlayback = null
+     remotePlaybackLoading = false
+     remotePlaybackWaiters = []
++    lastAudibleVolumes = ({})
+     rememberedRemoteVolumeDevice = null
+     rememberedRemoteVolumePercent = -1
+     pendingRemoteSeek = null
+diff --git a/scripts/oauth-listener.py b/scripts/oauth-listener.py
+index d8c2fdf..654cd54 100644
+--- a/scripts/oauth-listener.py
++++ b/scripts/oauth-listener.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+ """Own a loopback OAuth socket before signalling readiness to the QML client."""
+ import errno
++import os
+ import select
+ import socket
+ import sys
+@@ -32,7 +33,6 @@ def serve(port):
+             while time.monotonic() < deadline:
+                 if not select.select([sys.stdin.buffer], [], [], max(0, deadline-time.monotonic()))[0]:
+                     return 23
+-                import os
+                 chunk = os.read(sys.stdin.fileno(), 8192)
+                 if not chunk:
+                     return 23

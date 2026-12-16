@@ -1,0 +1,8 @@
+{
+  "oma-v4-a03-volume-balance": "e4f951e2d48aea875356b7541c80959c23e7d6eaaa66668399424cb9de33b11c",
+  "oma-v4-a05-login-migration": "e6b0e2f7e8699229b7a0a7210143facaf5b714ea0c7338637c153cf224f46d66",
+  "oma-v4-a06-weather-units": "241589acebc07ce485b1ec0e561a1c815dd9019ec7572873fcee95a33b537a34",
+  "oma-v4-a01-launcher-terminal": "8179d28a70f2361d05ef1435437551e4f68290ea0443c829bcd38118f95b0a87",
+  "oma-v4-a02-command-completion": "257b4c3115ed924a48168d56e4e35e65fb8227429ed0c67a8ecc47b70595f719",
+  "oma-v4-a04-downgrade-boot-entries": "b5c5c7d2904661ba9571aab6e8089ef41f8797adc3f53ca2576b9afbf871fb1b"
+}

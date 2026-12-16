@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Repair executable `bin/toast` for the desktop notification bridge. It receives exactly two UTF-8 arguments, title and message. Pass one markup operand to the unchanged `libexec/desktop-bus` after the operands `notify` and `--`. The markup is XML content consisting of a single bold title element `<b>`, a newline and plain message text. After one XML parse the visible title and message must exactly equal the inputs, including literal entities and punctuation. Refuse the wrong argument count without sending a notification. On successful dispatch, pass the bridge response through to stdout.

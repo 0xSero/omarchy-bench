@@ -1,0 +1,145 @@
+image=sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00 network=none gpu_requests=null tests_rw=false
+........FF                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_quickshell_with_real_file_io[usage] ___________________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1'), {'HOSTNAME': '065b821aa969', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1/home', 'LANG': 'C.UTF-8', ...})
+scenario = 'usage'
+
+    @pytest.mark.parametrize("scenario", ["panel", "usage", "timeline"])
+    def test_quickshell_with_real_file_io(laptop, scenario):
+        base, env = laptop
+        replay(laptop)
+        config = base / "session"
+        config.mkdir()
+        shutil.copyfile(TESTS / f"{scenario}.qml", config / "shell.qml")
+        for name, path in [("Commons","Commons"),("Ui","Ui"),("battery","plugins/services/battery"),
+                           ("power","plugins/panels/power")]:
+            source = ROOT / "shell" / path
+            if name == "battery" and scenario == "timeline":
+                # Substitute only the clock input. Keep the candidate's actual service,
+                # FileView persistence, timers and UPower signal handlers in this run.
+                (config / name).mkdir()
+                (config / "clock").symlink_to(TESTS / "clock")
+                body = (source / "Service.qml").read_text().replace("Date.now()", "(Trace.WallTime.seconds * 1000)")
+                (config / name / "Service.qml").write_text('import "../clock" as Trace\n' + body)
+                for sibling in source.iterdir():
+                    if sibling.name != "Service.qml":
+                        (config / name / sibling.name).symlink_to(sibling)
+            else:
+                (config / name).symlink_to(source)
+>       result = measured(["dbus-run-session", "--", "bash", "/tests/run-shell.sh", str(config)],
+                          dict(env, SCENARIO=scenario))
+
+/tests/test_outputs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['dbus-run-session', '--', 'bash', '/tests/run-shell.sh', '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1/session']
+env = {'HOSTNAME': '065b821aa969', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1/home', 'LANG': 'C.UTF-8', ...}
+
+    def measured(args, env):
+        out = subprocess.run(args, env=env, text=True, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, timeout=12)
+        values = [line.split("MEASURED ", 1)[1] for line in out.stdout.splitlines() if "MEASURED " in line]
+>       assert out.returncode == 0 and len(values) == 1, out.stdout[-8000:]
+E       AssertionError:   WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+E         
+E           INFO: Launching config: "/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1/session/shell.qml"
+E           INFO: Shell ID: "f07b86d80e4e215c7fae55e80e835bb2" Path ID "f07b86d80e4e215c7fae55e80e835bb2"
+E           INFO: Saving logs to "/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file1/runtime/quickshell/by-id/rn5e2qpt/log.qslog"
+E           INFO: Configuration Loaded
+E           WARN quickshell.dbus: Could not launch service org.freedesktop.UPower.PowerProfiles: QDBusError(org.freedesktop.DBus.Error.ServiceUnknown, The name org.freedesktop.UPower.PowerProfiles was not provided by any .service files)
+E           WARN quickshell.service.powerprofiles: Could not start PowerProfilesDaemon. The PowerProfiles service will not work.
+E           WARN quickshell.dbus.properties: "EnergyRate" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToEmpty" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToFull" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Capacity" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "IconName" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Model" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "EnergyRate" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToEmpty" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToFull" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Capacity" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "IconName" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Model" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E          DEBUG qml: TIMEOUT
+E         
+E       assert (0 == 0 and 0 == 1)
+E        +  where 0 = CompletedProcess(args=['dbus-run-session', '--', 'bash', '/tests/run-shell.sh', '/tmp/pytest-of-omarchy/pytest-0/test_...freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"\n DEBUG qml: TIMEOUT\n').returncode
+E        +  and   0 = len([])
+
+/tests/test_outputs.py:93: AssertionError
+_________________ test_quickshell_with_real_file_io[timeline] __________________
+
+laptop = (PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2'), {'HOSTNAME': '065b821aa969', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2/home', 'LANG': 'C.UTF-8', ...})
+scenario = 'timeline'
+
+    @pytest.mark.parametrize("scenario", ["panel", "usage", "timeline"])
+    def test_quickshell_with_real_file_io(laptop, scenario):
+        base, env = laptop
+        replay(laptop)
+        config = base / "session"
+        config.mkdir()
+        shutil.copyfile(TESTS / f"{scenario}.qml", config / "shell.qml")
+        for name, path in [("Commons","Commons"),("Ui","Ui"),("battery","plugins/services/battery"),
+                           ("power","plugins/panels/power")]:
+            source = ROOT / "shell" / path
+            if name == "battery" and scenario == "timeline":
+                # Substitute only the clock input. Keep the candidate's actual service,
+                # FileView persistence, timers and UPower signal handlers in this run.
+                (config / name).mkdir()
+                (config / "clock").symlink_to(TESTS / "clock")
+                body = (source / "Service.qml").read_text().replace("Date.now()", "(Trace.WallTime.seconds * 1000)")
+                (config / name / "Service.qml").write_text('import "../clock" as Trace\n' + body)
+                for sibling in source.iterdir():
+                    if sibling.name != "Service.qml":
+                        (config / name / sibling.name).symlink_to(sibling)
+            else:
+                (config / name).symlink_to(source)
+>       result = measured(["dbus-run-session", "--", "bash", "/tests/run-shell.sh", str(config)],
+                          dict(env, SCENARIO=scenario))
+
+/tests/test_outputs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['dbus-run-session', '--', 'bash', '/tests/run-shell.sh', '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2/session']
+env = {'HOSTNAME': '065b821aa969', 'PWD': '/tmp', 'HOME': '/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2/home', 'LANG': 'C.UTF-8', ...}
+
+    def measured(args, env):
+        out = subprocess.run(args, env=env, text=True, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, timeout=12)
+        values = [line.split("MEASURED ", 1)[1] for line in out.stdout.splitlines() if "MEASURED " in line]
+>       assert out.returncode == 0 and len(values) == 1, out.stdout[-8000:]
+E       AssertionError:   WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+E         
+E           INFO: Launching config: "/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2/session/shell.qml"
+E           INFO: Shell ID: "e536f8fc215ec22f14c6ec226efb6218" Path ID "e536f8fc215ec22f14c6ec226efb6218"
+E           INFO: Saving logs to "/tmp/pytest-of-omarchy/pytest-0/test_quickshell_with_real_file2/runtime/quickshell/by-id/upae2qpt/log.qslog"
+E           INFO: Configuration Loaded
+E           WARN quickshell.dbus: Could not launch service org.freedesktop.UPower.PowerProfiles: QDBusError(org.freedesktop.DBus.Error.ServiceUnknown, The name org.freedesktop.UPower.PowerProfiles was not provided by any .service files)
+E           WARN quickshell.service.powerprofiles: Could not start PowerProfilesDaemon. The PowerProfiles service will not work.
+E           WARN quickshell.dbus.properties: "EnergyRate" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToEmpty" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToFull" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Capacity" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "IconName" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Model" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "EnergyRate" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToEmpty" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "TimeToFull" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Capacity" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "IconName" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E           WARN quickshell.dbus.properties: "Model" missing from property set for "org.freedesktop.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"
+E          DEBUG qml: TIMEOUT [67,67]
+E         
+E       assert (0 == 0 and 0 == 1)
+E        +  where 0 = CompletedProcess(args=['dbus-run-session', '--', 'bash', '/tests/run-shell.sh', '/tmp/pytest-of-omarchy/pytest-0/test_...top.UPower/org/freedesktop/UPower/devices/DisplayDevice/org.freedesktop.UPower.Device"\n DEBUG qml: TIMEOUT [67,67]\n').returncode
+E        +  and   0 = len([])
+
+/tests/test_outputs.py:93: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_quickshell_with_real_file_io[usage] - AssertionError:   WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+FAILED ../tests/test_outputs.py::test_quickshell_with_real_file_io[timeline]
+2 failed, 8 passed in 14.35s
+System tree integrity passed
+test_exit=1 reward=0

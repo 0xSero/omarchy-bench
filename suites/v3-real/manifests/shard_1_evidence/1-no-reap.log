@@ -1,0 +1,133 @@
+image=sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431 network=none gpu_requests=null tests_rw=false
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_repeated_reload_keeps_kernel_and_pipe_counts_bounded ___________
+
+service = <test_outputs.Session object at 0x7cd6d3a0e660>
+
+    def test_repeated_reload_keeps_kernel_and_pipe_counts_bounded(service):
+        a, b, _ = service.themes
+        service.activate(a)
+        steady = sorted(t.split(":")[0] for t in fd_targets(service.process.pid))
+        for n in range(36):
+            theme = (b, a)[n % 2]
+            service.send(theme)
+            service.ready(theme)
+        service.event(a, "after-36-switches")
+        current = processes(service.path)
+        watches = [pid for pid, (kind, _) in current.items() if kind == "watch"]
+>       assert len(watches) == 1, current
+E       AssertionError: {36: ('watch', '/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 0'), 38: ('watch', '/tmp/pytest-...ad_keeps_ker0/theme 0'), 42: ('watch', '/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 1'), ...}
+E       assert 37 == 1
+E        +  where 37 = len([36, 38, 40, 42, 44, 46, ...])
+
+/tests/test_outputs.py:133: AssertionError
+______________ test_atomic_activation_during_overlapping_requests ______________
+
+service = <test_outputs.Session object at 0x7cd6d3a26210>
+
+    def test_atomic_activation_during_overlapping_requests(service):
+        a, blocked, last = service.themes
+        service.activate(a)
+        (blocked / "palette").unlink()
+        os.mkfifo(blocked / "palette")
+        service.send(blocked)
+        until(lambda: ("watch", str(blocked)) in processes(service.path).values())
+        assert (service.state / "active").read_text().strip() == str(a)
+        service.event(a, "while-loading")
+        # Independent clients submit atomic, shorter-than-PIPE_BUF records concurrently.
+        clients = [threading.Thread(target=os.write, args=(service.process.stdin.fileno(),
+                   (str(theme) + "\n").encode())) for theme in [a, blocked] * 8]
+        for client in clients:
+            client.start()
+        for client in clients:
+            client.join()
+        service.send(last)
+        service.ready(last)
+        service.event(last, "burst-winner")
+>       until(lambda: list(processes(service.path).values()).count(("watch", str(last))) == 1
+              and len(processes(service.path)) == 2)
+
+/tests/test_outputs.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+check = <function test_atomic_activation_during_overlapping_requests.<locals>.<lambda> at 0x7cd6d3889a60>
+timeout = 4
+
+    def until(check, timeout=4):
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            value = check()
+            if value:
+                return value
+            time.sleep(0.01)
+>       raise AssertionError(f"timed out waiting for {check.__name__}")
+E       AssertionError: timed out waiting for <lambda>
+
+/tests/test_outputs.py:23: AssertionError
+________________ test_killed_worker_reaps_orphans_and_recovers _________________
+
+service = <test_outputs.Session object at 0x7cd6d3a26c10>
+
+    def test_killed_worker_reaps_orphans_and_recovers(service):
+        a, blocked, c = service.themes
+        service.activate(a)
+        (blocked / "palette").unlink()
+        os.mkfifo(blocked / "palette")
+        service.send(blocked)
+        old_watch = until(lambda: next((p for p, v in processes(service.path).items()
+                                        if v == ("watch", str(blocked)) and
+                                        any("inotify" in t for t in fd_targets(p))), None))
+        victim = next(p for p, v in processes(service.path).items() if v == ("worker", str(blocked)))
+        os.kill(victim, signal.SIGKILL)
+>       until(lambda: not Path(f"/proc/{old_watch}").exists())
+
+/tests/test_outputs.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+check = <function test_killed_worker_reaps_orphans_and_recovers.<locals>.<lambda> at 0x7cd6d3889c70>
+timeout = 4
+
+    def until(check, timeout=4):
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            value = check()
+            if value:
+                return value
+            time.sleep(0.01)
+>       raise AssertionError(f"timed out waiting for {check.__name__}")
+E       AssertionError: timed out waiting for <lambda>
+
+/tests/test_outputs.py:23: AssertionError
+_________________ test_shutdown_preserves_independent_watcher __________________
+
+service = <test_outputs.Session object at 0x7cd6d3a12fd0>
+
+    def test_shutdown_preserves_independent_watcher(service):
+        a, _, _ = service.themes
+        unrelated = service.path / "another-application"
+        unrelated.mkdir()
+        with subprocess.Popen(["/usr/sbin/inotifywait", "-m", "-e", "close_write", "--format", "%f", unrelated],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as observer:
+            try:
+                assert "Setting up watches" in observer.stderr.readline()
+                assert "Watches established" in observer.stderr.readline()
+                service.activate(a)
+                service.process.stdin.close()
+                assert service.process.wait(timeout=4) == 0
+                assert not (service.state / "active").exists()
+>               assert list(processes(service.path)) == [observer.pid]
+E               assert [161, 164] == [161]
+E                 
+E                 Left contains one more item: 164
+E                 Use -v to get more diff
+
+/tests/test_outputs.py:199: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_repeated_reload_keeps_kernel_and_pipe_counts_bounded
+FAILED ../tests/test_outputs.py::test_atomic_activation_during_overlapping_requests
+FAILED ../tests/test_outputs.py::test_killed_worker_reaps_orphans_and_recovers
+FAILED ../tests/test_outputs.py::test_shutdown_preserves_independent_watcher
+4 failed in 8.40s
+System tree integrity passed
+test_exit=1 reward=0

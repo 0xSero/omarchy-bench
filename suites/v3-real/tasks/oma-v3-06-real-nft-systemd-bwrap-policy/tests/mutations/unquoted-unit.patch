@@ -1,0 +1,11 @@
+--- a/sandboxctl
++++ b/sandboxctl
+@@ -107,7 +107,7 @@
+         wrapper.chmod(0o755)
+         executable = str(out / "run-plugin").replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+         (stage / "plugin.service").write_text("[Unit]\nDescription=Offline plugin " + args.plugin +
+-            '\n[Service]\nType=exec\nNoNewPrivileges=yes\nExecStart=":' + executable + '"\n')
++            '\n[Service]\nType=exec\nNoNewPrivileges=yes\nExecStart=:' + executable + '\n')
+         (stage / "policy.nft").write_text(rules(args.plugin, ports))
+         stage.rename(out)
+ 

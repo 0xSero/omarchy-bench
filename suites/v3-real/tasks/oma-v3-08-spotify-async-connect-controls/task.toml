@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-v3-08-spotify-async-connect-controls"
+description = "Repair Spotify Connect playback feedback"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "desktop-plugin", "omarchy-spotify"]
+
+[metadata]
+category = "desktop-plugin"
+difficulty = "hard"
+source_ref = "https://github.com/stappmus/Omarchy-Spotify"
+
+[verifier]
+timeout_sec = 600.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""One-shot and streaming shell adapter."""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+import protocol
+from store import Store
+from service import handle
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path,
+                        default=Path(os.environ.get("PLUGIN_STATE",
+                                    Path.home()/".local/state/market-plugin")))
+    parser.add_argument("request", nargs="?",
+                        help="JSON object. Omit to read one per line from stdin.")
+    args = parser.parse_args()
+    store = Store(args.root)
+    def dispatch(request):
+        if request["op"] == "ping":
+            return {"protocol": 1}
+        return handle(store, request)
+    stream = [args.request] if args.request is not None else sys.stdin
+    return protocol.serve(stream, sys.stdout, dispatch)
+
+if __name__ == "__main__":
+    sys.exit(main())

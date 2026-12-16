@@ -1,0 +1,230 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tests
+collected 8 items
+
+../../tests/test_outputs.py .F.F.FF.                                     [100%]
+
+=================================== FAILURES ===================================
+________________________ test_timeline_and_remediation _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_timeline_and_remediation0')
+
+    def test_timeline_and_remediation(tmp_path):
+        for salt, boot in [("t3", "B11"), ("r12", "B77")]:
+            root = tmp_path / salt
+            paths, events, secret = incident(root, salt, boot)
+    
+            def snapshot():
+                return {
+                    str(p.relative_to(root / "home")): p.read_bytes()
+                    for p in (root / "home").rglob("*")
+                    if p.is_file()
+                }
+    
+            before = snapshot()
+            q = {"case": str(root)}
+            expr = [
+                {k: e[k] for k in ("seq", "event", "at", "subject")} | {"cause": c}
+                for e, c in zip(events, [None, 1, 2, 2, 2])
+            ]
+            expected = dict(timeline=expr, removed=sorted(paths[::2]), edited=[".bashrc"])
+>           assert call(tmp_path, q | {"op": "report"}) == expected
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = PosixPath('/tmp/pytest-of-root/pytest-0/test_timeline_and_remediation0')
+request = {'case': '/tmp/pytest-of-root/pytest-0/test_timeline_and_remediation0/t3', 'op': 'report'}
+env = None, ok = True
+
+    def call(state, request, *, env=None, ok=True):
+        run = subprocess.run(
+            [sys.executable, APP / "app.py", "--state", state],
+            input=json.dumps(request),
+            text=True,
+            capture_output=True,
+            timeout=8,
+            env=os.environ | (env or {}),
+        )
+        reply = json.loads(run.stdout)
+>       assert (run.returncode, reply["ok"]) == ((0, True) if ok else (2, False)), (
+            reply,
+            run.stderr,
+        )
+E       AssertionError: ({'error': 'ValueError', 'ok': False}, '')
+E       assert (2, False) == (0, True)
+E         
+E         At index 0 diff: 2 != 0
+E         Use -v to get more diff
+
+/tests/test_outputs.py:41: AssertionError
+_____________________________ test_bundled_capture _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_bundled_capture0')
+
+    def test_bundled_capture(tmp_path):
+        import shutil
+    
+        root = tmp_path / "capture"
+        shutil.copytree(Path(__file__).parent / "fixtures" / "capture", root)
+        q = {"case": str(root), "op": "report"}
+>       reply = call(tmp_path, q)
+                ^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = PosixPath('/tmp/pytest-of-root/pytest-0/test_bundled_capture0')
+request = {'case': '/tmp/pytest-of-root/pytest-0/test_bundled_capture0/capture', 'op': 'report'}
+env = None, ok = True
+
+    def call(state, request, *, env=None, ok=True):
+        run = subprocess.run(
+            [sys.executable, APP / "app.py", "--state", state],
+            input=json.dumps(request),
+            text=True,
+            capture_output=True,
+            timeout=8,
+            env=os.environ | (env or {}),
+        )
+        reply = json.loads(run.stdout)
+>       assert (run.returncode, reply["ok"]) == ((0, True) if ok else (2, False)), (
+            reply,
+            run.stderr,
+        )
+E       AssertionError: ({'error': 'ValueError', 'ok': False}, '')
+E       assert (2, False) == (0, True)
+E         
+E         At index 0 diff: 2 != 0
+E         Use -v to get more diff
+
+/tests/test_outputs.py:41: AssertionError
+_______________ test_interleaved_evidence_with_unrelated_actors ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_interleaved_evidence_with0')
+
+    def test_interleaved_evidence_with_unrelated_actors(tmp_path):
+        import hashlib
+    
+        root = tmp_path / "case"
+        paths, journal, token = incident(root, "work", "boot")
+        install, spawn, timer, shell, extension = journal
+        unrelated = dict(spawn, event="spawn", pid=71, subject="/usr/bin/bar")
+        harmless = dict(shell, event="timer", pid=55, subject="systemd/user/user.timer")
+        stream = [
+            unrelated,
+            install,
+            dict(shell, event="audit"),
+            spawn,
+            extension,
+            harmless,
+            shell,
+            timer,
+        ]
+        prev = "0" * 64
+        for i, rec in enumerate(stream):
+            rec.update(seq=201 + i, at=9000 + i, prev=prev)
+            rec.pop("hash", None)
+            prev = hashlib.sha256(
+                json.dumps(rec, sort_keys=True, separators=(",", ":")).encode()
+            ).hexdigest()
+            rec["hash"] = prev
+        (root / "journal.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in reversed(stream))
+        )
+        (root / "capture.json").write_text(json.dumps(dict(boot="boot", head=prev)))
+>       got = call(tmp_path, {"case": str(root), "op": "remediate"})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = PosixPath('/tmp/pytest-of-root/pytest-0/test_interleaved_evidence_with0')
+request = {'case': '/tmp/pytest-of-root/pytest-0/test_interleaved_evidence_with0/case', 'op': 'remediate'}
+env = None, ok = True
+
+    def call(state, request, *, env=None, ok=True):
+        run = subprocess.run(
+            [sys.executable, APP / "app.py", "--state", state],
+            input=json.dumps(request),
+            text=True,
+            capture_output=True,
+            timeout=8,
+            env=os.environ | (env or {}),
+        )
+        reply = json.loads(run.stdout)
+>       assert (run.returncode, reply["ok"]) == ((0, True) if ok else (2, False)), (
+            reply,
+            run.stderr,
+        )
+E       AssertionError: ({'error': 'ValueError', 'ok': False}, '')
+E       assert (2, False) == (0, True)
+E         
+E         At index 0 diff: 2 != 0
+E         Use -v to get more diff
+
+/tests/test_outputs.py:41: AssertionError
+_____________________ test_shuffled_capture_and_redaction ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_shuffled_capture_and_reda0')
+
+    def test_shuffled_capture_and_redaction(tmp_path):
+        rng = random.Random(641)
+        root = tmp_path / "capture"
+        paths, journal, secret = incident(root, "seed", "boot")
+        q = dict(op="report", case=str(root))
+>       first = call(tmp_path, q)
+                ^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = PosixPath('/tmp/pytest-of-root/pytest-0/test_shuffled_capture_and_reda0')
+request = {'op': 'report', 'case': '/tmp/pytest-of-root/pytest-0/test_shuffled_capture_and_reda0/capture'}
+env = None, ok = True
+
+    def call(state, request, *, env=None, ok=True):
+        run = subprocess.run(
+            [sys.executable, APP / "app.py", "--state", state],
+            input=json.dumps(request),
+            text=True,
+            capture_output=True,
+            timeout=8,
+            env=os.environ | (env or {}),
+        )
+        reply = json.loads(run.stdout)
+>       assert (run.returncode, reply["ok"]) == ((0, True) if ok else (2, False)), (
+            reply,
+            run.stderr,
+        )
+E       AssertionError: ({'error': 'ValueError', 'ok': False}, '')
+E       assert (2, False) == (0, True)
+E         
+E         At index 0 diff: 2 != 0
+E         Use -v to get more diff
+
+/tests/test_outputs.py:41: AssertionError
+=============================== warnings summary ===============================
+../../usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:487
+  /usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-box6m0yi'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+../../usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:439
+  /usr/lib/python3.14/site-packages/_pytest/cacheprovider.py:439: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/pytest-cache-files-e7algt7h'
+    config.cache.set("cache/lastfailed", current_lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../../tests/test_outputs.py::test_packaged_omarchy_integrity
+PASSED ../../tests/test_outputs.py::test_refuse_partial_cleanup
+PASSED ../../tests/test_outputs.py::test_ambiguous_evidence_is_transactional
+PASSED ../../tests/test_outputs.py::test_packaged_omarchy_integrity_after_requests
+FAILED ../../tests/test_outputs.py::test_timeline_and_remediation - Assertion...
+FAILED ../../tests/test_outputs.py::test_bundled_capture - AssertionError: ({...
+FAILED ../../tests/test_outputs.py::test_interleaved_evidence_with_unrelated_actors
+FAILED ../../tests/test_outputs.py::test_shuffled_capture_and_redaction - Ass...
+=================== 4 failed, 4 passed, 2 warnings in 1.14s ====================
+REWARD=0

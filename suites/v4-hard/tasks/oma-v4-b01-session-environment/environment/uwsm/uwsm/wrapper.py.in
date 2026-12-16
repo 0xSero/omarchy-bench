@@ -1,0 +1,7 @@
+#!@PYTHON_BIN@
+
+import sys
+
+if __name__ == '__main__':@WRAPPER_INSERT_LINE@
+    from uwsm.main import main
+    main()

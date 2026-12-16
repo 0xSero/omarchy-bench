@@ -1,0 +1,6 @@
+#!/bin/bash
+case $1 in
+  -e) echo /org/freedesktop/UPower/devices/battery_BAT0 ;;
+  -i) cat /tests/fixtures/upower.txt ;;
+  *) exit 1 ;;
+esac

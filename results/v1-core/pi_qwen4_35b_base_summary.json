@@ -1,0 +1,52 @@
+{
+  "label": "pi_qwen4_35b_base",
+  "agent": "pi",
+  "model": "qwen4-35b-a3b-base",
+  "completed": 80,
+  "passed": 73,
+  "pass_rate": 0.9125,
+  "audit_summary": {
+    "clean_runs": 80,
+    "total_web_search_calls": 0,
+    "total_non_sbx_cmds": 0
+  },
+  "by_category": {
+    "core-desktop": {
+      "passed": 23,
+      "total": 27,
+      "rate": 0.8519
+    },
+    "plugins-ai-apps": {
+      "passed": 24,
+      "total": 26,
+      "rate": 0.9231
+    },
+    "security-sysops": {
+      "passed": 26,
+      "total": 27,
+      "rate": 0.963
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 7,
+      "total": 9,
+      "rate": 0.7778
+    },
+    "hard": {
+      "passed": 21,
+      "total": 23,
+      "rate": 0.913
+    },
+    "medium": {
+      "passed": 45,
+      "total": 48,
+      "rate": 0.9375
+    }
+  },
+  "statuses": {
+    "ok": 76,
+    "timeout": 4
+  },
+  "updated_at": "2026-12-09T17:20:26-0500"
+}

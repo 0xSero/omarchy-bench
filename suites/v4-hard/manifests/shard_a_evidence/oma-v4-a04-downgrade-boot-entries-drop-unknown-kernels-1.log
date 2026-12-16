@@ -1,0 +1,11 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - without --initramfs every installed kernel builds its initramfs
+ok - --initramfs stores the given initramfs for that kernel only
+ok - --initramfs works with a kernel list
+ok - a missing pre-built initramfs falls back to mkinitcpio
+ok - a pre-built initramfs for a kernel that isn't installed is ignored
+ok - --initramfs needs PKGBASE=FILE
+ok - the pacman rebuild imports only the installed kernel after a downgrade
+ok - omarchy-boot-switch install passes --initramfs to the rebuild
+not ok - incomplete database discarded kernel 6.12.9
+TEST_EXIT=1 REWARD=0

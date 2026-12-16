@@ -1,0 +1,8 @@
+{
+  "provider": "local",
+  "account": "tray",
+  "key": "TEST_ONLY_EXAMPLE",
+  "now": 12,
+  "ttl": 30,
+  "reading": 7
+}

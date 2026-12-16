@@ -1,0 +1,9 @@
+# The static baseline disagrees with plugin review
+
+Two reviewers scanning the same plugin corpus got different results. Scan every immediate child with a manifest.json under request.root (default: bundled corpus). Return SARIF 2.1.0, with one result per distinct (percent-encoded corpus-relative file URI, line, ruleId), sorted by this tuple. Each result includes locations[0].physicalLocation with artifactLocation.uri and region.startLine. Report entry-boundary at manifest.json line 1 for any missing, absolute, parent-traversing or symlinked entry point. Ignore undeclared documents.
+
+Hook files contain inert Python-expression syntax. Inspect executable declarations statically, including nested calls and literal string concatenation. The rule vocabulary is dynamic-shell (sh/bash -c), network-shell (a pipe from curl/wget into sh/bash), privileged-helper (sudo/pkexec), floating-image (container reference without a lowercase SHA256 digest), embedded-token (a nonempty literal setting for access_token or api_key). Use executable basenames. Literal display strings, comments and variable token references are informational. Never import or execute a plugin.
+
+An entryPoints element may reference {"group":name}; its expansion is the corresponding array in manifest.groups, recursively. Shared acyclic groups are valid. A cycle, unknown group or malformed reference produces one entry-boundary finding on that manifest and skips its hooks without interrupting sibling scans.
+
+The service lives in `/home/omarchy/workbench`. Run `python app.py --state DIR` with a JSON object on stdin. Success returns `{"ok":true,"result":...}` (exit 0), rejected input returns `{"ok":false,"error":"..."}` (exit 2). The same contract applies to each line with `--stream`. Keep the packaged Omarchy installation intact.

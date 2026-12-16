@@ -1,0 +1,135 @@
+host=eval-host case=baseline repetition=1 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_application_launch[echo "orchid\\sclub" "" end-tail0] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_application_launch_echo__0')
+cmd = 'echo "orchid\\sclub" "" end', tail = ['orchid club', '', 'end']
+
+    @pytest.mark.parametrize(
+        ("cmd", "tail"),
+        [
+            (r'echo "orchid\sclub" "" end', ["orchid club", "", "end"]),
+            (r'echo "col\tone" "line\ntwo"', ["col\tone", "line\ntwo"]),
+            (r'echo "a\\$b" "two words" %c', ["a$b", "two words", "Paper Plane"]),
+        ],
+    )
+    def test_application_launch(tmp_path, cmd, tail):
+        meta, argv = arguments(launch(tmp_path, [desktop(tmp_path, cmd)]))
+>       assert argv == ["echo", *tail]
+E       AssertionError: assert ['echo', 'orc...b', '', 'end'] == ['echo', 'orc...b', '', 'end']
+E         
+E         At index 1 diff: 'orchid\\sclub' != 'orchid club'
+E         Use -v to get more diff
+
+/tests/behavior.py:72: AssertionError
+_________ test_application_launch[echo "col\\tone" "line\\ntwo"-tail1] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_application_launch_echo__1')
+cmd = 'echo "col\\tone" "line\\ntwo"', tail = ['col\tone', 'line\ntwo']
+
+    @pytest.mark.parametrize(
+        ("cmd", "tail"),
+        [
+            (r'echo "orchid\sclub" "" end', ["orchid club", "", "end"]),
+            (r'echo "col\tone" "line\ntwo"', ["col\tone", "line\ntwo"]),
+            (r'echo "a\\$b" "two words" %c', ["a$b", "two words", "Paper Plane"]),
+        ],
+    )
+    def test_application_launch(tmp_path, cmd, tail):
+        meta, argv = arguments(launch(tmp_path, [desktop(tmp_path, cmd)]))
+>       assert argv == ["echo", *tail]
+E       AssertionError: assert ['echo', 'col... 'line\\ntwo'] == ['echo', 'col..., 'line\ntwo']
+E         
+E         At index 1 diff: 'col\\tone' != 'col\tone'
+E         Use -v to get more diff
+
+/tests/behavior.py:72: AssertionError
+_________ test_application_launch[echo "a\\\\$b" "two words" %c-tail2] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_application_launch_echo__2')
+cmd = 'echo "a\\\\$b" "two words" %c'
+tail = ['a$b', 'two words', 'Paper Plane']
+
+    @pytest.mark.parametrize(
+        ("cmd", "tail"),
+        [
+            (r'echo "orchid\sclub" "" end', ["orchid club", "", "end"]),
+            (r'echo "col\tone" "line\ntwo"', ["col\tone", "line\ntwo"]),
+            (r'echo "a\\$b" "two words" %c', ["a$b", "two words", "Paper Plane"]),
+        ],
+    )
+    def test_application_launch(tmp_path, cmd, tail):
+        meta, argv = arguments(launch(tmp_path, [desktop(tmp_path, cmd)]))
+>       assert argv == ["echo", *tail]
+E       AssertionError: assert ['echo', 'a\\...aper\\sPlane'] == ['echo', 'a$b...'Paper Plane']
+E         
+E         At index 1 diff: 'a\\$b' != 'a$b'
+E         Use -v to get more diff
+
+/tests/behavior.py:72: AssertionError
+______________________________ test_named_action _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_named_action0')
+
+    def test_named_action(tmp_path):
+        path = desktop(tmp_path, "echo main", r'echo "field\svalue" ""')
+        _, argv = arguments(launch(tmp_path, [path + ":Edit"]))
+>       assert argv == ["echo", "field value", ""]
+E       AssertionError: assert ['echo', 'field\\svalue', ''] == ['echo', 'field value', '']
+E         
+E         At index 1 diff: 'field\\svalue' != 'field value'
+E         Use -v to get more diff
+
+/tests/behavior.py:79: AssertionError
+_______________________ test_invalid_spelling[echo a;b] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo_a_b0')
+cmd = 'echo a;b'
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.J8RA2mswoU/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...-description=Paper\\\\sPlane - Art\\\\sTool", "--quiet", "--collect", "--same-dir", "--", "echo", "a;b"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+_________________ test_invalid_spelling[echo 'shell argument'] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo__sh0')
+cmd = "echo 'shell argument'"
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.J8RA2mswoU/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...n=Paper\\\\sPlane - Art\\\\sTool", "--quiet", "--collect", "--same-dir", "--", "echo", "shell argument"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+_____________________ test_invalid_spelling[echo "cost$"] ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_spelling_echo__co0')
+cmd = 'echo "cost$"'
+
+    @pytest.mark.parametrize("cmd", ["echo a;b", "echo 'shell argument'", 'echo "cost$"'])
+    def test_invalid_spelling(tmp_path, cmd):
+        result = launch(tmp_path, [desktop(tmp_path, cmd)])
+>       assert result.returncode != 0 and not result.stdout.lstrip().startswith("[")
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=[PosixPath('/tmp/tmp.J8RA2mswoU/install/bin/uwsm'), 'app', '/tmp/pytest-of-omarchy/pytest-0/test...escription=Paper\\\\sPlane - Art\\\\sTool", "--quiet", "--collect", "--same-dir", "--", "echo", "cost$"]\n', stderr='').returncode
+
+/tests/behavior.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_application_launch[echo "orchid\\sclub" "" end-tail0]
+FAILED ../../tests/behavior.py::test_application_launch[echo "col\\tone" "line\\ntwo"-tail1]
+FAILED ../../tests/behavior.py::test_application_launch[echo "a\\\\$b" "two words" %c-tail2]
+FAILED ../../tests/behavior.py::test_named_action - AssertionError: assert ['...
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo a;b] - assert (0 !...
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo 'shell argument']
+FAILED ../../tests/behavior.py::test_invalid_spelling[echo "cost$"] - assert ...
+7 failed in 0.75s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409

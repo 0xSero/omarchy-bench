@@ -1,0 +1,8 @@
+#!/bin/bash
+printf 'omarchy-boot-rebuild %s\n' "$*" >>"${CALL_LOG:?}"
+root="${OMARCHY_SECURE_BOOT_TEST_ROOT:?}"
+kver="${FAKE_KERNEL_VER-7.3.6-32}-omarchy"
+if [[ -s "$root/usr/lib/modules/$kver/vmlinuz.efi.signed" ]]; then
+  mkdir -p "$root/var/lib/omarchy/boot/current/linux-omarchy"
+  cp "$root/usr/lib/modules/$kver/vmlinuz.efi.signed" "$root/var/lib/omarchy/boot/current/linux-omarchy/vmlinuz.efi.signed"
+fi

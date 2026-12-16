@@ -1,0 +1,92 @@
+...FF....F.                                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_firewall[overlays1-ports1] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays1_ports10/store')
+overlays = ('restrict', 'unrelated'), ports = [8123]
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+        assert proc.returncode == 0, proc.stdout
+        # The container owns a private offline network namespace. Inspect the
+        # kernel's normalized rules after import; always remove this trial's table.
+        assert run([NFT, "-f", rulefile]).returncode == 0
+        try:
+            proc = run([NFT, "-nnj", "list", "table", "inet", "oma_clock"])
+            assert proc.returncode == 0, proc.stdout
+            entries = json.loads(proc.stdout)["nftables"]
+            sets = [e["set"] for e in entries if "set" in e]
+            assert len(sets) == 1 and sets[0]["type"] == "inet_service"
+>           assert sorted(sets[0].get("elem", [])) == ports
+E           assert [] == [8123]
+E             
+E             Right contains one more item: 8123
+E             Use -v to get more diff
+
+/tests/test_policy.py:69: AssertionError
+_______________________ test_firewall[overlays2-ports2] ________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_firewall_overlays2_ports20/store')
+overlays = ('unrelated', 'restrict'), ports = [8123]
+
+    @pytest.mark.parametrize("overlays,ports", [
+        ((), [8123, 10921]), (("restrict", "unrelated"), [8123]),
+        (("unrelated", "restrict"), [8123]), (("empty",), [])])
+    def test_firewall(store, overlays, ports):
+        bundle = compile_bundle(store, overlays)
+        rulefile = bundle / "policy.nft"
+        proc = run([NFT, "-c", "-f", rulefile])
+        assert proc.returncode == 0, proc.stdout
+        # The container owns a private offline network namespace. Inspect the
+        # kernel's normalized rules after import; always remove this trial's table.
+        assert run([NFT, "-f", rulefile]).returncode == 0
+        try:
+            proc = run([NFT, "-nnj", "list", "table", "inet", "oma_clock"])
+            assert proc.returncode == 0, proc.stdout
+            entries = json.loads(proc.stdout)["nftables"]
+            sets = [e["set"] for e in entries if "set" in e]
+            assert len(sets) == 1 and sets[0]["type"] == "inet_service"
+>           assert sorted(sets[0].get("elem", [])) == ports
+E           assert [] == [8123]
+E             
+E             Right contains one more item: 8123
+E             Use -v to get more diff
+
+/tests/test_policy.py:69: AssertionError
+___________________________ test_restricted_payload ____________________________
+
+store = PosixPath('/tmp/pytest-of-root/pytest-0/test_restricted_payload0/store')
+
+    def test_restricted_payload(store):
+        out = compile_bundle(store)
+        (store / "clock/themes/dark.txt").write_text("replaced\n")
+        payload = out / "payload"
+        files = sorted(str(f.relative_to(payload)) for f in payload.rglob("*") if f.is_file())
+>       assert files == ["main.sh", "themes/dark.txt"]
+E       AssertionError: assert ['main.sh'] == ['main.sh', 'themes/dark.txt']
+E         
+E         Right contains one more item: 'themes/dark.txt'
+E         Use -v to get more diff
+
+/tests/test_policy.py:104: AssertionError
+==================================== PASSES ====================================
+________________________________ test_user_unit ________________________________
+----------------------------- Captured stdout call -----------------------------
+systemd-analyze --user verify, parsed command: "/tmp/pytest-of-root/pytest-0/test_user_unit0/session %i bundle/run-plugin"
+_______________________ test_firewall[overlays0-ports0] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop [8123, 10921]
+_______________________ test_firewall[overlays3-ports3] ________________________
+----------------------------- Captured stdout call -----------------------------
+nft -c -f and kernel ruleset inspection passed: output drop []
+__________________________ test_bubblewrap_execution ___________________________
+----------------------------- Captured stdout call -----------------------------
+real bwrap: bwrap: Creating new namespace failed: Operation not permitted
+unprivileged chroot payload, loader, scratch, environment and read-only checks passed
+3 failed, 8 passed in 1.12s
+verifier_rc=1 reward=0

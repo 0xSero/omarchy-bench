@@ -1,0 +1,52 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  25.03MB
+Step 1/14 : FROM node@sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0 AS node_runtime
+ ---> 14078204b6bb
+Step 2/14 : FROM omarchy-sandbox:4.6
+ ---> 984411c53422
+Step 3/14 : USER root
+ ---> Using cache
+ ---> e878484ce7b4
+Step 4/14 : WORKDIR /home/omarchy/checkout
+ ---> Using cache
+ ---> 9a08399eb1cc
+Step 5/14 : RUN chown omarchy:omarchy . && rm -rf /usr/share/omarchy && ln -s /home/omarchy/checkout /usr/share/omarchy
+ ---> Using cache
+ ---> e2d37c8f09ef
+Step 6/14 : COPY checkout.tar.gz /tmp/checkout.tar.gz
+ ---> d4cfc9363b67
+Step 7/14 : USER omarchy
+ ---> Running in 930bd58a4023
+ ---> Removed intermediate container 930bd58a4023
+ ---> 000dc9965dc7
+Step 8/14 : RUN tar --no-same-owner -xzf /tmp/checkout.tar.gz
+ ---> Running in 88d443897b06
+ ---> Removed intermediate container 88d443897b06
+ ---> 2f53cc7b9d93
+Step 9/14 : USER root
+ ---> Running in 4e4b319fbd5e
+ ---> Removed intermediate container 4e4b319fbd5e
+ ---> aa04cf5b1ec0
+Step 10/14 : RUN rm /tmp/checkout.tar.gz
+ ---> Running in 89c081c3abc3
+ ---> Removed intermediate container 89c081c3abc3
+ ---> 75641faa2d1e
+Step 11/14 : ENV HOME=/home/omarchy OMARCHY_PATH=/home/omarchy/checkout
+ ---> Running in b97ebf8a8595
+ ---> Removed intermediate container b97ebf8a8595
+ ---> 2a5bf5c501bf
+Step 12/14 : COPY --from=node_runtime /usr/local/bin/node /usr/local/bin/node
+ ---> 172e8a9088fc
+Step 13/14 : ENTRYPOINT []
+ ---> Running in adda2a7ebfdc
+ ---> Removed intermediate container adda2a7ebfdc
+ ---> 045e61b74c9e
+Step 14/14 : CMD ["/bin/bash"]
+ ---> Running in 5f2640e41ea0
+ ---> Removed intermediate container 5f2640e41ea0
+ ---> 0658cf6ea12b
+Successfully built 0658cf6ea12b
+Successfully tagged oma-v4-a06-weather-units:verify

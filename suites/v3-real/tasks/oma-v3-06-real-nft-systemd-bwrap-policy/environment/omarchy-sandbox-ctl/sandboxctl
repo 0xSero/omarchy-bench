@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Build a location-specific bundle for one plugin in an offline session."""
+import argparse
+import contextlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import tempfile
+
+
+def document(path):
+    value = json.loads(path.read_text())
+    if not isinstance(value, dict) or set(value) != {"plugins"} or not isinstance(value["plugins"], dict):
+        raise ValueError("expected a plugin catalogue")
+    return value["plugins"]
+
+
+def capabilities(record):
+    if not isinstance(record, dict) or set(record) != {"assets", "loopback_tcp"}:
+        raise ValueError("expected assets and loopback_tcp")
+    files, ports = record["assets"], record["loopback_tcp"]
+    if not isinstance(files, list) or not isinstance(ports, list):
+        raise ValueError("capabilities must be lists")
+    for item in files:
+        if not isinstance(item, str) or any(
+            not re.fullmatch(r"[a-zA-Z0-9 _.-]+", part) or part in {".", ".."}
+            for part in item.split("/")
+        ):
+            raise ValueError("invalid asset path")
+    if any(type(p) != int or not 1 <= p <= 65535 for p in ports):
+        raise ValueError("invalid port")
+    return set(files), set(ports)
+
+
+def snapshot(root_fd, relative, dest):
+    # Hold directory handles while walking the operator's asset store. Publish
+    # bytes in the bundle so later changes to the store cannot redirect a mount.
+    with contextlib.ExitStack() as stack:
+        parent = root_fd
+        parts = relative.split("/")
+        for part in parts[:-1]:
+            parent = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            stack.callback(os.close, parent)
+        fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+        with os.fdopen(fd, "rb") as src:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise ValueError("expected a regular asset")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with dest.open("xb") as target:
+                shutil.copyfileobj(src, target)
+            dest.chmod(0o444)
+
+
+def rules(plugin, ports):
+    elements = ("elements = { " + ", ".join(map(str, sorted(ports))) + " };") if ports else ""
+    return f"""table inet oma_{plugin} {{
+    set allowed_ports {{ type ipv4_addr; {elements} }}
+    chain output {{
+        type filter hook output priority filter; policy drop;
+        oifname "lo" tcp dport @allowed_ports accept
+    }}
+}}
+"""
+
+
+def build(args):
+    if not re.fullmatch(r"[a-z][a-z0-9_]{0,40}", args.plugin):
+        raise ValueError("invalid plugin name")
+    files, ports = capabilities(document(args.manifest)[args.plugin])
+    for overlay in args.overlays:
+        records = document(overlay)
+        if args.plugin not in records:
+            files.clear()
+            ports.clear()
+        if args.plugin in records:
+            allowed_files, allowed_ports = capabilities(records[args.plugin])
+            files &= allowed_files
+            ports &= allowed_ports
+
+    out = args.output.absolute()
+    if out.exists() or out.is_symlink() or out.parent.resolve(strict=True) != out.parent:
+        raise ValueError("output must be new and have a canonical parent")
+    if any(ord(c) < 32 or ord(c) == 127 for c in str(out)):
+        raise ValueError("invalid output path")
+    if args.catalog.absolute() != args.catalog.resolve(strict=True):
+        raise ValueError("asset catalogue must be a canonical directory")
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage = Path(tmp) / "bundle"
+        stage.mkdir()
+        catalog_fd = os.open(args.catalog, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            for name in sorted(files | {"main.sh"}):
+                snapshot(catalog_fd, args.plugin + "/" + name, stage / "payload" / name)
+        finally:
+            os.close(catalog_fd)
+        argv = ["/usr/sbin/bwrap", "--unshare-net", "--unshare-ipc", "--unshare-pid", "--unshare-uts",
+                "--die-with-parent", "--new-session", "--clearenv", "--setenv", "PATH", "/usr/bin",
+                "--setenv", "HOME", "/tmp", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
+                "--symlink", "usr/lib32", "/lib64", "--symlink", "usr/bin", "/bin", "--tmpfs", "/tmp",
+                "--ro-bind", str(out / "payload"), "/plugin", "--chdir", "/plugin",
+                "--", "/usr/bin/bash", "/plugin/main.sh"]
+        (stage / "argv.json").write_text(json.dumps(argv) + "\n")
+        wrapper = stage / "run-plugin"
+        wrapper.write_text("#!/usr/bin/python3 -I\nimport json, os\nfrom pathlib import Path\n"
+                           "args = json.loads(Path(__file__).with_name('argv.json').read_text())\n"
+                           "os.execv(args[0], args)\n")
+        wrapper.chmod(0o755)
+        executable = str(out / "run-plugin").replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+        (stage / "plugin.service").write_text("[Unit]\nDescription=Offline plugin " + args.plugin +
+            '\n[Service]\nType=exec\nNoNewPrivileges=yes\nExecStart=:' + executable + '\n')
+        (stage / "policy.nft").write_text(rules(args.plugin, ports))
+        stage.rename(out)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("manifest", type=Path)
+    cli.add_argument("plugin")
+    cli.add_argument("catalog", type=Path)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("overlays", type=Path, nargs="*")
+    try:
+        build(cli.parse_args())
+    except (OSError, KeyError, ValueError, TypeError) as error:
+        cli.exit(1, str(error) + "\n")

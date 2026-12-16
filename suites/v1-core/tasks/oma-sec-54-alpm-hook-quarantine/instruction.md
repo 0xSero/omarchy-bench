@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+An operator found a local override in staged `etc/pacman.d/hooks/80-desk-cache.hook`. Preserve its exact original bytes as a regular mode-0600 file at `evidence/80-desk-cache.hook.original`. Disable that hook, including its lower-priority vendor counterpart, by placing an absolute /dev/null symlink at the original administrator path. Preserve the staged vendor hook and the unrelated kernel hook. Return `decision.json` containing {"hook":"80-desk-cache.hook","effective":"masked","evidence_sha256":"…"} using the quarantined bytes. Do not run pacman transactions or invoke any hook.

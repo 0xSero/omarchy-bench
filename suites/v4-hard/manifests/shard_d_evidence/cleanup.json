@@ -1,0 +1,34 @@
+{
+  "containers": [],
+  "images": [],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "image_removals": {
+    "oma-v4-d01-portrait-preview": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d01-portrait-preview:latest\nDeleted: sha256:e78aaf1d8d0b6a9f5af17bcb2f6a4bd3a85d16f17462f25485b682d1ef82d235\n"
+    },
+    "oma-v4-d02-terminal-badge-ownership": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d02-terminal-badge-ownership:latest\nDeleted: sha256:1458f16e9b8346240ac63421f8f782ee287c8fdc40d93dab3d394711af13eab0\n"
+    },
+    "oma-v4-d03-trackpad-identity": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d03-trackpad-identity:latest\nDeleted: sha256:0f6dcd703f4adad12b9f30b23125a2c5d2b4bb6b6344478e134565275e04bb79\n"
+    },
+    "oma-v4-d04-desktop-history-privacy": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d04-desktop-history-privacy:latest\nDeleted: sha256:8392b4d44d59b1993ee90a7c956a2ec08c38fac6ed137aaebba6b830ecbcd66c\n"
+    },
+    "oma-v4-d05-display-preview-handoff": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d05-display-preview-handoff:latest\nDeleted: sha256:44a9acff2c14b6e3da76571b5a257dad3fb0e468837595937ef754f172fdc01d\n"
+    },
+    "oma-v4-d06-dictation-breaks": {
+      "exit": 0,
+      "output": "Untagged: oma-v4-d06-dictation-breaks:latest\nDeleted: sha256:94fdee77d3fcd7d50ea9a0e3e016b9f3a627bc6e943ef01849acaf903a9e7aab\n"
+    }
+  }
+}

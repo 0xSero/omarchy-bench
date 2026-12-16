@@ -1,0 +1,43 @@
+{
+  "label": "hard_inkling2_mini_r2",
+  "model": "/work/models/inkling-2-mini",
+  "adapter": "/work/checkpoints/inkling2-allday-r2/best",
+  "completed": 30,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "locked_eval_10": {
+    "passed": 0,
+    "total": 10,
+    "rate": 0.0
+  },
+  "climb": {
+    "passed": 0,
+    "total": 20,
+    "rate": 0.0
+  },
+  "by_category": {
+    "deep-systems": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "plugin-runtime": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    },
+    "security-marketplace": {
+      "passed": 0,
+      "total": 10,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 30,
+      "rate": 0.0
+    }
+  },
+  "updated_at": "2026-12-08T11:40:10+0000"
+}

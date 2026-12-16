@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(dirname -- "$0")
+state=$1
+shift
+(( $# == 1 ))
+case "$1" in
+    *[' ']* ) exit 2 ;;
+    https://?*|http://?*) ;;
+    *) exit 2 ;;
+esac
+exec python "$here/event.py" open -- "$1"

@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "oma-v3-01-real-inotify-fd-reaper",
+    "category": "real-repo",
+    "difficulty": "hard",
+    "name": "oma-v3-01-real-inotify-fd-reaper"
+  },
+  {
+    "slug": "oma-v3-02-omarchy-boot-switch-uefi",
+    "category": "real-repo",
+    "difficulty": "hard",
+    "name": "oma-v3-02-omarchy-boot-switch-uefi"
+  },
+  {
+    "slug": "oma-v3-03-omarchy-battery-sleep-pipeline",
+    "category": "real-repo",
+    "difficulty": "hard",
+    "name": "oma-v3-03-omarchy-battery-sleep-pipeline"
+  },
+  {
+    "slug": "oma-v3-04-shibumi-fullscreen-input-mask",
+    "category": "desktop-integration",
+    "difficulty": "hard",
+    "name": "oma-v3-04-shibumi-fullscreen-input-mask"
+  },
+  {
+    "slug": "oma-v3-05-omapager-dismiss-and-crashwatch",
+    "category": "desktop-integration",
+    "difficulty": "hard",
+    "name": "oma-v3-05-omapager-dismiss-and-crashwatch"
+  },
+  {
+    "slug": "oma-v3-06-real-nft-systemd-bwrap-policy",
+    "category": "desktop-integration",
+    "difficulty": "hard",
+    "name": "oma-v3-06-real-nft-systemd-bwrap-policy"
+  },
+  {
+    "slug": "oma-v3-07-local-ai-gpu-ownership",
+    "category": "desktop-plugin",
+    "difficulty": "hard",
+    "name": "oma-v3-07-local-ai-gpu-ownership"
+  },
+  {
+    "slug": "oma-v3-08-spotify-async-connect-controls",
+    "category": "desktop-plugin",
+    "difficulty": "hard",
+    "name": "oma-v3-08-spotify-async-connect-controls"
+  },
+  {
+    "slug": "oma-v3-09-time-machine-restic-failures",
+    "category": "desktop-plugin",
+    "difficulty": "hard",
+    "name": "oma-v3-09-time-machine-restic-failures"
+  }
+]

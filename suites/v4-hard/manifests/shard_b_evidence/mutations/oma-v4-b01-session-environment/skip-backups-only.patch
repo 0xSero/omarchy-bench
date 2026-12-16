@@ -1,0 +1,20 @@
+--- a/uwsm-libexec/prepare-env.sh
++++ b/uwsm-libexec/prepare-env.sh
+@@ -37,11 +37,12 @@
+ 	# applies source_file to every file in dir
+ 	if [ -d "${1}" ]; then
+ 		# process in standard order and visibility given by ls
+-		while IFS='' read -r __env_file__; do
+-			source_file "${1}/${__env_file__}"
+-		done <<- EOF
+-			$(ls "${1}")
+-		EOF
++		for __env_file__ in "${1}/"*; do
++			case "${__env_file__}" in
++			*.bak | *~ | *.disabled | *.example | *.sample | *.broken) continue ;;
++			esac
++			source_file "${__env_file__}"
++		done
+ 		unset __env_file__
+ 	fi
+ }

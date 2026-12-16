@@ -1,0 +1,21 @@
+PASS packaged Omarchy integrity
+ok - a foreign render-node allocation reserves only that Intel card
+ok - run refuses an occupied Intel card with unknown VRAM use
+ok - a whole DRI allocation reserves all Intel cards
+ok - NVIDIA device requests reserve only the requested index
+ok - run refuses a requested NVIDIA card even with low VRAM use
+ok - an all-GPU request reserves every NVIDIA card
+ok - unresolved NVIDIA UUIDs conservatively reserve NVIDIA cards
+ok - privileged containers reserve every exposed GPU
+ok - the container holding a card is named on it, without its leading slash
+ok - a container without GPUs leaves all cards free
+ok - an empty daemon leaves all cards free
+ok - a card that drives a display is offered after the one that does not
+ok - the display card is still offered when it is the only one free
+ok - without display information the cards keep their order
+ok - a daemon failure cannot turn held cards into free cards
+ok - an inspection failure cannot turn held cards into free cards
+0000:05:00.0 --query-gpu=index,name,memory.total,memory.used,temperature.gpu,uuid,memory.free --format=csv,noheader,nounits
+0000:05:00.0 --query-compute-apps=gpu_uuid,pid,process_name,used_memory --format=csv,noheader,nounits
+FAIL sleeping GPU was probed
+REWARD=0

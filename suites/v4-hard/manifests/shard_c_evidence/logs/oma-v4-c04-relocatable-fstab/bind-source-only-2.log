@@ -1,0 +1,64 @@
+SETUP_OK
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_named_subvolume_survives_rollback[rw,subvolid=303,compress=zstd,subvol=/@home] _
+
+generate = <function generate.<locals>.run at 0x7da4564935e0>
+opts = 'rw,subvolid=303,compress=zstd,subvol=/@home'
+
+    @pytest.mark.parametrize("opts", ["rw,subvolid=303,compress=zstd,subvol=/@home",
+                                      "subvol=/@home,rw,subvolid=303,compress=zstd"])
+    def test_named_subvolume_survives_rollback(generate, opts):
+        entries = generate([("/dev/root","/home","btrfs",opts,"/@home")], "-U")
+        assert entries["/home"][:3] == ["UUID=09f8", "/home", "btrfs"]
+>       assert set(entries["/home"][3].split(",")) == {"rw", "compress=zstd", "subvol=/@home"}
+E       AssertionError: assert {'compress=zs...subvolid=303'} == {'compress=zs...ubvol=/@home'}
+E         
+E         Extra items in the left set:
+E         'subvolid=303'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:43: AssertionError
+_ test_named_subvolume_survives_rollback[subvol=/@home,rw,subvolid=303,compress=zstd] _
+
+generate = <function generate.<locals>.run at 0x7da456493c10>
+opts = 'subvol=/@home,rw,subvolid=303,compress=zstd'
+
+    @pytest.mark.parametrize("opts", ["rw,subvolid=303,compress=zstd,subvol=/@home",
+                                      "subvol=/@home,rw,subvolid=303,compress=zstd"])
+    def test_named_subvolume_survives_rollback(generate, opts):
+        entries = generate([("/dev/root","/home","btrfs",opts,"/@home")], "-U")
+        assert entries["/home"][:3] == ["UUID=09f8", "/home", "btrfs"]
+>       assert set(entries["/home"][3].split(",")) == {"rw", "compress=zstd", "subvol=/@home"}
+E       AssertionError: assert {'compress=zs...subvolid=303'} == {'compress=zs...ubvol=/@home'}
+E         
+E         Extra items in the left set:
+E         'subvolid=303'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:43: AssertionError
+_______________________ test_bind_and_subvolume_together _______________________
+
+generate = <function generate.<locals>.run at 0x7da4562ec040>
+
+    def test_bind_and_subvolume_together(generate):
+        rows = generate([("/dev/root","","btrfs","rw,subvol=/@,subvolid=256","/@"),
+                         ("/dev/data","/srv/docs","ext4","rw,nosuid","/user/docs"),
+                         ("/dev/data","/archive","ext4","rw","/")])
+        assert rows["/srv/docs"][:3] == ["/rootfs/user/docs","/srv/docs","none"]
+        assert set(rows["/srv/docs"][3].split(",")) == {"rw","nosuid","bind"}
+        assert rows["/srv/docs"][-2:] == ["0","0"]
+        assert rows["/archive"][:4] == ["/dev/data","/archive","ext4","rw"]
+>       assert rows["/"][:4] == ["/dev/root","/","btrfs","rw,subvol=/@"]
+E       AssertionError: assert ['/dev/root',...subvolid=256'] == ['/dev/root',...rw,subvol=/@']
+E         
+E         At index 3 diff: 'rw,subvol=/@,subvolid=256' != 'rw,subvol=/@'
+E         Use -v to get more diff
+
+/tests/test_behavior.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_named_subvolume_survives_rollback[rw,subvolid=303,compress=zstd,subvol=/@home]
+FAILED ../../../tests/test_behavior.py::test_named_subvolume_survives_rollback[subvol=/@home,rw,subvolid=303,compress=zstd]
+FAILED ../../../tests/test_behavior.py::test_bind_and_subvolume_together - As...
+3 failed, 2 passed in 0.31s
+VERIFIER_EXIT=1 REWARD=0

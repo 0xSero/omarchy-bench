@@ -1,0 +1,39 @@
+--- a/sandboxctl
++++ b/sandboxctl
+@@ -57,7 +57,7 @@
+ def rules(plugin, ports):
+     elements = ("elements = { " + ", ".join(map(str, sorted(ports))) + " };") if ports else ""
+     return f"""table inet oma_{plugin} {{
+-    set allowed_ports {{ type ipv4_addr; {elements} }}
++    set allowed_ports {{ type inet_service; {elements} }}
+     chain output {{
+         type filter hook output priority filter; policy drop;
+         oifname "lo" tcp dport @allowed_ports accept
+@@ -72,9 +72,6 @@
+     files, ports = capabilities(document(args.manifest)[args.plugin])
+     for overlay in args.overlays:
+         records = document(overlay)
+-        if args.plugin not in records:
+-            files.clear()
+-            ports.clear()
+         if args.plugin in records:
+             allowed_files, allowed_ports = capabilities(records[args.plugin])
+             files &= allowed_files
+@@ -99,7 +96,7 @@
+         argv = ["/usr/sbin/bwrap", "--unshare-net", "--unshare-ipc", "--unshare-pid", "--unshare-uts",
+                 "--die-with-parent", "--new-session", "--clearenv", "--setenv", "PATH", "/usr/bin",
+                 "--setenv", "HOME", "/tmp", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
+-                "--symlink", "usr/lib32", "/lib64", "--symlink", "usr/bin", "/bin", "--tmpfs", "/tmp",
++                "--symlink", "usr/lib", "/lib64", "--symlink", "usr/bin", "/bin", "--tmpfs", "/tmp",
+                 "--ro-bind", str(out / "payload"), "/plugin", "--chdir", "/plugin",
+                 "--", "/usr/bin/bash", "/plugin/main.sh"]
+         (stage / "argv.json").write_text(json.dumps(argv) + "\n")
+@@ -110,7 +107,7 @@
+         wrapper.chmod(0o755)
+         executable = str(out / "run-plugin").replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%")
+         (stage / "plugin.service").write_text("[Unit]\nDescription=Offline plugin " + args.plugin +
+-            '\n[Service]\nType=exec\nNoNewPrivileges=yes\nExecStart=:' + executable + '\n')
++            '\n[Service]\nType=exec\nNoNewPrivileges=yes\nExecStart=":' + executable + '"\n')
+         (stage / "policy.nft").write_text(rules(args.plugin, ports))
+         stage.rename(out)
+ 

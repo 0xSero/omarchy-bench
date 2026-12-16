@@ -1,0 +1,11 @@
+host=eval-host case=skip-persistence repetition=2 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f
+=== RUN   TestActivateRemoveDoesNotDeadlock
+--- PASS: TestActivateRemoveDoesNotDeadlock (0.00s)
+PASS
+=== RUN   TestEditsPersist
+    history_behavior_test.go:42: no saved clipboard history stat /tmp/TestEditsPersist3836975137/001/history.gob: no such file or directory
+--- FAIL: TestEditsPersist (0.00s)
+FAIL
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

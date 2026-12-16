@@ -1,0 +1,7 @@
+eval-host
+oma-v4-b01-session-environment:shardb removed; task containers remaining=0
+oma-v4-b02-desktop-entry-arguments:shardb removed; task containers remaining=0
+oma-v4-b03-terminal-launch-defaults:shardb removed; task containers remaining=0
+oma-v4-b04-user-unit-menu:shardb removed; task containers remaining=0
+oma-v4-b05-clipboard-history:shardb removed; task containers remaining=0
+oma-v4-b06-desktop-visibility:shardb removed; task containers remaining=0

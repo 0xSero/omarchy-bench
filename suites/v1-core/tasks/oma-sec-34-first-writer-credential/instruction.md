@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Repair executable `bin/enroll PRIVATE_DIR`. The caller provides an existing 0700 directory and sends the new credential on stdin. Publish its exact bytes at `PRIVATE_DIR/session.key` only after EOF. The first successful writer wins, including concurrent invocations. New credentials must be regular files created privately with mode 0600. If the destination already exists (including a symlink), return nonzero without changing it or its target. Remove any staging files on completion. Never print the input. All supplied data are synthetic.

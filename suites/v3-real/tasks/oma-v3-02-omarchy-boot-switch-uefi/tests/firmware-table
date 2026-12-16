@@ -1,0 +1,5 @@
+BootCurrent: 000C
+BootOrder: FFF1,00aB,FFFE,000C,0002,00AB,DEAD
+Boot0002* Linux fallback
+Boot00AB  Other installation
+Boot000C* Omarchy Boot

@@ -1,0 +1,23 @@
+--- a/internal/providers/clipboard/clipboard.go
++++ b/internal/providers/clipboard/clipboard.go
+@@ -452,6 +452,7 @@
+ 		}
+ 	case ActionRemove:
+ 		mu.Lock()
++		defer mu.Unlock()
+ 
+ 		if _, ok := clipboardhistory[identifier]; ok {
+ 			if clipboardhistory[identifier].Img != "" {
+@@ -468,10 +469,8 @@
+ 				}
+ 			}
+ 
+-			saveToFile()
+-		}
+-
+-		mu.Unlock()
++			saveToFileLocked()
++		}
+ 	case ActionUnpin:
+ 		mu.Lock()
+ 

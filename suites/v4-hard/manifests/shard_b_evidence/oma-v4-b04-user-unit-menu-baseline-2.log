@@ -1,0 +1,225 @@
+host=eval-host case=baseline repetition=2 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb
+FFFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_autodetect ________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_autodetect0')
+
+    def test_autodetect(tmp_path):
+>       units, actions = menu(tmp_path, unit="paint.service")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/behavior.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_autodetect0'), args = ()
+unit = 'paint.service', state = 'active', refuse_start = 'no'
+refuse_stop = 'no'
+
+    def menu(
+        tmp,
+        args=(),
+        *,
+        unit="art.target",
+        state="active",
+        refuse_start="no",
+        refuse_stop="no",
+    ):
+        bin_dir = tmp / "bin"
+        bin_dir.mkdir()
+        ctl = bin_dir / "systemctl"
+        ctl.write_text("""#!/usr/bin/python
+    import os,sys
+    args=sys.argv[1:]
+    if "show" not in args: sys.exit(99)
+    props=next(x for x in args if x.startswith("--property="))[11:].split(",")
+    def show(record):
+        for k in props:
+            if k in record: print(k+"="+record[k])
+    types=next((x for x in args if x.startswith("--type=")),"")
+    if types:
+        units=["art.target","default.target","blockdev@dev-test.target","paint.service"]
+        for idx,unit in enumerate(x for x in units if x.rsplit(".",1)[1] in types[7:].split(",")):
+            if idx: print()
+            show(dict(Id=unit,Names=unit,Description=unit+" demo",ActiveState=os.environ["STATE"],UnitFileState="enabled"))
+    else:
+        show(dict(Description="Art",ActiveState=os.environ["STATE"],CanStart="yes",CanStop="yes",
+                  CanReload="no",CanFreeze="yes",FreezerState="running",UnitFileState="enabled",
+                  RefuseManualStart=os.environ["RSTART"],RefuseManualStop=os.environ["RSTOP"]))
+    """)
+        ctl.chmod(0o755)
+        chooser = bin_dir / "walker"
+        chooser.write_text("""#!/usr/bin/python
+    from pathlib import Path
+    import os,sys
+    rows=sys.stdin.read().splitlines()
+    if sys.argv[-1].startswith("Select Service"):
+        Path("units").write_text("\\n".join(rows))
+        row=next((r for r in rows if r.endswith(" "+os.environ["UNIT"])),None)
+        if row: print(row)
+        else: sys.exit(1)
+    else:
+        Path("actions").write_text("\\n".join(rows))
+        sys.exit(1)
+    """)
+        chooser.chmod(0o755)
+        env = dict(
+            os.environ,
+            PATH=str(bin_dir) + ":/usr/bin",
+            UNIT=unit,
+            STATE=state,
+            RSTART=refuse_start,
+            RSTOP=refuse_stop,
+            HOME=str(tmp),
+        )
+        run = subprocess.run(
+            [PREFIX / "bin/uuctl", *args], cwd=tmp, env=env, capture_output=True, timeout=5
+        )
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: b"Supported menu tools: walker fuzzel wofi rofi tofi bemenu wmenu dmenu
+E         '' is not among them. Provide its full command line ending with prompt argument
+E         (-p or analogous)
+E         "
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=[PosixPath('/tmp/tmp.ludPsNwZkr/install/bin/uuctl')], returncode=1, stdout=b'', stderr=b"Support...enu wmenu dmenu\n'' is not among them. Provide its full command line ending with prompt argument\n(-p or analogous)\n").returncode
+
+/tests/behavior.py:69: AssertionError
+__________________________ test_target_filter[False] ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_target_filter_False_0')
+all_units = False
+
+    @pytest.mark.parametrize("all_units", [False, True])
+    def test_target_filter(tmp_path, all_units):
+        units, _ = menu(tmp_path, ("-a", "walker") if all_units else ("walker",))
+>       assert "art.target" in units and "paint.service" in units
+E       AssertionError: assert ('art.target' in {'paint.service'})
+
+/tests/behavior.py:89: AssertionError
+___________________________ test_target_filter[True] ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_target_filter_True_0')
+all_units = True
+
+    @pytest.mark.parametrize("all_units", [False, True])
+    def test_target_filter(tmp_path, all_units):
+        units, _ = menu(tmp_path, ("-a", "walker") if all_units else ("walker",))
+>       assert "art.target" in units and "paint.service" in units
+E       AssertionError: assert ('art.target' in {'paint.service'})
+
+/tests/behavior.py:89: AssertionError
+_____________________________ test_target_actions ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_target_actions0')
+
+    def test_target_actions(tmp_path):
+        _, actions = menu(tmp_path, ("walker",))
+>       assert {"restart", "stop"} <= actions
+E       AssertionError: assert {'restart', 'stop'} <= set()
+E         
+E         Extra items in the left set:
+E         'restart'
+E         'stop'
+
+/tests/behavior.py:96: AssertionError
+_________________ test_manual_actions[active-yes-no-yes0-no0] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_active_yes0')
+state = 'active', rs = 'yes', rt = 'no', yes = {'stop'}, no = {'restart'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'} and {'stop'} <= {'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'} and not {'restart'})
+E        +  where {'restart'} = <built-in method intersection of set object at 0x7e0d4eec3bc0>({'restart'})
+E        +    where <built-in method intersection of set object at 0x7e0d4eec3bc0> = {'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'}.intersection
+
+/tests/behavior.py:120: AssertionError
+_________________ test_manual_actions[active-no-yes-yes1-no1] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_active_no_0')
+state = 'active', rs = 'no', rt = 'yes', yes = {'kill'}
+no = {'restart', 'stop'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'} and {'kill'} <= {'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'} and not {'restart', 'stop'})
+E        +  where {'restart', 'stop'} = <built-in method intersection of set object at 0x7e0d4eec3920>({'restart', 'stop'})
+E        +    where <built-in method intersection of set object at 0x7e0d4eec3920> = {'disable', 'freeze', 'kill', 'restart', 'silence', 'stop'}.intersection
+
+/tests/behavior.py:120: AssertionError
+________________ test_manual_actions[inactive-yes-no-yes2-no2] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_manual_actions_inactive_y0')
+state = 'inactive', rs = 'yes', rt = 'no', yes = set()
+no = {'restart', 'start'}
+
+    @pytest.mark.parametrize(
+        ("state", "rs", "rt", "yes", "no"),
+        [
+            ("active", "yes", "no", {"stop"}, {"restart"}),
+            ("active", "no", "yes", {"kill"}, {"stop", "restart"}),
+            ("inactive", "yes", "no", set(), {"start", "restart"}),
+            ("inactive", "no", "no", {"start"}, {"stop"}),
+        ],
+    )
+    def test_manual_actions(tmp_path, state, rs, rt, yes, no):
+        _, actions = menu(
+            tmp_path,
+            ("walker",),
+            unit="paint.service",
+            state=state,
+            refuse_start=rs,
+            refuse_stop=rt,
+        )
+>       assert actions and yes <= actions and not actions.intersection(no)
+E       AssertionError: assert ({'disable', 'mask', 'silence', 'start'} and set() <= {'disable', 'mask', 'silence', 'start'} and not {'start'})
+E        +  where {'start'} = <built-in method intersection of set object at 0x7e0d4eec2500>({'restart', 'start'})
+E        +    where <built-in method intersection of set object at 0x7e0d4eec2500> = {'disable', 'mask', 'silence', 'start'}.intersection
+
+/tests/behavior.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_autodetect - AssertionError: b"Supported...
+FAILED ../../tests/behavior.py::test_target_filter[False] - AssertionError: a...
+FAILED ../../tests/behavior.py::test_target_filter[True] - AssertionError: as...
+FAILED ../../tests/behavior.py::test_target_actions - AssertionError: assert ...
+FAILED ../../tests/behavior.py::test_manual_actions[active-yes-no-yes0-no0]
+FAILED ../../tests/behavior.py::test_manual_actions[active-no-yes-yes1-no1]
+FAILED ../../tests/behavior.py::test_manual_actions[inactive-yes-no-yes2-no2]
+7 failed, 1 passed in 0.48s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:f9d69f8c320c0307871e3c84098af59d80cf362d8882af2c63efa58bfa6e37eb

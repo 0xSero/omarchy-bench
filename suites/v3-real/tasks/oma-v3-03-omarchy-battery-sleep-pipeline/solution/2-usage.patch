@@ -1,0 +1,69 @@
+diff --git a/shell/plugins/services/battery/BatteryModel.js b/shell/plugins/services/battery/BatteryModel.js
+index b326be12..a86bf30c 100644
+--- a/shell/plugins/services/battery/BatteryModel.js
++++ b/shell/plugins/services/battery/BatteryModel.js
+@@ -99,6 +99,17 @@ function recordUsage(hours, held, now, maxGap) {
+   return next
+ }
+ 
++// Persist whenever the battery level moves by at least 1 percentage point,
++// the hour rolls over, or 5 minutes pass so a Wayland disconnect on shutdown
++// cannot drop up to an hour of charging or usage (without jitter-writing at
++// x.5% rounding boundaries).
++function shouldSaveUsage(savedAt, savedLevel, now, force) {
++  if (force || !savedAt) return true
++  if (Math.floor(now.at / 3600) !== Math.floor(savedAt / 3600)) return true
++  if (Math.abs(now.level - savedLevel) >= 1) return true
++  return now.at - savedAt >= 300
++}
++
+ if (typeof module !== "undefined") {
+   module.exports = {
+     batteryPercentage: batteryPercentage,
+@@ -108,6 +119,7 @@ if (typeof module !== "undefined") {
+     profileAfterRead: profileAfterRead,
+     shouldRearmChargeLimit: shouldRearmChargeLimit,
+     parseUsage: parseUsage,
+-    recordUsage: recordUsage
++    recordUsage: recordUsage,
++    shouldSaveUsage: shouldSaveUsage
+   }
+ }
+diff --git a/shell/plugins/services/battery/Service.qml b/shell/plugins/services/battery/Service.qml
+index 0e37fe64..2342865b 100644
+--- a/shell/plugins/services/battery/Service.qml
++++ b/shell/plugins/services/battery/Service.qml
+@@ -46,11 +46,14 @@ Item {
+ 
+   // Hourly screen-on, plugged-in and battery level tallies for the power
+   // panel's last 24 hours (BatteryModel.recordUsage). Tallied in memory on the
+-  // battery check below and saved when the hour, the power source or the
+-  // screen changes, so the disk is written a few times an hour at most.
++  // battery check below and saved when the hour, power source, screen or
++  // whole-percent level changes (or every 5 minutes), so a compositor tear-down
++  // on shutdown does not drop an unfinished hour of charging or usage.
+   // omarchy-brightness-display reports the screen turning off and on.
+   property var usage: ({})
+   property var usageHeld: null
++  property real usageSavedAt: 0
++  property real usageSavedLevel: -1
+   property bool screenOn: true
+ 
+   FileView {
+@@ -67,10 +70,14 @@ Item {
+     if (!usageHeld) usage = BatteryModel.parseUsage(usageFile.text())
+ 
+     var now = { at: Math.floor(Date.now() / 1000), plugged: !UPower.onBattery, screenOn: screenOn, level: level }
+-    var newHour = !usageHeld || Math.floor(now.at / 3600) !== Math.floor(usageHeld.at / 3600)
++    var persist = BatteryModel.shouldSaveUsage(usageSavedAt, usageSavedLevel, now, save)
+     usage = BatteryModel.recordUsage(usage, usageHeld, now, 90)
+     usageHeld = now
+-    if (save || newHour) usageFile.setText(JSON.stringify(usage) + "\n")
++    if (persist) {
++      usageSavedAt = now.at
++      usageSavedLevel = now.level
++      usageFile.setText(JSON.stringify(usage) + "\n")
++    }
+   }
+ 
+   function setScreenOn(on) {

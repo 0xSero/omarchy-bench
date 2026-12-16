@@ -1,0 +1,54 @@
+SETUP_OK
+PASS yay -Ss --topdown staging extra overlay
+PASS yay -Ss --bottomup staging extra overlay
+PASS yay -Ss --topdown extra overlay staging
+PASS yay -Ss --bottomup extra overlay staging
+=== RUN   TestMixedScoreHistory
+--- PASS: TestMixedScoreHistory (0.00s)
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== PAUSE TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== RUN   TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+=== PAUSE TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources
+=== RUN   TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== PAUSE TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== CONT  TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib)
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== RUN   TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+=== RUN   TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur)
+=== PAUSE TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+--- PASS: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed (0.00s)
+    --- PASS: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_repos_(core/extra/community/multilib) (0.00s)
+    --- PASS: TestSeparateSourceScore_UsesRepoOrderEvenlyDistributed/arch_arm_repos_(core/extra/alarm/aur) (0.00s)
+=== CONT  TestSeparateSourceScore_ExactMatchKeepsRepoOrder
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+=== CONT  TestSourceQueryBuilderSamePkgNameAcrossRepos
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+=== RUN   TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+=== PAUSE TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first
+=== CONT  TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup
+--- PASS: TestSeparateSourceScore_ExactMatchKeepsRepoOrder (0.00s)
+--- PASS: TestSourceQueryBuilderSamePkgNameAcrossRepos (0.00s)
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first
+--- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources (0.00s)
+    --- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_topdown (0.00s)
+    --- PASS: TestSourceQueryBuilderTieDoesNotSeparateSources/sort-by-metric_bottomup (0.00s)
+=== CONT  TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first
+--- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_custom_repo_first (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/bottomup_custom_repo_first (0.00s)
+    --- PASS: TestSourceQueryBuilderExactMatchSortsByRepoOrder/topdown_extra_first (0.00s)
+PASS
+ok  	github.com/Jguer/yay/v13/pkg/query	0.024s
+VERIFIER_EXIT=0 REWARD=1

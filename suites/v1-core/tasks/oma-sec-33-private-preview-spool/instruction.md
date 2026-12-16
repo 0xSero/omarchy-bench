@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Repair executable `bin/preview READER`. Copy stdin to a fresh private regular file directly under the caller's existing TMPDIR (0700 directory), call the supplied absolute READER path with that completed file as its sole argument, then remove the temporary file regardless of reader success. Preserve reader exit status, create the spool with mode 0600, and leave all pre-existing entries and concurrent previews alone. Do not buffer input in a shell variable.

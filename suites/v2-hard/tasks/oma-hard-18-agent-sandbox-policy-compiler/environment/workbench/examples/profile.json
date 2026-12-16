@@ -1,0 +1,16 @@
+{
+  "id": "widget",
+  "image": "local/widget@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "egress": [
+    {
+      "network": "192.0.2.0/24",
+      "port": 443
+    }
+  ],
+  "mounts": [
+    {
+      "source": "/srv/plugins/widget/data/models",
+      "target": "/data/models"
+    }
+  ]
+}

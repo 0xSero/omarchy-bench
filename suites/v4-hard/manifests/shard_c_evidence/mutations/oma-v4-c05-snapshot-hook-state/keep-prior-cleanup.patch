@@ -1,0 +1,22 @@
+--- a/scripts/snap-pac
++++ b/scripts/snap-pac
+@@ -67,12 +67,17 @@
+ for CONFIG in $SNAPPER_CONFIGS; do
+ 
+     CONFIG_FILE="/etc/snap-pac/$CONFIG.conf"
++
++    unset PRE_POST
++    unset PRE_DESCRIPTION
++    unset POST_DESCRIPTION
++
+     [[ -f "$CONFIG_FILE" ]] && [[ -r "$CONFIG_FILE" ]] && source "$CONFIG_FILE"
+ 
+     if [[ $CONFIG == "root" ]]; then 
+-        PRE_POST=${PRE_POST="yes"}
++        PRE_POST=${PRE_POST=:-"yes"}
+     else
+-        PRE_POST=${PRE_POST="no"}
++        PRE_POST=${PRE_POST:-"no"}
+     fi
+ 
+     [[ $PRE_POST == "no" ]] && continue

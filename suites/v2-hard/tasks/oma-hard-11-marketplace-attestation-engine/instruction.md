@@ -1,0 +1,11 @@
+# A marketplace badge follows the wrong revision
+
+Catalog refreshes disagree about the badge on community listings. Project each source in a request's sources array, in order, against the supplied policy {version,mode} and events array. Return objects with id, snapshot (automatic, maintainer-reviewed or none), status (Snapshot verified, Update unverified or Unverified) and visible (membership in the Verified filter).
+
+This endpoint verifies existing listings. A complete error-free baseline for the exact repo, plugin ID set, 40-lowercase-hex listing commit and current policy qualifies automatically only for a passed scan with no findings or capabilities. A selective review-required scan may qualify for maintainer review only for nonempty capabilities and no findings. Its review repeats every baseline identity and evidence field including scan time. Array evidence is an unordered set of unique nonempty strings. A write-authorized maintainer-verified event for that repo, reviewer and eventId must match requestedAt, after scannedAt and at or before reviewedAt. Revocation of the event wins, and duplicate matching IDs are ambiguous. Times are integer UTC seconds. Treat malformed records as unverified, independently per source.
+
+Eligible evidence survives a later observed revision in snapshot history, but that revision receives Update unverified. An absent observation leaves the eligible snapshot badge and excludes it from the Verified filter. Display hints imported from older exports carry no authority.
+
+Nightly builds supply export:{registry,cards,checks} instead of sources. Cards contain repo and id, with optional untrusted display hints. Use the unique registry source for the repo only if the card ID is a member. Project cards in input order. The latest check per repository is the highest integer sequence; conflicting commits tied for latest or duplicate registry sources reject the batch.
+
+The service lives in `/home/omarchy/workbench`. Run `python app.py --state DIR` with a JSON object on stdin. Success returns `{"ok":true,"result":...}` (exit 0), rejected input returns `{"ok":false,"error":"..."}` (exit 2). The same contract applies to each line with `--stream`. Keep the packaged Omarchy installation intact.

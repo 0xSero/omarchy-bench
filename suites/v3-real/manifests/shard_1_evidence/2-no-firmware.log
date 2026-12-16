@@ -1,0 +1,49 @@
+image=sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66 network=none gpu_requests=null tests_rw=false
+...........F.F..                                                         [100%]
+=================================== FAILURES ===================================
+________________ test_upstream_secure_boot_setup_and_user_modes ________________
+
+    def test_upstream_secure_boot_setup_and_user_modes():
+>       run("security-secure-boot-test.sh")
+
+/tests/test_outputs.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suite = 'security-secure-boot-test.sh', args = (), env = {}
+
+    def run(suite, *args, **env):
+        result = subprocess.run(["bash", "/tests/" + suite, *args], env=dict(os.environ, **env),
+                                capture_output=True, text=True, timeout=15)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: Setup Mode enables Secure Boot and handles ASUS post-enroll note
+E         User Mode re-enable with SecureBoot=0 instructs rebooting into UEFI settings
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/tests/security-secure-boot-test.sh'], returncode=1, stdout='Setup Mode enables Secure...dles ASUS post-enroll note\n', stderr='User Mode re-enable with SecureBoot=0 instructs rebooting into UEFI settings\n').returncode
+
+/tests/test_outputs.py:10: AssertionError
+________________ test_final_restart_decision[0-0-yes-firmware] _________________
+
+secure = '0', setup = '0', consent = 'yes', action = 'firmware'
+
+    @pytest.mark.parametrize("secure,setup,consent,action", [
+        ("0", "0", "no", None), ("0", "0", "yes", "firmware"),
+        ("1", "0", "yes", "reboot"), ("0", "1", "yes", "reboot"),
+    ])
+    def test_final_restart_decision(secure, setup, consent, action):
+        log = run("secure-case.sh", secure, setup, consent)
+        assert "omarchy-boot-secure enable --yes" in log
+        requests = [s for s in log.splitlines() if s.startswith("omarchy-system ")]
+>       assert requests == ([f"omarchy-system {action}"] if action else [])
+E       AssertionError: assert ['omarchy-system reboot'] == ['omarchy-system firmware']
+E         
+E         At index 0 diff: 'omarchy-system reboot' != 'omarchy-system firmware'
+E         Use -v to get more diff
+
+/tests/test_outputs.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_upstream_secure_boot_setup_and_user_modes
+FAILED ../tests/test_outputs.py::test_final_restart_decision[0-0-yes-firmware]
+2 failed, 14 passed in 1.79s
+System tree integrity passed
+test_exit=1 reward=0

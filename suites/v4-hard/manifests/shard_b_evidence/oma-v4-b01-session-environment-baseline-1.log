@@ -1,0 +1,243 @@
+host=eval-host case=baseline repetition=1 image=sha256:9ead2521c2e2f84ae72b554e957a910cbd1b1a7809e118ff22177704a9cfeb8b
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+________________ test_invalid_fragment_is_atomic[user/uwsm/env] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi0')
+path = 'user/uwsm/env'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi0/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+__________ test_invalid_fragment_is_atomic[system/uwsm/env.d/10-half] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi1')
+path = 'system/uwsm/env.d/10-half'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi1/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+_______ test_invalid_fragment_is_atomic[user/uwsm/env-example.d/10-half] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi2')
+path = 'user/uwsm/env-example.d/10-half'
+
+    @pytest.mark.parametrize(
+        "path",
+        ["user/uwsm/env", "system/uwsm/env.d/10-half", "user/uwsm/env-example.d/10-half"],
+    )
+    def test_invalid_fragment_is_atomic(tmp_path, path):
+        env = prepare(
+            tmp_path,
+            [
+                (path, "export TOUCHED=yes\nif ; then\n"),
+                ("user/uwsm/env-example.d/90-good", "export LATER=yes\n"),
+            ],
+        )
+>       assert b"TOUCHED" not in env and env[b"LATER"] == b"yes"
+E       AssertionError: assert (b'TOUCHED' not in {b'LATER': b'yes', b'XDG_CONFIG_DIRS': b'/tmp/pytest-of-omarchy/pytest-0/test_invalid_fragment_is_atomi2/system', b'XDG_MENU_PREFIX': b'example-', b'XDG_BACKEND': b'wayland', ...})
+
+/tests/behavior.py:53: AssertionError
+_________________________ test_inactive_siblings[.bak] _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings__bak_0')
+suffix = '.bak'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+__________________________ test_inactive_siblings[~] ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings___0')
+suffix = '~'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+______________________ test_inactive_siblings[.disabled] _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings__disabl0')
+suffix = '.disabled'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+_______________________ test_inactive_siblings[.example] _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings__exampl0')
+suffix = '.example'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+_______________________ test_inactive_siblings[.sample] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings__sample0')
+suffix = '.sample'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+_______________________ test_inactive_siblings[.broken] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_inactive_siblings__broken0')
+suffix = '.broken'
+
+    @pytest.mark.parametrize(
+        "suffix", [".bak", "~", ".disabled", ".example", ".sample", ".broken"]
+    )
+    def test_inactive_siblings(tmp_path, suffix):
+        env = prepare(
+            tmp_path,
+            [
+                ("user/uwsm/env.d/active", "export VALUE=live"),
+                ("user/uwsm/env.d/old" + suffix, "export VALUE=stale"),
+            ],
+        )
+>       assert env[b"VALUE"] == b"live"
+E       AssertionError: assert b'stale' == b'live'
+E         
+E         At index 0 diff: b's' != b'l'
+E         Use -v to get more diff
+
+/tests/behavior.py:67: AssertionError
+_____________________ test_literal_filenames_and_hierarchy _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_literal_filenames_and_hie0')
+
+    def test_literal_filenames_and_hierarchy(tmp_path):
+        paths = [
+            "shared/uwsm/env",
+            "system/uwsm/env",
+            "system/uwsm/env.d/50 plus",
+            "user/uwsm/env",
+            "user/uwsm/env.d/10\nnext",
+            "user/uwsm/env.d/11*",
+            "user/uwsm/env-example",
+            "user/uwsm/env-example.d/last",
+        ]
+        files = [(s, f'export ORDER="${{ORDER:-}}{i}"') for i, s in enumerate(paths)]
+        files.append(("user/uwsm/env.d/.hidden", "export ORDER=bad"))
+>       assert prepare(tmp_path, files)[b"ORDER"] == b"01234567"
+E       AssertionError: assert b'0123567' == b'01234567'
+E         
+E         At index 4 diff: b'5' != b'4'
+E         Use -v to get more diff
+
+/tests/behavior.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[user/uwsm/env]
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[system/uwsm/env.d/10-half]
+FAILED ../../tests/behavior.py::test_invalid_fragment_is_atomic[user/uwsm/env-example.d/10-half]
+FAILED ../../tests/behavior.py::test_inactive_siblings[.bak] - AssertionError...
+FAILED ../../tests/behavior.py::test_inactive_siblings[~] - AssertionError: a...
+FAILED ../../tests/behavior.py::test_inactive_siblings[.disabled] - Assertion...
+FAILED ../../tests/behavior.py::test_inactive_siblings[.example] - AssertionE...
+FAILED ../../tests/behavior.py::test_inactive_siblings[.sample] - AssertionEr...
+FAILED ../../tests/behavior.py::test_inactive_siblings[.broken] - AssertionEr...
+FAILED ../../tests/behavior.py::test_literal_filenames_and_hierarchy - Assert...
+10 failed in 0.20s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:9ead2521c2e2f84ae72b554e957a910cbd1b1a7809e118ff22177704a9cfeb8b

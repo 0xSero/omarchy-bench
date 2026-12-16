@@ -1,0 +1,59 @@
+RUN_VERIFIER
+Passed: device selection, fine scroll steps, stale-read rejection, debounce ordering, timeout recovery, and IPC configuration.
+qml: BENCH_PASS installed panel parser on mixed HID lists
+RESULT exit=1 reward=0
+----------------------------------------------------------------------
+Ran 2 tests in 1.996s
+
+OK
+======================================================================
+ERROR: test_apple_collision_preserves_both_preferences_and_refresh_ownership (test_trackpads.TrackpadTests.test_apple_collision_preserves_both_preferences_and_refresh_ownership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.vX56ctSgeq/project/test_trackpads.py", line 91, in test_apple_collision_preserves_both_preferences_and_refresh_ownership
+    view, run = self.run_main(names, 'state')
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.vX56ctSgeq/project/test_trackpads.py", line 56, in run_main
+    m.main()
+    ~~~~~~^^
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 616, in main
+    validate_persisted(state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 393, in validate_persisted
+    validate_state(state)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 327, in validate_state
+    raise ValueError('Duplicate trackpad name')
+ValueError: Duplicate trackpad name
+
+======================================================================
+ERROR: test_two_legacy_builtin_groups_keep_independent_owners_without_apple (test_trackpads.TrackpadTests.test_two_legacy_builtin_groups_keep_independent_owners_without_apple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.vX56ctSgeq/project/test_trackpads.py", line 169, in test_two_legacy_builtin_groups_keep_independent_owners_without_apple
+    view, _ = self.run_main(['bcm5974', 'apple-spi-trackpad'], 'state')
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.vX56ctSgeq/project/test_trackpads.py", line 56, in run_main
+    m.main()
+    ~~~~~~^^
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 610, in main
+    state['devices'].update(initialize(new_devices)['devices'])
+                            ~~~~~~~~~~^^^^^^^^^^^^^
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 443, in initialize
+    base = defaults()
+  File "/tmp/tmp.vX56ctSgeq/project/trackpads.py", line 431, in defaults
+    option = json.loads(hypr('getoption', 'input:touchpad:' + key, '-j'))
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+----------------------------------------------------------------------
+Ran 48 tests in 3.759s
+
+FAILED (errors=2)

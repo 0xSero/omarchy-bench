@@ -1,0 +1,45 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  124.4MB
+Step 1/11 : FROM node:24@sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0
+ ---> 14078204b6bb
+Step 2/11 : USER root
+ ---> Running in fa3caad88041
+ ---> Removed intermediate container fa3caad88041
+ ---> a3c0218f7b6e
+Step 3/11 : ENTRYPOINT []
+ ---> Running in 0ed01c3f9de6
+ ---> Removed intermediate container 0ed01c3f9de6
+ ---> 2b5c7b926db2
+Step 4/11 : CMD ["sleep","infinity"]
+ ---> Running in 93adfa66a52e
+ ---> Removed intermediate container 93adfa66a52e
+ ---> ec01f67b3786
+Step 5/11 : RUN useradd -m -s /bin/bash omarchy
+ ---> Running in 30cfa007e943
+ ---> Removed intermediate container 30cfa007e943
+ ---> 5384f3c36ea9
+Step 6/11 : ADD go-linux-amd64.tar.gz /opt/go/
+ ---> 18dc164aabcf
+Step 7/11 : ENV GOROOT=/opt/go PATH=/opt/go/bin:$PATH GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOTELEMETRY=off GOFLAGS="-mod=vendor -buildvcs=false -p=2" GOMAXPROCS=2 HOME=/home/omarchy
+ ---> Running in 5cf47e8c78dc
+ ---> Removed intermediate container 5cf47e8c78dc
+ ---> 6673175307fd
+Step 8/11 : WORKDIR /home/omarchy/elephant
+ ---> Running in 2c36fa8e8159
+ ---> Removed intermediate container 2c36fa8e8159
+ ---> 00139d413d42
+Step 9/11 : ADD vendor.tar.gz ./
+ ---> 96c31db1a4eb
+Step 10/11 : COPY --chown=omarchy:omarchy elephant/ ./
+ ---> 2419cd920dae
+Step 11/11 : RUN chown omarchy:omarchy . && runuser -u omarchy -- go build -trimpath -o /tmp/elephant ./cmd/elephant && runuser -u omarchy -- go build -trimpath -buildmode=plugin -o /tmp/desktopapplications.so ./internal/providers/desktopapplications && runuser -u omarchy -- go test -vet=off -run '^$' ./internal/providers/desktopapplications && rm -f /tmp/elephant /tmp/desktopapplications.so
+ ---> Running in 9ff57d45b358
+?   	github.com/abenz1267/elephant/v2/internal/providers/desktopapplications	[no test files]
+ ---> Removed intermediate container 9ff57d45b358
+ ---> f3c9e4ccf642
+Successfully built f3c9e4ccf642
+Successfully tagged oma-v4-b06-desktop-visibility:shardb
+build_seconds=132 image=sha256:f3c9e4ccf6424698328b62618f8e17f4320d6a34217f39407e87e015b83c4007

@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+The staged vendor unit `vendor/desk-index.service` is read-only input. Add `user/desk-index.service.d/50-sandbox.conf` for a user manager with unprivileged user namespaces enabled. Use a single [Service] section. Require NoNewPrivileges, a private /tmp, read-only home, strict system protection, umask 0077 and StateDirectory=desk-index for persistent writes. Preserve the command and default namespace behavior; add no other directives. Do not start the service or edit the vendor unit.

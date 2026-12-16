@@ -1,0 +1,22 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - without --initramfs every installed kernel builds its initramfs
+ok - --initramfs stores the given initramfs for that kernel only
+ok - --initramfs works with a kernel list
+ok - a missing pre-built initramfs falls back to mkinitcpio
+ok - a pre-built initramfs for a kernel that isn't installed is ignored
+ok - --initramfs needs PKGBASE=FILE
+ok - the pacman rebuild imports only the installed kernel after a downgrade
+ok - omarchy-boot-switch install passes --initramfs to the rebuild
+ok - rebuilding an unregistered root keeps every available version
+ok - a kernel that is no longer installed leaves the default and the store
+ok - a restored running kernel does not keep the loader default on the old image
+ok - a root whose database owns no kernel keeps every kernel
+ok - a root that shows no kernels keeps every current image
+ok - a pending restore's journal names the restored root's entry as last published
+ok - a sync for another root lists that root's snapshots, not @'s
+ok - a published image is rebuilt when a device tree it carries changes
+ok - boot images carry no splash
+ok - a pending restore keeps the image it replaces
+ok - a pending restore's maintenance boot follows the rebuilt live image
+ok - import uses --reflink=auto and boot-sync avoids whole-filesystem sync -f
+TEST_EXIT=0 REWARD=1

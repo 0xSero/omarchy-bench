@@ -1,0 +1,7 @@
+RUN_VERIFIER
+RESULT exit=1 reward=0
+Traceback (most recent call last):
+  File "/tests/history.py", line 28, in <module>
+    assert marker not in proc.stdout and marker not in proc.stderr, 'fixture credential visible'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: fixture credential visible

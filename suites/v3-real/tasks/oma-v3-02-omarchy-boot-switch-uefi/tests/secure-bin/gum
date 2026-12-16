@@ -1,0 +1,36 @@
+#!/bin/bash
+sub=${1:-}
+shift || true
+printf 'gum %s %s\n' "$sub" "$*" >>"${CALL_LOG:?}"
+case "$sub" in
+  style)
+    while (( $# > 0 )); do
+      case "$1" in
+        --border|--padding|--width|--foreground|--background|--border-foreground) shift 2 ;;
+        --bold) shift ;;
+        *) printf '%s\n' "$1"; shift ;;
+      esac
+    done
+    ;;
+  confirm)
+    local_idx_file="${GUM_CONFIRM_IDX_FILE:?}"
+    idx=0
+    [[ -f $local_idx_file ]] && idx=$(<"$local_idx_file")
+    echo $(( idx + 1 )) >"$local_idx_file"
+    IFS=',' read -ra answers <<<"${FAKE_CONFIRM_ANSWERS:-yes}"
+    ans=${answers[$idx]:-yes}
+    case "$ans" in
+      yes) exit 0 ;;
+      no) exit 1 ;;
+      cancel) exit 130 ;;
+    esac
+    ;;
+  choose)
+    if [[ ${FAKE_CHOOSE:-} == "__CANCEL__" ]]; then
+      exit 130
+    elif [[ ${FAKE_CHOOSE:-} == "__ERROR__" ]]; then
+      exit 1
+    fi
+    printf '%s\n' "${FAKE_CHOOSE:-Done}"
+    ;;
+esac

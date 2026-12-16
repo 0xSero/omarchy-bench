@@ -1,0 +1,2 @@
+#!/bin/bash
+if [[ $* == 'group docker' ]]; then echo "docker:x:991:$(id -un)"; else exec /usr/bin/getent "$@"; fi

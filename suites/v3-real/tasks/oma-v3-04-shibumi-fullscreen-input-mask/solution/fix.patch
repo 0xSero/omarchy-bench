@@ -1,0 +1,118 @@
+diff --git a/hancore.shibumi.bar/Bar.qml b/hancore.shibumi.bar/Bar.qml
+index 41be6bc..ced3931 100644
+--- a/hancore.shibumi.bar/Bar.qml
++++ b/hancore.shibumi.bar/Bar.qml
+@@ -3364,6 +3364,22 @@ Item {
+     }
+   }
+ 
++  // Refresh the snapshots that decide whether fullscreen covers each bar,
++  // including focus-only scrolling changes and special-workspace toggles.
++  Connections {
++    target: Hyprland
++    function onRawEvent(event) {
++      if (root.shutdownPrepared) return
++      var name = event ? String(event.name) : ""
++      if (name === "fullscreen" || name === "activewindowv2" || name === "moveworkspacev2") {
++        Hyprland.refreshToplevels()
++        Hyprland.refreshWorkspaces()
++      } else if (name === "activespecial") {
++        Hyprland.refreshMonitors()
++      }
++    }
++  }
++
+   Connections {
+     target: Quickshell
+     function onScreensChanged() { root.syncHostOutputLifecycleState() }
+diff --git a/hancore.shibumi.bar/core/BarPanel.qml b/hancore.shibumi.bar/core/BarPanel.qml
+index 295430a..aeec47b 100644
+--- a/hancore.shibumi.bar/core/BarPanel.qml
++++ b/hancore.shibumi.bar/core/BarPanel.qml
+@@ -2,7 +2,9 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import Quickshell
++import Quickshell.Hyprland
+ import Quickshell.Wayland
++import "FullscreenInput.js" as FullscreenInput
+ 
+ PanelWindow {
+   id: barWindow
+@@ -39,14 +41,47 @@ PanelWindow {
+ 
+   visible: bar.hostReady && bar.styleReady && validScreen && !bar.barHidden
+     && windowRecovery.recoveryVisible
++  // Hyprland 0.56+ passes pointer input through a faded top-layer bar only
++  // while it keeps the layer below fullscreen; switching workspaces, Alt+Tab,
++  // another window leaving fullscreen, or a layer remap can lift the invisible
++  // bar back above fullscreen for hit-testing. Clear the input mask under a
++  // real fullscreen window so the hidden bar never steals edge clicks.
++  readonly property bool underFullscreen: {
++    if (!validScreen) return false
++    var monitor = Hyprland.monitorFor(screen)
++    var workspace = monitor ? monitor.activeWorkspace : null
++    var ipc = monitor ? monitor.lastIpcObject : null
++    var special = ipc ? ipc.specialWorkspace : null
++    return !!workspace && !!ipc && FullscreenInput.fullscreenOn(Hyprland.toplevels.values,
++      workspace.id, workspace.hasFullscreen, special ? special.name : null,
++      { x: ipc.x, y: ipc.y, width: screen.width, height: screen.height })
++  }
++
++  Connections {
++    target: barWindow.screen
++    function onGeometryChanged() {
++      Hyprland.refreshMonitors()
++      Hyprland.refreshToplevels()
++    }
++  }
++
+   // Keep the anchor window edge-local in every presentation and while editing.
+   // The reserved desktop area remains the independent exclusiveZone below.
+   implicitWidth: bar.vertical && validScreen ? bar.barSize : 0
+   implicitHeight: !bar.vertical && validScreen ? bar.barSize + shadowPadding : 0
+-  mask: Region { item: barSurfaceLoader }
++  mask: underFullscreen && !dragSession.editing ? noInputRegion : stripInputRegion
+   color: "transparent"
+   surfaceFormat.opaque: false
+ 
++  Region {
++    id: stripInputRegion
++    item: barSurfaceLoader
++  }
++
++  Region {
++    id: noInputRegion
++  }
++
+   anchors {
+     top: bar.position === "top" || bar.vertical
+     bottom: bar.position === "bottom" || bar.vertical
+diff --git a/hancore.shibumi.bar/core/FullscreenInput.js b/hancore.shibumi.bar/core/FullscreenInput.js
+new file mode 100644
+index 0000000..157bcfb
+--- /dev/null
++++ b/hancore.shibumi.bar/core/FullscreenInput.js
+@@ -0,0 +1,22 @@
++.pragma library
++
++// Only a real fullscreen window covering the output takes the bar's clicks.
++// Scrolling keeps fullscreen flags on columns outside the viewport.
++function fullscreenOn(toplevels, workspaceId, hasFullscreen, specialWorkspaceName, screen) {
++  if (!specialWorkspaceName && !hasFullscreen) return false
++  var list = toplevels || []
++  for (var i = 0; i < list.length; i++) {
++    var toplevel = list[i]
++    if (!toplevel || !toplevel.workspace) continue
++    if (specialWorkspaceName) {
++      if (toplevel.workspace.name !== specialWorkspaceName) continue
++    } else if (toplevel.workspace.id !== workspaceId) continue
++    var ipc = toplevel.lastIpcObject
++    if (!ipc || (Number(ipc.fullscreen) & 2) === 0 || !ipc.at || !ipc.size) continue
++    // IPC geometry rounds logical pixels at fractional scales.
++    if (ipc.at[0] <= screen.x + 1 && ipc.at[1] <= screen.y + 1
++        && ipc.at[0] + ipc.size[0] >= screen.x + screen.width - 1
++        && ipc.at[1] + ipc.size[1] >= screen.y + screen.height - 1) return true
++  }
++  return false
++}

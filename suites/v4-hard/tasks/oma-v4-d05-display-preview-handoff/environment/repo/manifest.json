@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "crmne.hyprmoncfg",
+  "name": "hyprmoncfg: Multi-Monitor Manager for Omarchy",
+  "version": "2.16.0",
+  "author": "Carmine Paolino",
+  "license": "MIT",
+  "description": "Plug your monitors in and the right layout comes back. Save a profile per setup and hyprmoncfg applies it automatically on hotplug, on lid open and close, and after suspend. Layout editor with per-display brightness, snapping, per-output scale and sharpness checking, HDR, wide gamut and ICC colour management, mirroring, rotation, and a workspace planner. Profiles match monitors by make, model and serial rather than the port they are plugged into, so moving a cable does not break your layout.",
+  "kinds": [
+    "bar-widget",
+    "service"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml",
+    "service": "PreviewGuard.qml"
+  },
+  "barWidget": {
+    "displayName": "hyprmoncfg",
+    "description": "Multi-monitor layouts that switch themselves on hotplug and lid events.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "schema": [
+      {
+        "key": "showBarIcon",
+        "type": "boolean",
+        "label": "Show bar icon",
+        "description": "Hide the icon when opening layouts from a customized Display menu. The panel and preview service remain available.",
+        "defaultValue": true
+      }
+    ],
+    "defaults": {
+      "showBarIcon": true
+    }
+  },
+  "hyprmoncfg": {
+    "package": "hyprmoncfg",
+    "minimumVersion": "1.24.0",
+    "protocolVersion": 1
+  }
+}

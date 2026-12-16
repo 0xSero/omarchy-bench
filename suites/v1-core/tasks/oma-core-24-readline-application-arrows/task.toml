@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-core-24-readline-application-arrows"
+description = "Restore prefix history after leaving a terminal UI"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "core-desktop", "readline-application-arrows"]
+
+[metadata]
+category = "core-desktop"
+difficulty = "medium"
+source_ref = "https://github.com/omacom/omarchy/pull/22236"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

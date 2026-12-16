@@ -1,0 +1,26 @@
+{
+  "processes": [
+    {
+      "pid": 1,
+      "ppid": 0,
+      "argv": [
+        "mise",
+        "x",
+        "--",
+        "opencode.exe"
+      ],
+      "url": "http://localhost:8000",
+      "vramMiB": 2048
+    }
+  ],
+  "responses": {
+    "http://localhost:8000": {
+      "status": 200,
+      "data": [
+        {
+          "id": "demo"
+        }
+      ]
+    }
+  }
+}

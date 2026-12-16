@@ -1,0 +1,62 @@
+import QtQuick
+import Quickshell
+import "FullscreenInput.js" as FullscreenInput
+
+Item {
+  id: root
+  property bool shutdownPrepared: false
+  property alias testRegion: barWindow.mask
+  QtObject {
+    id: compositor
+    signal rawEvent(var event)
+    property var toplevels: ({values: []})
+    property var active: ({id: 7, hasFullscreen: true})
+    property int monitors: 0
+    property int tops: 0
+    property int workspaces: 0
+    function monitorFor(output) {
+      return {activeWorkspace: active, lastIpcObject: {x: 0, y: 0, specialWorkspace: {name: ""}}}
+    }
+    function refreshMonitors() { monitors++ }
+    function refreshWorkspaces() { workspaces++ }
+    function refreshToplevels() { tops++ }
+  }
+  // HOST_EVENTS
+  Item {
+    id: barWindow
+    property var screen: QtObject {
+      signal geometryChanged()
+      property string name: "test-output"
+      property int width: 800
+      property int height: 600
+    }
+    property bool validScreen: true
+    Item { id: barSurfaceLoader; width: 800; height: 32 }
+    QtObject { id: dragSession; property bool editing: false }
+    // PANEL_BINDINGS
+  }
+  function check(condition, message) { if (!condition) throw Error(message) }
+  Component.onCompleted: Qt.callLater(function() {
+    try {
+      check(testRegion.item === barSurfaceLoader, "initial strip")
+      compositor.toplevels = {values: [{workspace: {id: 7}, lastIpcObject:
+        {fullscreen: 2, at: [0,0], size: [800,600]}}]}
+      check(!testRegion.item, "fullscreen edge")
+      dragSession.editing = true
+      check(testRegion.item === barSurfaceLoader, "editing")
+      dragSession.editing = false
+      compositor.active = {id: 12, hasFullscreen: false}
+      check(testRegion.item === barSurfaceLoader, "workspace transition")
+      for (const name of ["fullscreen","activewindowv2","moveworkspacev2"])
+        compositor.rawEvent({name:name})
+      check(compositor.tops >= 3 && compositor.workspaces >= 3, "stale window snapshot")
+      compositor.rawEvent({name:"activespecial"})
+      check(compositor.monitors > 0, "stale special workspace")
+      const before = [compositor.monitors, compositor.tops]
+      barWindow.screen.geometryChanged()
+      check(compositor.monitors > before[0] && compositor.tops > before[1], "stale geometry")
+      console.log("bound mask and events passed")
+      Qt.exit(0)
+    } catch (e) { console.error(e); Qt.exit(1) }
+  })
+}

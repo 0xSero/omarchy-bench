@@ -1,0 +1,154 @@
+image=sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431 network=none gpu_requests=null tests_rw=false
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_repeated_reload_keeps_kernel_and_pipe_counts_bounded ___________
+
+service = <test_outputs.Session object at 0x74abbd89e660>
+
+    def test_repeated_reload_keeps_kernel_and_pipe_counts_bounded(service):
+        a, b, _ = service.themes
+>       service.activate(a)
+
+/tests/test_outputs.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:97: in activate
+    self.event(theme, "initial")
+/tests/test_outputs.py:92: in event
+    self.expect(f"EVENT\t{file}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74abbd89e660>
+message = 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 0/assets/initial'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 0/assets/initial' missing (exit=None, last=['READY\t/tmp/pytest-of-omarchy/pytest-0/test_repeated_reload_keeps_ker0/theme 0'])
+
+/tests/test_outputs.py:83: Failed
+______________ test_atomic_activation_during_overlapping_requests ______________
+
+service = <test_outputs.Session object at 0x74abbd8b6490>
+
+    def test_atomic_activation_during_overlapping_requests(service):
+        a, blocked, last = service.themes
+>       service.activate(a)
+
+/tests/test_outputs.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:97: in activate
+    self.event(theme, "initial")
+/tests/test_outputs.py:92: in event
+    self.expect(f"EVENT\t{file}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74abbd8b6490>
+message = 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_atomic_activation_during_0/theme 0/assets/initial'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_atomic_activation_during_0/theme 0/assets/initial' missing (exit=None, last=['READY\t/tmp/pytest-of-omarchy/pytest-0/test_atomic_activation_during_0/theme 0'])
+
+/tests/test_outputs.py:83: Failed
+________________ test_killed_worker_reaps_orphans_and_recovers _________________
+
+service = <test_outputs.Session object at 0x74abbd8b6d50>
+
+    def test_killed_worker_reaps_orphans_and_recovers(service):
+        a, blocked, c = service.themes
+>       service.activate(a)
+
+/tests/test_outputs.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:97: in activate
+    self.event(theme, "initial")
+/tests/test_outputs.py:92: in event
+    self.expect(f"EVENT\t{file}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74abbd8b6d50>
+message = 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_killed_worker_reaps_orpha0/theme 0/assets/initial'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_killed_worker_reaps_orpha0/theme 0/assets/initial' missing (exit=None, last=['READY\t/tmp/pytest-of-omarchy/pytest-0/test_killed_worker_reaps_orpha0/theme 0'])
+
+/tests/test_outputs.py:83: Failed
+_________________ test_shutdown_preserves_independent_watcher __________________
+
+service = <test_outputs.Session object at 0x74abbd8a2b10>
+
+    def test_shutdown_preserves_independent_watcher(service):
+        a, _, _ = service.themes
+        unrelated = service.path / "another-application"
+        unrelated.mkdir()
+        with subprocess.Popen(["/usr/sbin/inotifywait", "-m", "-e", "close_write", "--format", "%f", unrelated],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as observer:
+            try:
+                assert "Setting up watches" in observer.stderr.readline()
+                assert "Watches established" in observer.stderr.readline()
+>               service.activate(a)
+
+/tests/test_outputs.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:97: in activate
+    self.event(theme, "initial")
+/tests/test_outputs.py:92: in event
+    self.expect(f"EVENT\t{file}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_outputs.Session object at 0x74abbd8a2b10>
+message = 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_shutdown_preserves_indepe0/theme 0/assets/initial'
+
+    def expect(self, message):
+        end = time.monotonic() + 4
+        seen = []
+        while time.monotonic() < end:
+            try:
+                line = self.messages.get(timeout=max(0.01, end - time.monotonic()))
+            except queue.Empty:
+                break
+            if line == message:
+                return
+            seen.append(line)
+>       pytest.fail(f"{message!r} missing (exit={self.process.poll()}, last={seen[-5:]})")
+E       Failed: 'EVENT\t/tmp/pytest-of-omarchy/pytest-0/test_shutdown_preserves_indepe0/theme 0/assets/initial' missing (exit=None, last=['READY\t/tmp/pytest-of-omarchy/pytest-0/test_shutdown_preserves_indepe0/theme 0'])
+
+/tests/test_outputs.py:83: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_repeated_reload_keeps_kernel_and_pipe_counts_bounded
+FAILED ../tests/test_outputs.py::test_atomic_activation_during_overlapping_requests
+FAILED ../tests/test_outputs.py::test_killed_worker_reaps_orphans_and_recovers
+FAILED ../tests/test_outputs.py::test_shutdown_preserves_independent_watcher
+4 failed in 16.21s
+System tree integrity passed
+test_exit=1 reward=0

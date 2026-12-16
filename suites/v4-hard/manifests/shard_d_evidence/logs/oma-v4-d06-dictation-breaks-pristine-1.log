@@ -1,0 +1,332 @@
+RUN_VERIFIER
+No text to inject (empty after preprocessing)
+No text to inject (empty after preprocessing)
+No text to inject (empty after preprocessing)
+RESULT exit=1 reward=0
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting='auto', chunks=['titre retour à la ligne'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre ' != 'titre\n'
+- titre 
+?      -
++ titre
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting='auto', chunks=['nouveau', 'paragraphe'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'nouveau paragraphe ' != '\n\n'
+- nouveau paragraphe 
++ 
++ 
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting='auto', chunks=['titre', 'nouveau paragraphe', 'suite'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre nouveau paragraphe suite ' != 'titre\n\nsuite '
+- titre nouveau paragraphe suite 
++ titre
++ 
++ suite 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=False, chunks=['titre retour à la ligne'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre' != 'titre\n'
+  titre
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=False, chunks=['nouveau', 'paragraphe'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'nouveau paragraphe' != '\n\n'
+- nouveau paragraphe
++ 
++ 
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=False, chunks=['titre', 'nouveau paragraphe', 'suite'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre nouveau paragraphe suite' != 'titre\n\nsuite'
+- titre nouveau paragraphe suite
++ titre
++ 
++ suite
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=True, chunks=['titre retour à la ligne'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre ' != 'titre\n'
+- titre 
+?      -
++ titre
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=True, chunks=['nouveau', 'paragraphe'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'nouveau paragraphe ' != '\n\n'
+- nouveau paragraphe 
++ 
++ 
++ 
+
+
+======================================================================
+FAIL: test_list_spacing_and_line_breaks (tests.test_text_processing_languages.FrenchStreamTests.test_list_spacing_and_line_breaks) (setting=True, chunks=['titre', 'nouveau paragraphe', 'suite'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 197, in test_list_spacing_and_line_breaks
+    self.assertEqual(actual, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'titre nouveau paragraphe suite ' != 'titre\n\nsuite '
+- titre nouveau paragraphe suite 
++ titre
++ 
++ suite 
+
+
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Titre nouveau paragraphe. Suite.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Titre nouveau paragraphe. Suite.' != 'Titre\n\nSuite.'
+- Titre nouveau paragraphe. Suite.
++ Titre
++ 
++ Suite.
+
+
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Titre nouveau paragraphe, Suite.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Titre nouveau paragraphe, Suite.' != 'Titre\n\nSuite.'
+- Titre nouveau paragraphe, Suite.
++ Titre
++ 
++ Suite.
+
+
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Ouvrez la parenthèse, exemple, fermez la parenthèse, suite')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ouvrez la parenthèse, exemple, fermez la parenthèse, suite' != '(exemple), suite'
+- Ouvrez la parenthèse, exemple, fermez la parenthèse, suite
++ (exemple), suite
+
+
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Ouvrez la parenthèse.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ouvrez la parenthèse.' != '('
+- Ouvrez la parenthèse.
++ (
+
+
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Fermez la parenthèse.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Fermez la parenthèse.' != ')'
+- Fermez la parenthèse.
++ )
+
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='retour à la ligne')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 132, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    self.assertEqual(injector.inject_text(spoken), InjectionOutcome.INJECTED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <InjectionOutcome.SKIPPED: 'skipped'> != <InjectionOutcome.INJECTED: 'injected'>
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='Nouveau paragraphe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('Nouveau paragraphe. ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting='auto', spoken='titre nouveau paragraphe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('titre\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('titre nouveau paragraphe ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=False, spoken='retour à la ligne')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 132, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    self.assertEqual(injector.inject_text(spoken), InjectionOutcome.INJECTED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <InjectionOutcome.SKIPPED: 'skipped'> != <InjectionOutcome.INJECTED: 'injected'>
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=False, spoken='Nouveau paragraphe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('Nouveau paragraphe.', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=False, spoken='titre nouveau paragraphe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('titre\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('titre nouveau paragraphe', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='retour à la ligne')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 132, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    self.assertEqual(injector.inject_text(spoken), InjectionOutcome.INJECTED)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <InjectionOutcome.SKIPPED: 'skipped'> != <InjectionOutcome.INJECTED: 'injected'>
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='Nouveau paragraphe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('Nouveau paragraphe. ', retain=True)
+
+======================================================================
+FAIL: test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space) (setting=True, spoken='titre nouveau paragraphe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_processing_languages.py", line 133, in test_french_spoken_edge_breaks_reach_the_clipboard_without_a_space
+    paste.assert_called_once_with(expected, retain=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 998, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 986, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: _inject_via_clipboard_and_hotkey('titre\n\n', retain=True)
+  Actual: _inject_via_clipboard_and_hotkey('titre nouveau paragraphe ', retain=True)
+
+======================================================================
+FAIL: test_french_punctuation_and_formatting (tests.test_text_injector_injection.SpokenPunctuationPreprocessingTests.test_french_punctuation_and_formatting) (raw='Retour à la ligne. Titre')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.n0zdBOkhZw/project/tests/test_text_injector_injection.py", line 1922, in test_french_punctuation_and_formatting
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Titre' != '\nTitre'
++ 
+  Titre
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.396s
+
+FAILED (failures=24)

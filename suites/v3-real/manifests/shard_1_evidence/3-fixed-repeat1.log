@@ -1,0 +1,5 @@
+image=sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00 network=none gpu_requests=null tests_rw=false
+..........                                                               [100%]
+10 passed in 4.07s
+System tree integrity passed
+test_exit=0 reward=1

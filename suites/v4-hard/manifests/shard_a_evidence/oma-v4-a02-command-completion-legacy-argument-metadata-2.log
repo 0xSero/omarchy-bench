@@ -1,0 +1,10 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - omarchy system completes its arguments beside its subcommands
+ok - hidden nested commands exclude both their name and parent choices
+ok - feature flags still complete their actions
+ok - alias routes complete like commands
+ok - declared subcommands complete and hidden commands are omitted
+ok - declared subcommands complete their own arguments
+   key=value
+not ok - free-form placeholders are not offered as completions
+TEST_EXIT=1 REWARD=0

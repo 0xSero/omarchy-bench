@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+theme=$1
+export LC_ALL=C
+coproc WATCH { exec /usr/sbin/inotifywait -m -r -e close_write -e moved_to --format '%w%f' -- "$theme" 2>&1; }
+fd=${WATCH[0]}
+while IFS= read -r message <&"$fd"; do
+  [[ $message == 'Watches established.' ]] || continue
+  IFS= read -r palette <"$theme/palette"
+  printf 'READY\t%s\n' "$theme"
+  while IFS= read -r path <&"$fd"; do
+    printf 'EVENT\t%s\n' "$path"
+  done
+  break
+done

@@ -1,0 +1,23 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - omarchy system completes its arguments beside its subcommands
+ok - hidden nested commands exclude both their name and parent choices
+ok - feature flags still complete their actions
+ok - alias routes complete like commands
+ok - declared subcommands complete and hidden commands are omitted
+ok - declared subcommands complete their own arguments
+ok - free-form placeholders are not offered as completions
+ok - a pipe joining options does not complete a placeholder or another option
+ok - a choice group completes literals and skips placeholders
+ok - a choice group that goes on past its first word still completes its literals
+ok - font options leave paths and codepoints to default completion
+ok - network commands omit placeholder names
+ok - bare choices complete separately
+ok - _omarchy_complete preserves enabled nullglob
+ok - _omarchy_complete keeps disabled nullglob unset
+ok - an optional choice of subcommands completes without its brackets
+ok - omarchy theme set completes theme names
+ok - omarchy theme set completes after an opening quote
+ok - omarchy-cmd-complete offers what Tab offers
+ok - Tiny discovers a local command with both actions and child routes
+ok - partial multiword route respects the local command's visibility
+TEST_EXIT=0 REWARD=1

@@ -1,0 +1,21 @@
+RUN_VERIFIER
+RESULT exit=1 reward=0
+======================================================================
+FAIL: test_french_recognizer_punctuation_and_aliases (tests.test_text_processing_languages.ProcessingLanguageTests.test_french_recognizer_punctuation_and_aliases) (raw='Titre nouveau paragraphe, Suite.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.RbNsTZUWKx/project/tests/test_text_processing_languages.py", line 101, in test_french_recognizer_punctuation_and_aliases
+    self.assertEqual(preprocess_text(raw, config), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Titre\n\n, Suite.' != 'Titre\n\nSuite.'
+  Titre
+  
+- , Suite.
+? --
++ Suite.
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.434s
+
+FAILED (failures=1)

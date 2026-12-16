@@ -1,0 +1,16 @@
+schema_version = "1.3"
+[task]
+name = "omarchy46/oma-v4-d04-desktop-history-privacy"
+description = "Private values appear on desktop history cards"
+authors = [{ name = "omarchy46-bench" }]
+[metadata]
+difficulty = "hard"
+category = "privacy"
+[agent]
+timeout_sec = 1500
+[verifier]
+timeout_sec = 240
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 300
+os = "linux"

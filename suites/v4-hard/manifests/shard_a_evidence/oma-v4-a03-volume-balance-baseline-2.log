@@ -1,0 +1,12 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - audio-output-set-default reads sink-inputs in the C locale
+ok - audio-output-sink reads sink-inputs in the C locale
+ok - audio-output-switch reads pactl outputs in the C locale
+ok - audio-output-volume reads pactl outputs in the C locale
+unset pactl get-default-sink
+C pactl get-sink-volume alsa_output.speakers
+unset pactl set-sink-mute alsa_output.speakers 0
+unset pactl set-sink-volume alsa_output.speakers 45%
+omarchy-osd -i volume-high -p 45
+not ok - audio-output-volume scales both channels from the louder one
+TEST_EXIT=1 REWARD=0

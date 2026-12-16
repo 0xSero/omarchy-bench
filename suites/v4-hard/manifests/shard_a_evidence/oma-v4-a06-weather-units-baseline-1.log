@@ -1,0 +1,5 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+expected: {"name":"Heemserveen","latitude":52.58167,"longitude":6.56667,"country":"NL"}
+actual:   {"name":"Heemserveen","latitude":52.58167,"longitude":6.56667}
+not ok - weather keeps geo.omarchy.org country code
+TEST_EXIT=1 REWARD=0

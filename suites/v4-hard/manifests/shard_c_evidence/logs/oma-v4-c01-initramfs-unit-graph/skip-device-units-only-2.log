@@ -1,0 +1,34 @@
+SETUP_OK
+1..7
+ok 1 add_systemd_unit follows BindsTo and its transitive dependencies
+not ok 2 add_systemd_unit skips device and specifier dependencies
+# (from function `assert_equal' in file /opt/bats/bats-assert/src/assert_equal.bash, line 40,
+#  in test file /tests/upstream.bats, line 53)
+#   `assert_equal "$(< "$_d_units/lookups")" $'main@.service\nbound.service\nrequired.socket'' failed
+#
+# -- values do not equal --
+# expected (3 lines):
+#   main@.service
+#   bound.service
+#   required.socket
+# actual (4 lines):
+#   main@.service
+#   bound.service
+#   %i.mount
+#   required.socket
+# --
+#
+ok 3 add_systemd_unit stops dependency cycles and retains sibling dependencies
+ok 4 add_systemd_unit scans dependencies again on independent calls
+ok 5 add_systemd_unit follows OnFailure, OnSuccess and .requires dependencies
+ok 6 add_systemd_unit does not pull in Wants dependencies
+not ok 7 an error-handler loop keeps sibling executables and concrete sockets
+# (from function `assert_failure' in file /opt/bats/bats-assert/src/assert_failure.bash, line 71,
+#  in test file /tests/mixed.bats, line 41)
+#   `assert_failure 1' failed
+#
+# -- command succeeded, but it was expected to fail --
+# output : skip@%i.service
+# --
+#
+VERIFIER_EXIT=1 REWARD=0

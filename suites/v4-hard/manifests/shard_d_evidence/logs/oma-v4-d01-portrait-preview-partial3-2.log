@@ -1,0 +1,3 @@
+RUN_VERIFIER
+qml: Error: short card cropped or stretched
+RESULT exit=1 reward=0

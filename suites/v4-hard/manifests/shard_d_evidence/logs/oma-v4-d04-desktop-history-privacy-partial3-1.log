@@ -1,0 +1,7 @@
+RUN_VERIFIER
+RESULT exit=1 reward=0
+Traceback (most recent call last):
+  File "/tests/history.py", line 32, in <module>
+    assert snap['providers']['grok']['sessions'] == 2, snap['providers']['grok']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'present': True, 'sessions': 3, 'active': []}

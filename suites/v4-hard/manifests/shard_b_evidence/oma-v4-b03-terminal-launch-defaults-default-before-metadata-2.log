@@ -1,0 +1,62 @@
+host=eval-host case=default-before-metadata repetition=2 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46
+..FFF...                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_explicit_metadata_wins[X-TerminalArgExec] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_explicit_metadata_wins_X_0')
+key = 'X-TerminalArgExec'
+
+    @pytest.mark.parametrize("key", ["X-TerminalArgExec", "ExecArg", "X-ExecArg"])
+    def test_explicit_metadata_wins(tmp_path, key):
+>       assert (
+            run(tmp_path, "/execarg_default:work.desktop:--other", key=key + "=--entry")[2]
+            == "--entry"
+        )
+E       AssertionError: assert '--other' == '--entry'
+E         
+E         - --entry
+E         + --other
+
+/tests/behavior.py:87: AssertionError
+_____________________ test_explicit_metadata_wins[ExecArg] _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_explicit_metadata_wins_Ex0')
+key = 'ExecArg'
+
+    @pytest.mark.parametrize("key", ["X-TerminalArgExec", "ExecArg", "X-ExecArg"])
+    def test_explicit_metadata_wins(tmp_path, key):
+>       assert (
+            run(tmp_path, "/execarg_default:work.desktop:--other", key=key + "=--entry")[2]
+            == "--entry"
+        )
+E       AssertionError: assert '--other' == '--entry'
+E         
+E         - --entry
+E         + --other
+
+/tests/behavior.py:87: AssertionError
+____________________ test_explicit_metadata_wins[X-ExecArg] ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-omarchy/pytest-0/test_explicit_metadata_wins_X_1')
+key = 'X-ExecArg'
+
+    @pytest.mark.parametrize("key", ["X-TerminalArgExec", "ExecArg", "X-ExecArg"])
+    def test_explicit_metadata_wins(tmp_path, key):
+>       assert (
+            run(tmp_path, "/execarg_default:work.desktop:--other", key=key + "=--entry")[2]
+            == "--entry"
+        )
+E       AssertionError: assert '--other' == '--entry'
+E         
+E         - --entry
+E         + --other
+
+/tests/behavior.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/behavior.py::test_explicit_metadata_wins[X-TerminalArgExec]
+FAILED ../../tests/behavior.py::test_explicit_metadata_wins[ExecArg] - Assert...
+FAILED ../../tests/behavior.py::test_explicit_metadata_wins[X-ExecArg] - Asse...
+3 failed, 5 passed in 0.91s
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:30409ff533344b7a75fa029c19c8eace088041a1837055662f60525ad875af46

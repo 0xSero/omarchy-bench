@@ -1,0 +1,122 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  1.483MB
+Step 1/12 : FROM omarchy-sandbox:4.6
+ ---> 984411c53422
+Step 2/12 : USER root
+ ---> Using cache
+ ---> e878484ce7b4
+Step 3/12 : ENTRYPOINT []
+ ---> Running in 53164a8124e9
+ ---> Removed intermediate container 53164a8124e9
+ ---> 65db202c4838
+Step 4/12 : CMD ["sleep","infinity"]
+ ---> Running in b4eecb937f10
+ ---> Removed intermediate container b4eecb937f10
+ ---> a8b8ac6e645e
+Step 5/12 : ENV HOME=/home/omarchy PYTHONDONTWRITEBYTECODE=1
+ ---> Running in 8d45f33f0c21
+ ---> Removed intermediate container 8d45f33f0c21
+ ---> 39b0eb5fdb5e
+Step 6/12 : RUN pacman -Rdd --noconfirm uwsm
+ ---> Running in 2060dfb91bfc
+
+Package (1)  Old Version  Net Change
+
+uwsm         0.27.3-1      -0.33 MiB
+
+Total Removed Size:  0.33 MiB
+
+:: Do you want to remove these packages? [Y/n] 
+:: Running pre-transaction hooks...
+(1/1) Waiting for limine-snapper-sync to finish...
+:: Processing package changes...
+removing uwsm...
+:: Running post-transaction hooks...
+(1/3) Reloading user manager configuration...
+  Skipped: Current root is not booted.
+(2/3) Arming ConditionNeedsUpdate...
+(3/3) Updating the desktop file MIME type cache...
+ ---> Removed intermediate container 2060dfb91bfc
+ ---> b3d17186a37d
+Step 7/12 : ADD meson.tar.gz /opt/meson/
+ ---> fc51cbf238ba
+Step 8/12 : COPY ninja /usr/local/bin/ninja
+ ---> 1b6bc25eb642
+Step 9/12 : RUN ln -s /opt/meson/meson.py /usr/local/bin/meson
+ ---> Running in 1a8288adab27
+ ---> Removed intermediate container 1a8288adab27
+ ---> cd99e3050be9
+Step 10/12 : WORKDIR /home/omarchy/uwsm
+ ---> Running in c421d6fe9565
+ ---> Removed intermediate container c421d6fe9565
+ ---> 0f6ca24ed1f1
+Step 11/12 : COPY --chown=omarchy:omarchy uwsm/ ./
+ ---> 0671a6e8c5cc
+Step 12/12 : RUN chown omarchy:omarchy . && runuser -u omarchy -- meson setup /tmp/smoke-build -Dman-pages=disabled -Duuctl=enabled --prefix=/tmp/smoke-install && runuser -u omarchy -- meson install -C /tmp/smoke-build && rm -rf /tmp/smoke-build /tmp/smoke-install
+ ---> Running in 8a1f43eeca59
+The Meson build system
+Version: 1.8.5
+Source dir: /home/omarchy/uwsm
+Build dir: /tmp/smoke-build
+Build type: native build
+WARNING: Project does not target a minimum version but uses feature introduced in '1.1': meson.options file. Use meson_options.txt instead
+Project name: uwsm
+Project version: 0.20.0+git.2
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program python3 found: YES (/usr/sbin/python3)
+meson.build:64: WARNING: Project does not target a minimum version but uses feature deprecated since '0.56.0': meson.build_root. use meson.project_build_root() or meson.global_build_root() instead.
+Configuring uwsm using configuration
+Configuring __init__.py with command
+Configuring params.py using configuration
+uwsm/meson.build:77: WARNING: Project does not target a minimum version but uses feature deprecated since '0.56.0': meson.build_root. use meson.project_build_root() or meson.global_build_root() instead.
+uwsm/meson.build:87: WARNING: Project does not target a minimum version but uses feature deprecated since '0.56.0': meson.build_root. use meson.project_build_root() or meson.global_build_root() instead.
+Dependency scdoc skipped: feature man-pages disabled
+Build targets in project: 0
+WARNING: Project specifies no minimum version but uses features which were added in versions:
+ * 1.1: {'meson.options file'}
+WARNING: Deprecated features used:
+ * 0.56.0: {'meson.build_root'}
+
+uwsm 0.20.0+git.2
+
+  User defined options
+    man-pages: disabled
+    prefix   : /tmp/smoke-install
+    uuctl    : enabled
+
+Found ninja-1.12.1 at /usr/local/bin/ninja
+ninja: Entering directory `/tmp/smoke-build'
+ninja: no work to do.
+Installing /tmp/smoke-build/uwsm/uwsm to /tmp/smoke-install/bin
+Installing /home/omarchy/uwsm/uwsm/__init__.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/main.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/dbus.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm/misc.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /tmp/smoke-build/uwsm/params.py to /tmp/smoke-install/share/uwsm/modules/uwsm
+Installing /home/omarchy/uwsm/uwsm-plugins/labwc.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/wayfire.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/sway.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/uwsm-plugins/hyprland.sh to /tmp/smoke-install/share/uwsm/plugins
+Installing /home/omarchy/uwsm/example-units/cliphist.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/cliphist.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/hyprpaper.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/kanshi.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/kanshi.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/swayidle.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/uu2gslice.sh to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar.desktop to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar.service to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/example-units/waybar_override.conf to /tmp/smoke-install/share/doc/uwsm/example-units
+Installing /home/omarchy/uwsm/scripts/uuctl.sh to /tmp/smoke-install/bin
+Installing /home/omarchy/uwsm/scripts/uuctl.desktop to /tmp/smoke-install/share/applications
+Installing /home/omarchy/uwsm/README.md to /tmp/smoke-install/share/doc/uwsm
+Installing /home/omarchy/uwsm/LICENSE to /tmp/smoke-install/share/licenses/uwsm
+ ---> Removed intermediate container 8a1f43eeca59
+ ---> 6bdbf9dee382
+Successfully built 6bdbf9dee382
+Successfully tagged oma-v4-b02-desktop-entry-arguments:shardb
+build_seconds=74 image=sha256:6bdbf9dee382846eb98b76ce94d6861b43027c941550d0f7653cc9d5eee80409

@@ -1,0 +1,43 @@
+RUN_VERIFIER
+qml: MODEL_PASS offscreen QML runtime
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.6iJ9h4C7zy/project/shell.qml"
+  INFO: Shell ID: "ba9f6bc4482684188262f20a4567867d" Path ID "ba9f6bc4482684188262f20a4567867d"
+  INFO: Crash handling disabled.
+  INFO: Saving logs to "/tmp/tmp.6iJ9h4C7zy/runtime/quickshell/by-id/51c9jspt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  WARN quickshell.hyprland.ipc: Error making request: QLocalSocket::ServerNotFoundError request: "j/clients"
+  WARN scene: @Ui/PopupCard.qml[34:3]: Unable to assign [undefined] to double
+  WARN scene: @Spaces.qml[49:3]: Unable to assign [undefined] to QColor
+  WARN scene: @Spaces.qml[48:3]: Unable to assign [undefined] to QColor
+  INFO: Configuration Loaded
+ DEBUG qml: BENCH_PASS rotated and landscape workspace popup
+ok   resolveSettings fills defaults and clamps
+ok   workspaceIds keeps persistent, adds occupied and active, sorted
+ok   workspaceIds hideEmpty keeps only occupied and active
+ok   workspaceLabel
+ok   sortWindows orders by x then y, unknown last
+ok   iconItems groups same app and keeps focused address
+ok   iconItems overflow never hides focused
+ok   focusedLabel uses app name for single window, title for many
+ok   webAppHost parses chromium app classes
+ok   iconPathScore prefers svg then larger png
+ok   stepWorkspace wraps
+ok   mergedEntry keeps id first and applies delta
+ok   showsApps respects master switch and modes
+ok   new settings validate
+ok   normalizeAddress strips 0x and lowercases
+ok   monitorArea removes reserved space in logical coords
+ok   previewLayout scales real positions and puts floating last
+ok   monitorArea handles every rotation before scale and logical reservations
+ok   portrait preview keeps both stacked windows fully visible
+ok   previewDimensions fits portrait workspaces on short or narrow screens
+ok   preview size has the same longest side and area in either orientation
+ok   previewLayout clamps windows hanging off screen
+ok   previewLayout falls back to a grid without positions
+ok   preview settings validate
+ok   appIdCandidates adds the last reverse-DNS segment
+ok   agentStates picks the nearest window and the most urgent state
+ok   parsePids drops junk and init
+RESULT exit=0 reward=1

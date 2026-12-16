@@ -1,0 +1,59 @@
+image=sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66 network=none gpu_requests=null tests_rw=false
+.FFF............                                                         [100%]
+=================================== FAILURES ===================================
+_________________ test_promotion_preserves_live_firmware_order _________________
+
+    def test_promotion_preserves_live_firmware_order():
+        output = switch("confirm", REQUIRED="000C")
+>       assert "exit=0 phase=promoted" in output
+E       AssertionError: assert 'exit=0 phase=promoted' in 'exit=1 phase=trial\nattempt --quiet --bootorder 000C,FFF1,00aB,FFFE,0002,00AB,DEAD\n'
+
+/tests/test_outputs.py:24: AssertionError
+_____________ test_missing_required_entry_never_writes_or_promotes _____________
+
+    def test_missing_required_entry_never_writes_or_promotes():
+        output = switch("confirm", REQUIRED="BAD0")
+>       assert "phase=trial" in output and "exit=0" not in output and "attempt" not in output
+E       AssertionError: assert ('phase=trial' in 'exit=1 phase=trial\nattempt --quiet --bootorder BAD0,FFF1,00aB,FFFE,000C,0002,00AB,DEAD\n' and 'exit=0' not in 'exit=1 phas...,00AB,DEAD\n'
+E         
+E         'exit=0' is contained here:
+E           ,00AB,DEAD and 'attempt' not in 'exit=1 phas...,00AB,DEAD\n'
+E         
+E         'attempt' is contained here:
+E           exit=1 phase=trial
+E           attempt --quiet --bootorder BAD0,FFF1,00aB,FFFE,000C,0002,00AB,DEAD
+E         ? +++++++)
+
+/tests/test_outputs.py:30: AssertionError
+_________________ test_firmware_fallback_restores_saved_order __________________
+
+    def test_firmware_fallback_restores_saved_order():
+>       output = switch("rollback", REQUIRED="000C", SAVED_ORDER="AFFF,0002,B001,00AB,DEAD")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:15: in switch
+    return run("boot-switch-revert-test.sh", *args, **env)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+suite = 'boot-switch-revert-test.sh', args = ('rollback',)
+env = {'REQUIRED': '000C', 'SAVED_ORDER': 'AFFF,0002,B001,00AB,DEAD'}
+
+    def run(suite, *args, **env):
+        result = subprocess.run(["bash", "/tests/" + suite, *args], env=dict(os.environ, **env),
+                                capture_output=True, text=True, timeout=15)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/tests/boot-switch-revert-test.sh', 'rollback'], returncode=1, stdout='', stderr='').returncode
+
+/tests/test_outputs.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_promotion_preserves_live_firmware_order
+FAILED ../tests/test_outputs.py::test_missing_required_entry_never_writes_or_promotes
+FAILED ../tests/test_outputs.py::test_firmware_fallback_restores_saved_order
+3 failed, 13 passed in 1.68s
+System tree integrity passed
+test_exit=1 reward=0

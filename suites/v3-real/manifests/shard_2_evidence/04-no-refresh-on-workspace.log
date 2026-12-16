@@ -1,0 +1,73 @@
+Shibumi baseline error: Quickshell package identity drift: expected quickshell 0.3.2.r7.g2b4501a-15, got quickshell 0.3.2-1
+.....FF.                                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_upstream_fullscreen_contract _______________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_upstream_fullscreen_contr0')
+
+    def test_upstream_fullscreen_contract(tree):
+        # The complete release gate pins another Quickshell package. Execute its exact
+        # fullscreen mask and refresh assertions against the candidate installation.
+        script = SCRIPT.read_text()
+        start = script.index("if [[ $(rg '^[[:space:]]*mask:")
+        end = script.index("for backdrop_contract in", start)
+        binary = tree / "rg"
+        binary.write_bytes(gzip.decompress((TESTS / "tools/rg.gz").read_bytes()))
+        binary.chmod(0o755)
+        proc = run(["bash", "-eu", "-o", "pipefail", "-c",
+                    'fail() { echo "$*" >&2; exit 1; }\n' + script[start:end]], CHECKOUT,
+                   {"PATH": str(tree) + ":" + os.environ["PATH"]})
+>       assert proc.returncode == 0, proc.stdout
+E       AssertionError: bar host does not refresh Hyprland toplevels on fullscreen events
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '-eu', '-o', 'pipefail', '-c', 'fail() { echo "$*" >&2; exit 1; }\nif [[ $(rg \'^[[:spa... on fullscreen events"\n'], returncode=1, stdout='bar host does not refresh Hyprland toplevels on fullscreen events\n').returncode
+
+/tests/test_fullscreen.py:48: AssertionError
+_____________________ test_per_output_bindings_and_events ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_per_output_bindings_and_e0')
+
+    def test_per_output_bindings_and_events(tmp_path):
+        import re
+        plugin = CHECKOUT / "hancore.shibumi.bar"
+        panel = (plugin / "core/BarPanel.qml").read_text()
+        bar = (plugin / "Bar.qml").read_text()
+        def block(pattern, text):
+            match = re.search(pattern, text, re.MULTILINE | re.DOTALL)
+            assert match, pattern
+            return match[0]
+>       host = block(r"^  Connections \{\n    target: Hyprland\n    function onRawEvent\(.*?^  }", bar)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_fullscreen.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pattern = '^  Connections \\{\\n    target: Hyprland\\n    function onRawEvent\\(.*?^  }'
+text = 'pragma ComponentBehavior: Bound\n\nimport QtQuick\nimport Quickshell\nimport Quickshell.Hyprland\nimport Quickshell.I...nel {\n        required property var modelData\n        bar: root\n        screen: modelData\n      }\n    }\n  }\n}\n'
+
+    def block(pattern, text):
+        match = re.search(pattern, text, re.MULTILINE | re.DOTALL)
+>       assert match, pattern
+E       AssertionError: ^  Connections \{\n    target: Hyprland\n    function onRawEvent\(.*?^  }
+E       assert None
+
+/tests/test_fullscreen.py:57: AssertionError
+==================================== PASSES ====================================
+_________________________ test_qml_coverage[upstream] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: fullscreen input regression passed
+_________________________ test_qml_coverage[monitors] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed monitors
+_________________________ test_qml_coverage[rounding] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed rounding
+_________________________ test_qml_coverage[workspace] _________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed workspace
+__________________________ test_qml_coverage[special] __________________________
+----------------------------- Captured stdout call -----------------------------
+qml6: coverage passed special
+2 failed, 6 passed in 0.66s
+verifier_rc=1 reward=0

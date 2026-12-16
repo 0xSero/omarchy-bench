@@ -1,0 +1,36 @@
+{
+  "label": "hard_claude_haiku5_5",
+  "agent": "claude",
+  "model": "claude-haiku-5-5",
+  "completed": 30,
+  "passed": 25,
+  "pass_rate": 0.8333,
+  "by_category": {
+    "deep-systems": {
+      "passed": 9,
+      "total": 10,
+      "rate": 0.9
+    },
+    "plugin-runtime": {
+      "passed": 7,
+      "total": 10,
+      "rate": 0.7
+    },
+    "security-marketplace": {
+      "passed": 9,
+      "total": 10,
+      "rate": 0.9
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 25,
+      "total": 30,
+      "rate": 0.8333
+    }
+  },
+  "statuses": {
+    "ok": 30
+  },
+  "updated_at": "2026-12-07T18:22:53-0500"
+}

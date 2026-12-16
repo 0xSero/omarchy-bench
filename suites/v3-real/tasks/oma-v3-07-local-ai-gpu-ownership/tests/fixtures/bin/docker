@@ -1,0 +1,13 @@
+#!/bin/bash
+case "$1" in
+  info) echo '[]|{"nvidia":{}}';;
+  ps) echo '2fb1ae';;
+  inspect)
+    case "$*" in
+      *HostConfig*) jq -nc --arg format "$*" '{devices:[],requests:[{Driver:"nvidia",Count:0,DeviceIDs:["2"],Capabilities:[["gpu"]]}],privileged:false} + (if ($format|contains(".Name")) then {name:"/render-team"} else {} end)';;
+      *NetworkSettings*) echo 192.0.2.4;;
+      *) exit 1;;
+    esac;;
+  network) echo false;;
+  *) exit 99;;
+esac

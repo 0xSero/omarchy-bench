@@ -1,0 +1,33 @@
+PASS packaged Omarchy integrity
+ok - a foreign render-node allocation reserves only that Intel card
+ok - run refuses an occupied Intel card with unknown VRAM use
+ok - a whole DRI allocation reserves all Intel cards
+ok - NVIDIA device requests reserve only the requested index
+ok - run refuses a requested NVIDIA card even with low VRAM use
+ok - an all-GPU request reserves every NVIDIA card
+ok - unresolved NVIDIA UUIDs conservatively reserve NVIDIA cards
+ok - privileged containers reserve every exposed GPU
+ok - the container holding a card is named on it, without its leading slash
+ok - a container without GPUs leaves all cards free
+ok - an empty daemon leaves all cards free
+ok - a card that drives a display is offered after the one that does not
+ok - the display card is still offered when it is the only one free
+ok - without display information the cards keep their order
+ok - a daemon failure cannot turn held cards into free cards
+ok - an inspection failure cannot turn held cards into free cards
+ok - mixed live CLI snapshot keeps free, managed and external allocations on their cards without waking the suspended board
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.leFzIDhOaF/panel/shell.qml"
+  INFO: Shell ID: "20081e2580010b671d1ffcf60d342e6d" Path ID "20081e2580010b671d1ffcf60d342e6d"
+  INFO: Saving logs to "/tmp/tmp.leFzIDhOaF/runtime/quickshell/by-id/2vee2qpt/log.qslog"
+  WARN: $HYPRLAND_INSTANCE_SIGNATURE is unset. Cannot connect to hyprland.
+  INFO: Configuration Loaded
+  WARN: This plugin does not support setting window masks
+  WARN: Qt.btoa(string): This method is deprecated. Its output differs from the common Web API. Use the overloads that take array-likes.
+  WARN: Qt.btoa(string): This method is deprecated. Its output differs from the common Web API. Use the overloads that take array-likes.
+  WARN: Qt.btoa(string): This method is deprecated. Its output differs from the common Web API. Use the overloads that take array-likes.
+  WARN: Qt.btoa(string): This method is deprecated. Its output differs from the common Web API. Use the overloads that take array-likes.
+  WARN: Qt.btoa(string): This method is deprecated. Its output differs from the common Web API. Use the overloads that take array-likes.
+ ERROR qml: FAIL ownership: Error: wrong owner on RTX 3090 · nvidia:3: taken by another program · 8.9 GB
+REWARD=0

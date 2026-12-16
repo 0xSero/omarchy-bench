@@ -1,0 +1,53 @@
+{
+  "images_removed": [
+    {
+      "tag": "oma-v4-c01-initramfs-unit-graph:shardc",
+      "id": "sha256:cf8ba71cb7e713e2aa10c2cfd272a3534d20ddfd9b11f283dc9771c467510386",
+      "output": "Untagged: oma-v4-c01-initramfs-unit-graph:shardc\nDeleted: sha256:cf8ba71cb7e713e2aa10c2cfd272a3534d20ddfd9b11f283dc9771c467510386"
+    },
+    {
+      "tag": "oma-v4-c02-yay-repository-priority:shardc",
+      "id": "sha256:a068739815e1691c9db10bb73c0eaf59c144cd31417368fa570b2bb06baeedd8",
+      "output": "Untagged: oma-v4-c02-yay-repository-priority:shardc\nDeleted: sha256:a068739815e1691c9db10bb73c0eaf59c144cd31417368fa570b2bb06baeedd8"
+    },
+    {
+      "tag": "oma-v4-c03-fzf-highlight-order:shardc",
+      "id": "sha256:7456ad14b0aa01485eaba18ad93e271382a87f4f405315f3442a4bb1e16ebce6",
+      "output": "Untagged: oma-v4-c03-fzf-highlight-order:shardc\nDeleted: sha256:7456ad14b0aa01485eaba18ad93e271382a87f4f405315f3442a4bb1e16ebce6"
+    },
+    {
+      "tag": "oma-v4-c04-relocatable-fstab:shardc",
+      "id": "sha256:45e4b1cd5cd9fa563d822c37048f9a3048e0b69344fbb3e58735bea57c302c8f",
+      "output": "Untagged: oma-v4-c04-relocatable-fstab:shardc\nDeleted: sha256:45e4b1cd5cd9fa563d822c37048f9a3048e0b69344fbb3e58735bea57c302c8f"
+    },
+    {
+      "tag": "oma-v4-c05-snapshot-hook-state:shardc",
+      "id": "sha256:099834af187d70d7ea7b9dc940f523daa5140b07561615b284d8b0d89f04e910",
+      "output": "Untagged: oma-v4-c05-snapshot-hook-state:shardc\nDeleted: sha256:099834af187d70d7ea7b9dc940f523daa5140b07561615b284d8b0d89f04e910"
+    },
+    {
+      "tag": "oma-v4-c06-initramfs-package-hooks:shardc",
+      "id": "sha256:d334fd3b45560d89cb12528489400b41448b225b96d2b706a87eb234d98b8115",
+      "output": "Untagged: oma-v4-c06-initramfs-package-hooks:shardc\nDeleted: sha256:d334fd3b45560d89cb12528489400b41448b225b96d2b706a87eb234d98b8115"
+    }
+  ],
+  "known_build_image_ids_checked": [
+    "sha256:04241037372de595cde513747bf9038f81856c14294cc700f1f92bd37e9bdff4",
+    "sha256:099834af187d70d7ea7b9dc940f523daa5140b07561615b284d8b0d89f04e910",
+    "sha256:1c6102a2ccf22f902c93dc76f70a728b04076758dcf11d0f31305316a3b96d4b",
+    "sha256:3372e0652b535a3d91ea86ef653e9099c1c765e5352e035896f15af418afa196",
+    "sha256:3abb7ff7e928b903467cb0a36cd3a92c976825f0ecc4423e21faf212a50c2c7d",
+    "sha256:42c6841d55d01eb11ee802ec2b78fe131ff72e25727d78cb68d8f73ca6aab156",
+    "sha256:45e4b1cd5cd9fa563d822c37048f9a3048e0b69344fbb3e58735bea57c302c8f",
+    "sha256:680b43f736e4b75d78c6627a64d81effe9efdec07c7be776d0cfabe6a003e776",
+    "sha256:7456ad14b0aa01485eaba18ad93e271382a87f4f405315f3442a4bb1e16ebce6",
+    "sha256:795bce21d1e65d966996e5065ff4070bb295e26ebff0124cf6613e554a398989",
+    "sha256:878e36d5fa4314978254c23b2a255281714c5df84d7b077db6859b8c95c191fe",
+    "sha256:a068739815e1691c9db10bb73c0eaf59c144cd31417368fa570b2bb06baeedd8",
+    "sha256:a2c0b6124f73af713bc00b440f63075000c7891eb05da7fa5e52a6b0790307af",
+    "sha256:cf8ba71cb7e713e2aa10c2cfd272a3534d20ddfd9b11f283dc9771c467510386",
+    "sha256:d334fd3b45560d89cb12528489400b41448b225b96d2b706a87eb234d98b8115"
+  ],
+  "remaining_shard_c_images": [],
+  "remaining_shard_c_containers": []
+}

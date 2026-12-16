@@ -1,0 +1,5 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - omarchy system completes its arguments beside its subcommands
+gpu
+not ok - hidden nested commands exclude both their name and parent choices
+TEST_EXIT=1 REWARD=0

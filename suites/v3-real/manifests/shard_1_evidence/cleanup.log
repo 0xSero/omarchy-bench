@@ -1,0 +1,9 @@
+2026-12-08T10:29:20+00:00
+Untagged: shard1-e6yxa7gp:1
+Deleted: sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431
+Untagged: shard1-e6yxa7gp:2
+Deleted: sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66
+Untagged: shard1-e6yxa7gp:3
+Deleted: sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00
+remaining shard containers=0 images=0 staging_directory=absent
+base=sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c

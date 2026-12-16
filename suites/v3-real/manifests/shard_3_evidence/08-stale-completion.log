@@ -1,0 +1,15 @@
+PASS packaged Omarchy integrity
+...                                                                      [100%]
+3 passed in 0.15s
+Quickshell authorization integration passed.
+Quickshell startup identity integration passed.
+  WARN: [31mQuickshell was built against Qt 6.12.0 but the system has updated to Qt 6.12.1 without rebuilding the package. This is likely to cause crashes, so the quickshell package must be rebuilt.
+
+  INFO: Launching config: "/tmp/tmp.SwLEJz4TCH/shell.qml"
+  INFO: Shell ID: "cf34d42e08efe082ea050c27e71b5f76" Path ID "cf34d42e08efe082ea050c27e71b5f76"
+  INFO: Saving logs to "/tmp/tmp.LsPk0e1YDL/quickshell/by-id/f1y92qpt/log.qslog"
+  INFO: Configuration Loaded
+  WARN scene: @shell.qml[22:-1]: Error: Stale completion survived generation change
+  WARN scene: @shell.qml[42:-1]: Error: Helper busy or stale completion observed
+  WARN scene: @shell.qml[50:-1]: Error: Queued speaker controls never drained
+REWARD=0

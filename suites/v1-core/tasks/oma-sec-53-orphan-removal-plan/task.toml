@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-sec-53-orphan-removal-plan"
+description = "Find dependency-only packages unreachable from explicit or protected roots."
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "security-sysops", "orphan-removal-plan"]
+
+[metadata]
+category = "security-sysops"
+difficulty = "medium"
+source_ref = "Omarchy 4.6 scenario: offline pacman dependency audit prior to orphan cleanup"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

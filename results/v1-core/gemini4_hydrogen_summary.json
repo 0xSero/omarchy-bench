@@ -1,0 +1,43 @@
+{
+  "label": "gemini4_hydrogen",
+  "agent": "antigravity",
+  "model": "gemini-4-hydrogen",
+  "completed": 80,
+  "passed": 78,
+  "pass_rate": 0.975,
+  "by_category": {
+    "core-desktop": {
+      "passed": 27,
+      "total": 27,
+      "rate": 1.0
+    },
+    "plugins-ai-apps": {
+      "passed": 25,
+      "total": 26,
+      "rate": 0.9615
+    },
+    "security-sysops": {
+      "passed": 26,
+      "total": 27,
+      "rate": 0.963
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "hard": {
+      "passed": 22,
+      "total": 23,
+      "rate": 0.9565
+    },
+    "medium": {
+      "passed": 47,
+      "total": 48,
+      "rate": 0.9792
+    }
+  },
+  "updated_at": "2026-12-07T13:05:11-0500"
+}

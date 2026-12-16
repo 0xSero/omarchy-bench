@@ -1,0 +1,8 @@
+SETUP_OK
+PASS yay -Ss --topdown staging extra overlay
+Traceback (most recent call last):
+  File "/tests/cli.py", line 41, in <module>
+    assert pairs==expected, (ordered,direction,pairs,expected,result.stdout,result.stderr)
+           ^^^^^^^^^^^^^^^
+AssertionError: (('staging', 'extra', 'overlay'), '--bottomup', [('overlay', 'paperclip'), ('extra', 'paperclip'), ('staging', 'paperclip'), ('extra', 'paper'), ('overlay', 'paper'), ('staging', 'paper')], [('overlay', 'paperclip'), ('extra', 'paperclip'), ('staging', 'paperclip'), ('overlay', 'paper'), ('extra', 'paper'), ('staging', 'paper')], '\x1b[1m\x1b[33m -> \x1b[0m\x1b[0mAvoid running yay as root/sudo.\noverlay/paperclip 1-1 (0.0 B 0.0 B) \n    A local search fixture\nextra/paperclip 1-1 (0.0 B 0.0 B) \n    A local search fixture\nstaging/paperclip 1-1 (0.0 B 0.0 B) \n    A local search fixture\nextra/paper 1-1 (0.0 B 0.0 B) \n    A local search fixture\noverlay/paper 1-1 (0.0 B 0.0 B) \n    A local search fixture\nstaging/paper 1-1 (0.0 B 0.0 B) \n    A local search fixture\n', '')
+VERIFIER_EXIT=1 REWARD=0

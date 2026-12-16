@@ -1,0 +1,482 @@
+[
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d01-portrait-preview",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d02-terminal-badge-ownership",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d03-trackpad-identity",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d04-desktop-history-privacy",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d05-display-preview-handoff",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "pristine",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "pristine",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "oracle",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "oracle",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=0 reward=1",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial1",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial1",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial2",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial2",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial3",
+    "repeat": 1,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  },
+  {
+    "task": "oma-v4-d06-dictation-breaks",
+    "mode": "partial3",
+    "repeat": 2,
+    "docker_exit": 0,
+    "result": "RESULT exit=1 reward=0",
+    "accepted": true
+  }
+]

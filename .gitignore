@@ -1,0 +1,22 @@
+# --- Hydrated external assets (restored by scripts, never committed) ---
+# scripts/hydrate_checkouts.sh
+suites/v4-hard/tasks/*/environment/checkout.tar.gz
+# scripts/prepare_toolchains.sh
+suites/v4-hard/tasks/*/environment/go-linux-amd64.tar.gz
+suites/v4-hard/tasks/*/environment/go-1.27.1-linux-x64.tar.gz
+suites/v4-hard/tasks/*/environment/node.gz
+suites/v4-hard/tasks/*/environment/bun.gz
+suites/v4-hard/tasks/*/environment/*.part
+/.cache/
+
+# --- Raw run artifacts (only *_summary.json files are committed) ---
+results/*/*.jsonl
+results/*/transcripts/
+results/*/.*.lock
+/logs/
+
+# --- Python / OS junk ---
+__pycache__/
+*.py[cod]
+/.venv/
+.DS_Store

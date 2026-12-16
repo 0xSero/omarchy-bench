@@ -1,0 +1,1111 @@
+{
+  "shard": "a",
+  "verified_at_utc": "2026-12-09T18:27:20.003020+00:00",
+  "upstream": {
+    "url": "https://github.com/omacom/omarchy",
+    "branch": "quattro",
+    "checked_head": "e828d50c00739abde15ceeb8d783971447ce324f"
+  },
+  "live_host": "eval-host",
+  "staging_path": "/tmp/v4-sharda-verify",
+  "base_image": "omarchy-sandbox:4.6",
+  "base_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+  "harbor": {
+    "version": "0.18.0",
+    "schema_version": "1.3",
+    "schema_check": "All six task directories parsed using harbor.models.task.task.Task. Trials invoked the mounted /tests/test.sh in Docker."
+  },
+  "verification": {
+    "runner": "manifests/shard_a_evidence/runmatrix.py",
+    "runtime": "manifests/shard_a_evidence/runtime.json",
+    "cleanup": "manifests/shard_a_evidence/cleanup.log",
+    "behavior": "Each baseline, oracle and three independent partial patches ran twice in fresh containers. Cases run as omarchy. Test exit and reward are collected independently. External hardware and providers are stubbed. Trials use the checked-in behavioral suites from each fix plus benchmark-specific regressions.",
+    "container": "Local images, --network=none on build and run, --runtime=runc, --cpus=1, --memory=1g and /tests read-only. Each trial checked for loopback only, no GPU devices and no Docker socket.",
+    "stage_identity": "SHA256 over sorted relative paths, four-digit octal permission bits and file SHA256 separated by tabs, one LF per record. Remote and local task digests matched.",
+    "fixture_identity": "Full Git archive of the first parent. All tracked paths, blob hashes, symlink targets and executable bits were checked locally. A new temporary index in each image reproduced the parent Git tree ID.",
+    "fixture_loc_definition": "Total split lines in non-symlink, NUL-free UTF-8 tracked files. Core counts scripts and JS, Lua, QML, shell and Python files under bin, install, migrations, shell and default.",
+    "test_count_definition": "Number of named ok assertions emitted by an oracle. A named assertion may check multiple conditions.",
+    "overlap": "Compared task inventory across prior suites and upstream provenance of v3 fixes; all six fix SHAs and PRs are distinct.",
+    "difficulty": "Mutation results measure verifier discrimination. Frontier model pass rates were not measured."
+  },
+  "tasks": [
+    {
+      "fixture_loc": 754114,
+      "core_implementation_loc": 194811,
+      "fixture_files_count": 6027,
+      "fixture_archive_sha256": "5d609ac19be0ca4b07aa897ac2bbf73ba9565e770157769391f4a324899d839c",
+      "id": "oma-v4-a01-launcher-terminal",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "5dbc2cd3e9e132215727f65939c9f449956785c4",
+      "fixture_tree_sha": "d69060a00fe34df67a670d4d3f4bb4291066729e",
+      "fix_shas": [
+        "60669abc74372a59638076e1c11a7523e2eabaf8"
+      ],
+      "fix_prs": [
+        21624
+      ],
+      "upstream_commits": [
+        {
+          "sha": "60669abc74372a59638076e1c11a7523e2eabaf8",
+          "url": "https://github.com/omacom/omarchy/commit/60669abc74372a59638076e1c11a7523e2eabaf8",
+          "pr_url": "https://github.com/omacom/omarchy/pull/21624",
+          "subject": "Ignore OSC 3008 metadata in omarchy-cmd-run output detection (#21624)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-cmd-run",
+        "test/shell.d/cmd-run-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/cmd-run-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-build.log",
+      "why_hard": "The decision to attach spans fragmented reads, buffered replay, EOF and child status. A parser that handles only complete records or suppresses an entire mixed chunk loses visible output.",
+      "mutations": {
+        "discard-truncation": {
+          "change": "Ignore incomplete session metadata even after the command exits.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a01-launcher-terminal-discard-truncation.patch",
+          "sha256": "50e7cd8494d12f0286078aaec1907e1ce1691a288f37ce1c7677d86cff6bb8c2",
+          "applies_to": "fixture"
+        },
+        "forget-fragments": {
+          "change": "Recognize complete control sequences within each read but forget any prefix from the previous read.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a01-launcher-terminal-forget-fragments.patch",
+          "sha256": "14f4ca93a28da35b4455c7b0e408a76dc4e75086eba53f988b6a1281ab6a555d",
+          "applies_to": "fixture"
+        },
+        "ignore-trailing-output": {
+          "change": "Suppress a whole chunk when it starts with one valid metadata sequence.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a01-launcher-terminal-ignore-trailing-output.patch",
+          "sha256": "72227ce5571cb71453aa285f8321e7159229335916718c604b767d1564fdaaf0",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "OSC 3008 metadata alone must not open a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-baseline-1.log",
+          "log_sha256": "295215b62b82f0b5041cfb6be76c7e947598f802c3ce0bc55ce1081d4d8151be"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "OSC 3008 metadata alone must not open a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-baseline-2.log",
+          "log_sha256": "5f60ecc9a147be1843ec703af094a89d67a993e58b2a242fb1a55ba995bb4aca"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 12,
+          "failure": null,
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-oracle-1.log",
+          "log_sha256": "8db1fbddb1af51e88a1ae1b626e5dbd4b73e7f3f662079a9a261944b08dbedbe"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 12,
+          "failure": null,
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-oracle-2.log",
+          "log_sha256": "8db1fbddb1af51e88a1ae1b626e5dbd4b73e7f3f662079a9a261944b08dbedbe"
+        },
+        {
+          "case": "discard-truncation",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "unterminated OSC 3008 opens a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-discard-truncation-1.log",
+          "log_sha256": "9f7a3071110c038dc3eee1ac4dcd8abe5327d46f4eda49300e0727549ba79bf3"
+        },
+        {
+          "case": "discard-truncation",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "unterminated OSC 3008 opens a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-discard-truncation-2.log",
+          "log_sha256": "9f7a3071110c038dc3eee1ac4dcd8abe5327d46f4eda49300e0727549ba79bf3"
+        },
+        {
+          "case": "forget-fragments",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "OSC 3008 metadata alone must not open a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-forget-fragments-1.log",
+          "log_sha256": "becae9682a1db64bc23ee7eb600b19a61994ba0ea5e486d8e863aa1a1c4c881c"
+        },
+        {
+          "case": "forget-fragments",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 7,
+          "failure": "OSC 3008 metadata alone must not open a terminal",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-forget-fragments-2.log",
+          "log_sha256": "112b35260a15db41b2335277582371cda617cf789f40c8fad03ddf5b398ff85a"
+        },
+        {
+          "case": "ignore-trailing-output",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 10,
+          "failure": "an unrelated OSC following metadata disappeared",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-ignore-trailing-output-1.log",
+          "log_sha256": "8a77cc4295b0ecb714fa0d176630e9500953f56694d6adf775ad4bf775bcb3a4"
+        },
+        {
+          "case": "ignore-trailing-output",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 10,
+          "failure": "an unrelated OSC following metadata disappeared",
+          "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+          "log": "manifests/shard_a_evidence/oma-v4-a01-launcher-terminal-ignore-trailing-output-2.log",
+          "log_sha256": "8a77cc4295b0ecb714fa0d176630e9500953f56694d6adf775ad4bf775bcb3a4"
+        }
+      ],
+      "staged_task_tree_sha256": "8179d28a70f2361d05ef1435437551e4f68290ea0443c829bcd38118f95b0a87",
+      "test_count": 12
+    },
+    {
+      "fixture_loc": 751460,
+      "core_implementation_loc": 194243,
+      "fixture_files_count": 6018,
+      "fixture_archive_sha256": "fc08f49241b5626dd49b3afbcf7faa3cb1df9045ef2b112212f75cddb3dde210",
+      "id": "oma-v4-a02-command-completion",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "9d08b1bcc840e6c36653bd7b99cf3d2ad8ab0df0",
+      "fixture_tree_sha": "e85b30216bd6f8301dd01307dec487e13aa144b2",
+      "fix_shas": [
+        "04b97e984e5d16b8bb238c7d95583a5e1a601c27"
+      ],
+      "fix_prs": [
+        17714
+      ],
+      "upstream_commits": [
+        {
+          "sha": "04b97e984e5d16b8bb238c7d95583a5e1a601c27",
+          "url": "https://github.com/omacom/omarchy/commit/04b97e984e5d16b8bb238c7d95583a5e1a601c27",
+          "pr_url": "https://github.com/omacom/omarchy/pull/17714",
+          "subject": "Complete a command's arguments beside its subcommands, and alias routes (#17714)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-camera-tuning",
+        "bin/omarchy-dev-font",
+        "bin/omarchy-network-ethernet",
+        "bin/omarchy-network-wifi",
+        "default/bash/completions",
+        "test/shell.d/bash-completions-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/bash-completions-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-build.log",
+      "why_hard": "Nested executables, aliases, visibility and argument grammar contribute candidates at the same cursor. The command-line and launcher interfaces must agree for a locally supplied command.",
+      "mutations": {
+        "expose-hidden-routes": {
+          "change": "Treat every executable child as a public completion candidate.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a02-command-completion-expose-hidden-routes.patch",
+          "sha256": "245af282ba8f8c56f1e1eca02b09719c797e12cf40206a6f38fd2f0a37ad3d92",
+          "applies_to": "fixture"
+        },
+        "legacy-argument-metadata": {
+          "change": "Improve completion parsing but leave the ambiguous command declarations unchanged.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a02-command-completion-legacy-argument-metadata.patch",
+          "sha256": "c506950b88b94308434858bf19e5f839582844d2873521db4fc6c749293205b1",
+          "applies_to": "fixture"
+        },
+        "no-alias-routes": {
+          "change": "Merge arguments and executable children without discovering independently declared aliases.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a02-command-completion-no-alias-routes.patch",
+          "sha256": "b005becbbd89db3a17830b71969e87464f4a3cff1de453c087fdab32460b0ab2",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 0,
+          "failure": "omarchy system completes logout",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-baseline-1.log",
+          "log_sha256": "f0c42086b405e9a772f438388a73872655dba9b7b9fe9065992e9db3326cf52c"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 0,
+          "failure": "omarchy system completes logout",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-baseline-2.log",
+          "log_sha256": "f0c42086b405e9a772f438388a73872655dba9b7b9fe9065992e9db3326cf52c"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 21,
+          "failure": null,
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-oracle-1.log",
+          "log_sha256": "249c8563533614bb446f281b3dca1a4f34528427d63bc26239cca333a927582b"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 21,
+          "failure": null,
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-oracle-2.log",
+          "log_sha256": "249c8563533614bb446f281b3dca1a4f34528427d63bc26239cca333a927582b"
+        },
+        {
+          "case": "expose-hidden-routes",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 1,
+          "failure": "hidden nested commands exclude both their name and parent choices",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-expose-hidden-routes-1.log",
+          "log_sha256": "31b68cb7c7c668ba54c237b4f743a2fc99e4110071973940629bba679437e4b9"
+        },
+        {
+          "case": "expose-hidden-routes",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 1,
+          "failure": "hidden nested commands exclude both their name and parent choices",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-expose-hidden-routes-2.log",
+          "log_sha256": "31b68cb7c7c668ba54c237b4f743a2fc99e4110071973940629bba679437e4b9"
+        },
+        {
+          "case": "legacy-argument-metadata",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "free-form placeholders are not offered as completions",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-legacy-argument-metadata-1.log",
+          "log_sha256": "3cd4918eb5bd57b5d0cd16efbbbdcd2f197a498f09c42b6a8968927ccf7f2e45"
+        },
+        {
+          "case": "legacy-argument-metadata",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "free-form placeholders are not offered as completions",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-legacy-argument-metadata-2.log",
+          "log_sha256": "3cd4918eb5bd57b5d0cd16efbbbdcd2f197a498f09c42b6a8968927ccf7f2e45"
+        },
+        {
+          "case": "no-alias-routes",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 3,
+          "failure": "omarchy re completes the reboot alias",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-no-alias-routes-1.log",
+          "log_sha256": "2aadf12602019683d6a5e30071203c36e4fd3b68b8ccc6ffd502c602afd02607"
+        },
+        {
+          "case": "no-alias-routes",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 3,
+          "failure": "omarchy re completes the reboot alias",
+          "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+          "log": "manifests/shard_a_evidence/oma-v4-a02-command-completion-no-alias-routes-2.log",
+          "log_sha256": "2aadf12602019683d6a5e30071203c36e4fd3b68b8ccc6ffd502c602afd02607"
+        }
+      ],
+      "staged_task_tree_sha256": "257b4c3115ed924a48168d56e4e35e65fb8227429ed0c67a8ecc47b70595f719",
+      "test_count": 21
+    },
+    {
+      "fixture_loc": 754496,
+      "core_implementation_loc": 194986,
+      "fixture_files_count": 6030,
+      "fixture_archive_sha256": "c31bfdccb7604318301b69abfe52a495536968416fa67743144730de16eaf149",
+      "id": "oma-v4-a03-volume-balance",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "917d859e94ebefe9f7b810bdd9ee0d0d415aeb01",
+      "fixture_tree_sha": "08cc3ae4494cf8ed7fb471a71ed19e280d8a0b76",
+      "fix_shas": [
+        "9d4db7841d0ebae9a4986bbeacd664140c5d00b7"
+      ],
+      "fix_prs": [
+        21172
+      ],
+      "upstream_commits": [
+        {
+          "sha": "9d4db7841d0ebae9a4986bbeacd664140c5d00b7",
+          "url": "https://github.com/omacom/omarchy/commit/9d4db7841d0ebae9a4986bbeacd664140c5d00b7",
+          "pr_url": "https://github.com/omacom/omarchy/pull/21172",
+          "subject": "Preserve speaker balance when adjusting output volume (#21172)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-audio-output-volume",
+        "test/shell.d/audio-pactl-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/audio-pactl-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-build.log",
+      "why_hard": "The implementation must preserve channel ratios in raw mixer units, find the peak irrespective of order, handle silent and large layouts, and avoid unmuting on a failed write.",
+      "mutations": {
+        "first-channel-reference": {
+          "change": "Scale the entire mix against the first channel instead of the loudest.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a03-volume-balance-first-channel-reference.patch",
+          "sha256": "da4ca0decce460266f1a6540029ae72dd1e5ef51f6a0fa838a4d067ba8bc9238",
+          "applies_to": "fixture"
+        },
+        "stereo-only": {
+          "change": "Preserve ratios for mono and stereo sinks, then use a scalar volume on larger channel maps.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a03-volume-balance-stereo-only.patch",
+          "sha256": "3850fe4616985c0b304526c58af91208c99247d0434a399f964998a270e17a27",
+          "applies_to": "fixture"
+        },
+        "unmute-first": {
+          "change": "Unmute before attempting the new per-channel volume write.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a03-volume-balance-unmute-first.patch",
+          "sha256": "62d32cf95d3e82527b62297395530e8b00f870d23d0bf69cdc1c3fa9d9a9694f",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 4,
+          "failure": "audio-output-volume scales both channels from the louder one",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-baseline-1.log",
+          "log_sha256": "e37d9b9cee633e70095cab736967413699c146c24c498aba39a44cfcd3caea0c"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 4,
+          "failure": "audio-output-volume scales both channels from the louder one",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-baseline-2.log",
+          "log_sha256": "e37d9b9cee633e70095cab736967413699c146c24c498aba39a44cfcd3caea0c"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 22,
+          "failure": null,
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-oracle-1.log",
+          "log_sha256": "d4ce4eab40fbd2ba085d5b3dd1e7b0a57d66147a07e808c71c436ce249f24cfa"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 22,
+          "failure": null,
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-oracle-2.log",
+          "log_sha256": "d4ce4eab40fbd2ba085d5b3dd1e7b0a57d66147a07e808c71c436ce249f24cfa"
+        },
+        {
+          "case": "first-channel-reference",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 4,
+          "failure": "audio-output-volume scales both channels from the louder one",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-first-channel-reference-1.log",
+          "log_sha256": "29d77f7b7afac58a9d33af68f790dd8ccfb16d45431db98bf9d650b8437a7f83"
+        },
+        {
+          "case": "first-channel-reference",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 4,
+          "failure": "audio-output-volume scales both channels from the louder one",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-first-channel-reference-2.log",
+          "log_sha256": "29d77f7b7afac58a9d33af68f790dd8ccfb16d45431db98bf9d650b8437a7f83"
+        },
+        {
+          "case": "stereo-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 20,
+          "failure": "four-channel peak clamp changed the balance",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-stereo-only-1.log",
+          "log_sha256": "1e73be7fca5ae0038889f4076d313badabab4e69436224a571695fefcd77e7a9"
+        },
+        {
+          "case": "stereo-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 20,
+          "failure": "four-channel peak clamp changed the balance",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-stereo-only-2.log",
+          "log_sha256": "1e73be7fca5ae0038889f4076d313badabab4e69436224a571695fefcd77e7a9"
+        },
+        {
+          "case": "unmute-first",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 21,
+          "failure": "failed mixer write unmuted or displayed success",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-unmute-first-1.log",
+          "log_sha256": "55370eb7a682d0e2179b0bf374444b257a8b741b7450a8aaf310ba8ecaa4b251"
+        },
+        {
+          "case": "unmute-first",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 21,
+          "failure": "failed mixer write unmuted or displayed success",
+          "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+          "log": "manifests/shard_a_evidence/oma-v4-a03-volume-balance-unmute-first-2.log",
+          "log_sha256": "55370eb7a682d0e2179b0bf374444b257a8b741b7450a8aaf310ba8ecaa4b251"
+        }
+      ],
+      "staged_task_tree_sha256": "e4f951e2d48aea875356b7541c80959c23e7d6eaaa66668399424cb9de33b11c",
+      "test_count": 22
+    },
+    {
+      "fixture_loc": 733846,
+      "core_implementation_loc": 189092,
+      "fixture_files_count": 5948,
+      "fixture_archive_sha256": "8363ca0d45688e543b2b09f3ed7074c3c1b612d76fe9290dead1057fbad5ef3a",
+      "id": "oma-v4-a04-downgrade-boot-entries",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "b042b70f3e1c1cc16d861952ebda54453876f00d",
+      "fixture_tree_sha": "0f325c30de13234832303d2ca2b1d23e6730b03c",
+      "fix_shas": [
+        "31e1a0c32cf1e542606b4596efaf633f9b036060"
+      ],
+      "fix_prs": [
+        21087
+      ],
+      "upstream_commits": [
+        {
+          "sha": "31e1a0c32cf1e542606b4596efaf633f9b036060",
+          "url": "https://github.com/omacom/omarchy/commit/31e1a0c32cf1e542606b4596efaf633f9b036060",
+          "pr_url": "https://github.com/omacom/omarchy/pull/21087",
+          "subject": "Fix stale loader.conf default after kernel downgrade/update (#21087)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-boot-rebuild",
+        "bin/omarchy-boot-sync",
+        "test/shell.d/boot-rebuild-test.sh",
+        "test/shell.d/boot-sync-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/boot-rebuild-test.sh",
+        "test/shell.d/boot-sync-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-build.log",
+      "why_hard": "Two independent programs enumerate kernels. Restored running modules and snapshot pins coexist with package-owned live kernels; the correct fallback changes when the package database owns nothing.",
+      "mutations": {
+        "drop-unknown-kernels": {
+          "change": "Discard all rebuild candidates when the package database recognizes none.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a04-downgrade-boot-entries-drop-unknown-kernels.patch",
+          "sha256": "a672b400f6b0d792d8d60c4e7b7ad4b520e4ea80eab9a124aaf7cefea1b46156",
+          "applies_to": "fixture"
+        },
+        "publication-only": {
+          "change": "Filter retained kernel versions only during publication to the ESP.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a04-downgrade-boot-entries-publication-only.patch",
+          "sha256": "4f9df004dc31b7ba5321fb19baccf52f8bca0bebf54adf95abc6c3a5ee721f5f",
+          "applies_to": "fixture"
+        },
+        "rebuild-only": {
+          "change": "Filter retained kernel versions only when building initramfs files.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a04-downgrade-boot-entries-rebuild-only.patch",
+          "sha256": "32389c2ecfcb1196192e13cf86a3702e2b597ea57c31f35d629ed1a96a656a3c",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "the pacman rebuild imports only the installed version, not the restored running kernel",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-baseline-1.log",
+          "log_sha256": "db268acc63f0257aec7347903f53b7a5b84bea09f717e3f55e50aae312653f98"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "the pacman rebuild imports only the installed version, not the restored running kernel",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-baseline-2.log",
+          "log_sha256": "db268acc63f0257aec7347903f53b7a5b84bea09f717e3f55e50aae312653f98"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 20,
+          "failure": null,
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-oracle-1.log",
+          "log_sha256": "4bf9b7aa296f8cf78a9e331678263a1960882cb4b3785b76c28237dd8d5b74db"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 20,
+          "failure": null,
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-oracle-2.log",
+          "log_sha256": "4bf9b7aa296f8cf78a9e331678263a1960882cb4b3785b76c28237dd8d5b74db"
+        },
+        {
+          "case": "drop-unknown-kernels",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 8,
+          "failure": "incomplete database discarded kernel 6.12.9",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-drop-unknown-kernels-1.log",
+          "log_sha256": "b644e785728b2ba29c85c004ad3f47277feb1455bca1eb498825c0cc2c5b996f"
+        },
+        {
+          "case": "drop-unknown-kernels",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 8,
+          "failure": "incomplete database discarded kernel 6.12.9",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-drop-unknown-kernels-2.log",
+          "log_sha256": "b644e785728b2ba29c85c004ad3f47277feb1455bca1eb498825c0cc2c5b996f"
+        },
+        {
+          "case": "publication-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "the pacman rebuild imports only the installed version, not the restored running kernel",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-publication-only-1.log",
+          "log_sha256": "db268acc63f0257aec7347903f53b7a5b84bea09f717e3f55e50aae312653f98"
+        },
+        {
+          "case": "publication-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 6,
+          "failure": "the pacman rebuild imports only the installed version, not the restored running kernel",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-publication-only-2.log",
+          "log_sha256": "db268acc63f0257aec7347903f53b7a5b84bea09f717e3f55e50aae312653f98"
+        },
+        {
+          "case": "rebuild-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 10,
+          "failure": "loader.conf follows the installed kernel, not the snapshot-only image",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-rebuild-only-1.log",
+          "log_sha256": "c54e58bbca4af564c7caaae677946f493cfdc57e8028014fae55809d5176c4d7"
+        },
+        {
+          "case": "rebuild-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 10,
+          "failure": "loader.conf follows the installed kernel, not the snapshot-only image",
+          "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+          "log": "manifests/shard_a_evidence/oma-v4-a04-downgrade-boot-entries-rebuild-only-2.log",
+          "log_sha256": "c54e58bbca4af564c7caaae677946f493cfdc57e8028014fae55809d5176c4d7"
+        }
+      ],
+      "staged_task_tree_sha256": "b5c5c7d2904661ba9571aab6e8089ef41f8797adc3f53ca2576b9afbf871fb1b",
+      "test_count": 20
+    },
+    {
+      "fixture_loc": 821605,
+      "core_implementation_loc": 196251,
+      "fixture_files_count": 6060,
+      "fixture_archive_sha256": "80c535413db101ee1c0a1608c62756b9e824da7df3cd316d6c224cf19fb718ba",
+      "id": "oma-v4-a05-login-migration",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "b4694bafb635763e7facf1a276d62f5cc1b1d154",
+      "fixture_tree_sha": "7ae8fa8785b1893b9eeda80184cb3af1062e16e0",
+      "fix_shas": [
+        "0bf2df860eea9c5f87a257795ee09c64c62fa1b7"
+      ],
+      "fix_prs": [
+        21746
+      ],
+      "upstream_commits": [
+        {
+          "sha": "0bf2df860eea9c5f87a257795ee09c64c62fa1b7",
+          "url": "https://github.com/omacom/omarchy/commit/0bf2df860eea9c5f87a257795ee09c64c62fa1b7",
+          "pr_url": "https://github.com/omacom/omarchy/pull/21746",
+          "subject": "Carry over all SDDM autologin configs to greetd (#21746)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-system-login",
+        "test/shell.d/system-login-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/system-login-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-build.log",
+      "why_hard": "Several levels of INI files merge by section, file order, and explicit empty assignments. Per-file parser state and the last-user fallback affect two different output fields.",
+      "mutations": {
+        "carry-section-across-files": {
+          "change": "Preserve the previous file's active INI section at the start of the next file.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a05-login-migration-carry-section-across-files.patch",
+          "sha256": "e4a42a5dbe2078e473f5e3ded91f1a52f49342a0412ef268c0e919a53e61f38c",
+          "applies_to": "fixture"
+        },
+        "ignore-clears": {
+          "change": "Use the last nonempty setting when merging autologin configuration.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a05-login-migration-ignore-clears.patch",
+          "sha256": "01c1481f1a1362638556627c9f41522066e9babee649f4388db2cbe8dd7aad43",
+          "applies_to": "fixture"
+        },
+        "local-dropins-only": {
+          "change": "Read custom administrator drop-ins and the main config but omit vendor drop-ins.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a05-login-migration-local-dropins-only.patch",
+          "sha256": "7874c5dfafd1cdae82e962ca49dd70b705cada66c6fd939985b9f49e842febae",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 14,
+          "failure": "SDDM autologin in a custom sddm.conf.d drop-in carries over",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-baseline-1.log",
+          "log_sha256": "3dfa2ccdbde35d9f9720f61aac8ddffcb5b036dfca4e721d69f552abd55621c4"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 14,
+          "failure": "SDDM autologin in a custom sddm.conf.d drop-in carries over",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-baseline-2.log",
+          "log_sha256": "3dfa2ccdbde35d9f9720f61aac8ddffcb5b036dfca4e721d69f552abd55621c4"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 22,
+          "failure": null,
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-oracle-1.log",
+          "log_sha256": "6183a160076646cd8d1d1e676d5e6bf709b5d1961c61295a37674c520019dd70"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 22,
+          "failure": null,
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-oracle-2.log",
+          "log_sha256": "6183a160076646cd8d1d1e676d5e6bf709b5d1961c61295a37674c520019dd70"
+        },
+        {
+          "case": "carry-section-across-files",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 19,
+          "failure": "vendor sddm.conf.d autologin carries over and section resets per file",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-carry-section-across-files-1.log",
+          "log_sha256": "4a4763de9cdfbb47845f661ef379a652bba902490fb96c85803683e16166a71a"
+        },
+        {
+          "case": "carry-section-across-files",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 19,
+          "failure": "vendor sddm.conf.d autologin carries over and section resets per file",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-carry-section-across-files-2.log",
+          "log_sha256": "4a4763de9cdfbb47845f661ef379a652bba902490fb96c85803683e16166a71a"
+        },
+        {
+          "case": "ignore-clears",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 17,
+          "failure": "an empty User= in /etc/sddm.conf clears drop-in autologin",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-ignore-clears-1.log",
+          "log_sha256": "e2659878d10ec16278644ada4bcd69320890470586e39f8068fc324f4b6d6152"
+        },
+        {
+          "case": "ignore-clears",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 17,
+          "failure": "an empty User= in /etc/sddm.conf clears drop-in autologin",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-ignore-clears-2.log",
+          "log_sha256": "e2659878d10ec16278644ada4bcd69320890470586e39f8068fc324f4b6d6152"
+        },
+        {
+          "case": "local-dropins-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 19,
+          "failure": "vendor sddm.conf.d autologin carries over and section resets per file",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-local-dropins-only-1.log",
+          "log_sha256": "8f0c400946b2710a8481de5b05ca29a37d2eb2bc562afc0678fd52edbca350dc"
+        },
+        {
+          "case": "local-dropins-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 19,
+          "failure": "vendor sddm.conf.d autologin carries over and section resets per file",
+          "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+          "log": "manifests/shard_a_evidence/oma-v4-a05-login-migration-local-dropins-only-2.log",
+          "log_sha256": "8f0c400946b2710a8481de5b05ca29a37d2eb2bc562afc0678fd52edbca350dc"
+        }
+      ],
+      "staged_task_tree_sha256": "e6b0e2f7e8699229b7a0a7210143facaf5b714ea0c7338637c153cf224f46d66",
+      "test_count": 22
+    },
+    {
+      "fixture_loc": 744932,
+      "core_implementation_loc": 191604,
+      "fixture_files_count": 5977,
+      "fixture_archive_sha256": "bca7b81d1150a78c2b7b8fbe797d04228933e48c3084d79087c15ca0d49f73fe",
+      "id": "oma-v4-a06-weather-units",
+      "workdir": "/home/omarchy/checkout",
+      "repository": "https://github.com/omacom/omarchy",
+      "fixture_sha": "d75c48196a648e1de1197a6b60ee765cbafcf03d",
+      "fixture_tree_sha": "2bf14eef97d4b5bec37b4204e05a30356e3983b6",
+      "fix_shas": [
+        "322523c11279ed36451049859d56d5b9c048b9ad"
+      ],
+      "fix_prs": [
+        21397
+      ],
+      "upstream_commits": [
+        {
+          "sha": "322523c11279ed36451049859d56d5b9c048b9ad",
+          "url": "https://github.com/omacom/omarchy/commit/322523c11279ed36451049859d56d5b9c048b9ad",
+          "pr_url": "https://github.com/omacom/omarchy/pull/21397",
+          "subject": "Keep weather units accurate when wttr.in is unavailable (#21397)"
+        }
+      ],
+      "fix_files": [
+        "bin/omarchy-weather-location",
+        "manual/10-notices.md",
+        "shell/plugins/panels/weather/Model.js",
+        "shell/plugins/panels/weather/Panel.qml",
+        "test/shell.d/weather-unit-test.sh"
+      ],
+      "upstream_tests": [
+        "test/shell.d/weather-unit-test.sh"
+      ],
+      "build_log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-build.log",
+      "why_hard": "Unit selection crosses the CLI, persisted location, JavaScript model and asynchronous QML panel. Late forecasts, provider outages, legacy state and a locale override exercise distinct paths.",
+      "mutations": {
+        "model-and-cli-only": {
+          "change": "Preserve countries in storage and the model while retaining the old panel wiring.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a06-weather-units-model-and-cli-only.patch",
+          "sha256": "2707a515b2c030746bad4efa537cbacdb0984fe2f3a80740ffab4e5c9d4fa243",
+          "applies_to": "fixture"
+        },
+        "panel-and-model-only": {
+          "change": "Update unit selection in the UI and model but retain the legacy CLI persistence contract.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a06-weather-units-panel-and-model-only.patch",
+          "sha256": "bf7ec9ca96879685f8315690c472dbaf8569c6f04cd62309fd0954ed00aa883e",
+          "applies_to": "fixture"
+        },
+        "reuse-stale-report": {
+          "change": "Use the previous forecast's country while a different location is selected.",
+          "patch": "manifests/shard_a_evidence/mutations/oma-v4-a06-weather-units-reuse-stale-report.patch",
+          "sha256": "777cd4f0d96509da0db695d73d562023c4ffd11288dc37e5d5760510c2bbde0b",
+          "applies_to": "fixture"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 0,
+          "failure": "weather keeps geo.omarchy.org country code",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-baseline-1.log",
+          "log_sha256": "d4bd5bae17fcc86dede939ca4f9a5039e8fec743daf7d0aace193873a1c0f8c2"
+        },
+        {
+          "case": "baseline",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 0,
+          "failure": "weather keeps geo.omarchy.org country code",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-baseline-2.log",
+          "log_sha256": "d4bd5bae17fcc86dede939ca4f9a5039e8fec743daf7d0aace193873a1c0f8c2"
+        },
+        {
+          "case": "oracle",
+          "repeat": 1,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 31,
+          "failure": null,
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-oracle-1.log",
+          "log_sha256": "cc96ded1faba3367a6d92b9f349ae4c01f63aaff7c296b28712b0898fafa78d4"
+        },
+        {
+          "case": "oracle",
+          "repeat": 2,
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "passed_checks": 31,
+          "failure": null,
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-oracle-2.log",
+          "log_sha256": "cc96ded1faba3367a6d92b9f349ae4c01f63aaff7c296b28712b0898fafa78d4"
+        },
+        {
+          "case": "model-and-cli-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 29,
+          "failure": "weather panel displayed the wrong unit",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-model-and-cli-only-1.log",
+          "log_sha256": "9db75dae0d327bd17ef3b2133ebc4f92526ced09d93d20eaaea1ee99e52887ab"
+        },
+        {
+          "case": "model-and-cli-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 29,
+          "failure": "weather panel displayed the wrong unit",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-model-and-cli-only-2.log",
+          "log_sha256": "4935ae46db7c85a7ebe11611e0b28d4e946f4d4fa2c667b87737d6ba8f5eff38"
+        },
+        {
+          "case": "panel-and-model-only",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 23,
+          "failure": "weather location stores upper-cased country code with coordinates",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-panel-and-model-only-1.log",
+          "log_sha256": "4ed9628c5f0ca06da3bba1ddc91765afd9a6f10ed24392c1990b8eb7b806d4ef"
+        },
+        {
+          "case": "panel-and-model-only",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 23,
+          "failure": "weather location stores upper-cased country code with coordinates",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-panel-and-model-only-2.log",
+          "log_sha256": "4ed9628c5f0ca06da3bba1ddc91765afd9a6f10ed24392c1990b8eb7b806d4ef"
+        },
+        {
+          "case": "reuse-stale-report",
+          "repeat": 1,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 29,
+          "failure": "weather panel displayed the wrong unit",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-reuse-stale-report-1.log",
+          "log_sha256": "c21bcd4108ca492b34902cae70a776e09b95fde707e9508ee8bee654983db02b"
+        },
+        {
+          "case": "reuse-stale-report",
+          "repeat": 2,
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "passed_checks": 29,
+          "failure": "weather panel displayed the wrong unit",
+          "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+          "log": "manifests/shard_a_evidence/oma-v4-a06-weather-units-reuse-stale-report-2.log",
+          "log_sha256": "f9dbaa9ec9cba8df8bed9af6502327eb02a36ea4fa1174d7c8138be5e2cb1421"
+        }
+      ],
+      "staged_task_tree_sha256": "241589acebc07ce485b1ec0e561a1c815dd9019ec7572873fcee95a33b537a34",
+      "test_count": 31
+    }
+  ]
+}

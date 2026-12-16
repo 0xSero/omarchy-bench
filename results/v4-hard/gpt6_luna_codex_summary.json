@@ -1,0 +1,51 @@
+{
+  "label": "gpt6_luna_codex",
+  "agent": "codex",
+  "model": "gpt-6-luna",
+  "completed": 24,
+  "passed": 4,
+  "pass_rate": 0.1667,
+  "audit_summary": {
+    "clean_runs": 14,
+    "total_web_search_calls": 0,
+    "total_non_sbx_cmds": 17
+  },
+  "by_category": {
+    "desktop-component": {
+      "passed": 3,
+      "total": 6,
+      "rate": 0.5
+    },
+    "desktop-integration": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "privacy": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 12,
+      "rate": 0.0833
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 3,
+      "total": 12,
+      "rate": 0.25
+    },
+    "unknown": {
+      "passed": 1,
+      "total": 12,
+      "rate": 0.0833
+    }
+  },
+  "statuses": {
+    "ok": 24
+  },
+  "updated_at": "2026-12-09T14:28:02-0500"
+}

@@ -1,0 +1,32 @@
+schema_version = "1.3"
+artifacts = []
+
+[task]
+name = "omarchy46/oma-core-17-multilingual-input-group"
+description = "Recover a multilingual Fcitx group without stealing Ctrl+Space"
+authors = [{ name = "omarchy46-bench" }]
+keywords = ["omarchy-4.6", "core-desktop", "multilingual-input-group"]
+
+[metadata]
+category = "core-desktop"
+difficulty = "hard"
+source_ref = "https://github.com/omacom/omarchy/blob/v4.6.0/docs/input-methods.md"
+
+[verifier]
+timeout_sec = 180.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

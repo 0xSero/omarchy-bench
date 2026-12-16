@@ -1,0 +1,78 @@
+#!/bin/bash
+printf 'pacman %s\n' "$*" >>"${CALL_LOG:?}"
+root="${OMARCHY_SECURE_BOOT_TEST_ROOT:?}"
+state_file="$root/.fake-efi-signed-built"
+efi_installed() {
+  [[ -f $state_file || ${FAKE_EFI_SIGNED_INSTALLED:-0} == "1" ]]
+}
+efi_installed_built() {
+  if [[ -f $state_file ]]; then
+    cat "$state_file"
+  else
+    printf '%s\n' "${FAKE_EFI_SIGNED_INSTALLED_BUILT_FOR:-${FAKE_KERNEL_VER-7.3.6-32}}"
+  fi
+}
+install_efi_signed() {
+  [[ ${FAKE_EFI_SIGNED_INSTALL_FAIL:-0} == "1" ]] && exit 1
+  local built="${FAKE_EFI_SIGNED_INSTALLED_AFTER:-${FAKE_EFI_SIGNED_REPO_BUILT_FOR:-${FAKE_KERNEL_VER-7.3.6-32}}}"
+  printf '%s\n' "$built" >"$state_file"
+  if [[ ${FAKE_EFI_SIGNED_OMIT_FILE:-0} != "1" ]]; then
+    mkdir -p "$root/usr/lib/modules/${built}-omarchy"
+    printf 'signed-%s\n' "$built" >"$root/usr/lib/modules/${built}-omarchy/vmlinuz.efi.signed"
+    if [[ ${FAKE_HOOK_IMPORTS_SIGNED:-1} == "1" ]]; then
+      mkdir -p "$root/var/lib/omarchy/boot/current/linux-omarchy"
+      cp "$root/usr/lib/modules/${built}-omarchy/vmlinuz.efi.signed" "$root/var/lib/omarchy/boot/current/linux-omarchy/vmlinuz.efi.signed"
+    fi
+  fi
+}
+case "${1:-}" in
+  -Q)
+    case "${2:-}" in
+      linux-omarchy)
+        [[ -n ${FAKE_KERNEL_VER-7.3.6-32} ]] || exit 1
+        printf 'linux-omarchy %s\n' "${FAKE_KERNEL_VER-7.3.6-32}"
+        ;;
+      linux-omarchy-efi-signed)
+        efi_installed || exit 1
+        printf 'linux-omarchy-efi-signed 7.3-6\n'
+        ;;
+      *) exit 1 ;;
+    esac
+    ;;
+  -Ql)
+    if [[ ${2:-} == "linux-omarchy" && -n ${FAKE_KERNEL_VER-7.3.6-32} ]]; then
+      kver="${FAKE_KERNEL_VER-7.3.6-32}-omarchy"
+      printf 'linux-omarchy /usr/lib/modules/%s/vmlinuz\n' "$kver"
+    else
+      exit 1
+    fi
+    ;;
+  -Qi)
+    if [[ ${2:-} == "linux-omarchy-efi-signed" ]] && efi_installed; then
+      built=$(efi_installed_built)
+      printf 'Name            : linux-omarchy-efi-signed\n'
+      printf 'Description     : Omarchy-signed aarch64 EFI kernel image (built from linux-omarchy %s, linux-omarchy-dtbs 7.3-110)\n' "$built"
+      printf 'Depends On      : linux-omarchy>=%s\n' "$built"
+    else
+      exit 1
+    fi
+    ;;
+  -Si)
+    if [[ ${2:-} == "linux-omarchy-efi-signed" && ${FAKE_EFI_SIGNED_AVAILABLE:-0} == "1" ]]; then
+      built="${FAKE_EFI_SIGNED_REPO_BUILT_FOR:-${FAKE_KERNEL_VER-7.3.6-32}}"
+      printf 'Name            : linux-omarchy-efi-signed\n'
+      printf 'Description     : Omarchy-signed aarch64 EFI kernel image (built from linux-omarchy %s, linux-omarchy-dtbs 7.3-110)\n' "$built"
+      printf 'Depends On      : linux-omarchy>=%s\n' "$built"
+    else
+      exit 1
+    fi
+    ;;
+  -Qq)
+    [[ -n ${FAKE_PACMAN_QQ:-} ]] && printf '%s\n' "$FAKE_PACMAN_QQ"
+    exit 0
+    ;;
+  -S)
+    install_efi_signed
+    exit 0
+    ;;
+esac

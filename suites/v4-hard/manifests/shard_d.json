@@ -1,0 +1,485 @@
+{
+  "shard": "d",
+  "verified_at_utc": "2026-12-09T18:29:20.111289+00:00",
+  "live_host": "eval-host",
+  "staging_path": "/tmp/v4-shardd-verify",
+  "schema_version": "1.3",
+  "harbor_schema_parser": "0.18.0",
+  "base_image": {
+    "tag": "omarchy-sandbox:4.6",
+    "id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c"
+  },
+  "runtime_dependencies": {
+    "node": {
+      "version": "22.24.0",
+      "os_arch": "linux-x64",
+      "release": "https://github.com/actions/node-versions/releases/tag/22.24.0-48338058216",
+      "archive": "node-22.24.0-linux-x64.tar.gz",
+      "upstream_archive_sha256": "b66ad78c49f585ad681043b560a050821249d567aa3a0af8b38d6b4987677506",
+      "vendored_gzip_sha256": "1a527fe7f557b632e97ae852f9beca9ec6da39e43a915e5629c4ca82b51108ee",
+      "executable_sha256": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e"
+    },
+    "bun": {
+      "version": "1.3.5",
+      "os_arch": "linux-x64",
+      "release": "https://github.com/oven-sh/bun/releases/tag/bun-v1.3.5",
+      "archive": "bun-linux-x64.zip",
+      "upstream_archive_sha256": "7051d86a924aefea3e0b96213b5fd8f79c0793f9cae6534233e627e5c3db4669",
+      "vendored_gzip_sha256": "d54841f7ce64eef2f53cda50905b58d4d00b1f6bbbc0135bf5eb7b283a752e4d",
+      "executable_sha256": "a56093cbdd2efc7290a744ccc39971dcc4be52c5732be15c7fb1465cc119c8de"
+    }
+  },
+  "verification": {
+    "engine": "Direct Docker build --network=none --pull=false and fresh Docker runc containers with --network=none; /tests read-only; only lo present. Each trial checks for absent GPU devices and absent Docker socket. One CPU, 1 GiB RAM.",
+    "fixture": "All 694 tracked paths, modes, symlinks and blob IDs checked against the exact upstream parent trees. The images omit Git history. Local and remote task package hashes matched.",
+    "solution": "All six solve scripts apply the entire upstream commit diff, including its upstream tests. The verifier overlays its independent test copies in a temporary working tree as the omarchy user.",
+    "evidence": "manifests/shard_d_evidence/matrix.json",
+    "runner": "manifests/shard_d_evidence/verify.py",
+    "replay": "From the staging directory containing tasks and manifests, run python3 manifests/shard_d_evidence/verify.py build, then matrix, then clean.",
+    "cleanup_log": "manifests/shard_d_evidence/cleanup.json",
+    "builds": 6,
+    "fresh_trials": 60,
+    "pristine_zero": 12,
+    "oracle_one": 12,
+    "partial_repairs_zero": 36,
+    "distinct_partial_repairs": 18,
+    "remaining_shard_images": 0,
+    "remaining_shard_containers": 0
+  },
+  "counting": {
+    "fixture_loc": "Physical lines in UTF-8 tracked regular files without NUL, including docs and tests.",
+    "fix_loc": "Full upstream git diff --numstat including tests and docs.",
+    "test_count": "Distinct named upstream cases plus separately invoked integration suites and runtime scenarios as detailed per task. Parameter rows and repeats are not double-counted.",
+    "package_sha256": "SHA-256 of concatenated newline-terminated default Python JSON arrays containing relative path, symlink/executable/regular and a SHA-256 of bytes or symlink destination. Sorted pathlib paths; directories excluded."
+  },
+  "coverage_notes": [
+    "D01 and D05 run qml6 with the offscreen Qt platform and real Quickshell components under software-rendered headless Sway; D03 runs the installed panel JavaScript model in offscreen qml6. The display and input fixtures use synthetic monitor and HID events.",
+    "D02 captures the upstream test callback on the normal process transport, allowing implementations without an internal test-only injection parameter. D03 fixes the upstream test hardware list independently of the installed implementation.",
+    "D04 exercises a real upstream credential-disclosure fix using synthetic prompts and isolated temporary home directories.",
+    "D05 covers reacquisition of an explicitly reclaimable transaction by its original client. The earlier synthetic v2 lease task exercises backend expiry, exclusive tokens and compact layout. D06 covers real French clipboard and streaming behavior; the synthetic v2 dictation task targets subtitle edit commands and packet timestamps."
+  ],
+  "tasks": [
+    {
+      "id": "oma-v4-d01-portrait-preview",
+      "task": "tasks/oma-v4-d01-portrait-preview",
+      "repository": "https://github.com/tornikegomareli/omarchy-spaces",
+      "fixture_sha": "e0594182509f4891e153a58c29426496aae04735",
+      "fix_shas": [
+        "b0f3afe645db186307e94a0d620478e8e4251b44"
+      ],
+      "fix_url": "https://github.com/tornikegomareli/omarchy-spaces/commit/b0f3afe645db186307e94a0d620478e8e4251b44",
+      "fixture_loc": 2624,
+      "fixture_files": 14,
+      "fixture_tree": "7b0f13aecd4963aa3e179bc91a5dea09ed580a28",
+      "fix_files": [
+        "Model.js",
+        "README.md",
+        "Spaces.qml",
+        "tests/model.test.js"
+      ],
+      "bug": "Workspace previews on rotated outputs",
+      "fix_loc": {
+        "insertions": 84,
+        "deletions": 9
+      },
+      "fix_prs": [
+        "https://github.com/tornikegomareli/omarchy-spaces/pull/6"
+      ],
+      "test_count": 29,
+      "test_count_detail": {
+        "upstream model cases": 27,
+        "offscreen QML equivalence and size constraints": 1,
+        "Quickshell window and live orientation change": 1
+      },
+      "why_hard": "The compositor reports a physical unrotated mode alongside logical offsets and reservations. The workspace model and popup must agree after a transform changes and still fit height-constrained cards.",
+      "package_sha256": "33349c092c43020b7dbd855a59a8c0886dde0b4e457531ae815f5119eef87645",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Repair the geometry library but leave monitor events and popup sizing wired as before.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d01-portrait-preview/partial1.sh"
+        },
+        {
+          "description": "Recognize conventional 90 and 270 degree rotation but miss mirrored quarter-turns.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d01-portrait-preview/partial2.sh"
+        },
+        {
+          "description": "Limit thumbnail width but disregard the vertical room left by popup controls.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d01-portrait-preview/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d01-portrait-preview-{mode}-{repeat}.log"
+    },
+    {
+      "id": "oma-v4-d02-terminal-badge-ownership",
+      "task": "tasks/oma-v4-d02-terminal-badge-ownership",
+      "repository": "https://github.com/tornikegomareli/omarchy-spaces",
+      "fixture_sha": "29dbc83493098155d7842481f223ac9d8b5ab91a",
+      "fix_shas": [
+        "b0daf5503dfb0a271e5cec890b4453dbe6a1e5df"
+      ],
+      "fix_url": "https://github.com/tornikegomareli/omarchy-spaces/commit/b0daf5503dfb0a271e5cec890b4453dbe6a1e5df",
+      "fixture_loc": 5636,
+      "fixture_files": 29,
+      "fixture_tree": "6a912f94e82745586b66696eaa7b88b38eb224bd",
+      "fix_files": [
+        "README.md",
+        "hooks/opencode-tui.js",
+        "tests/opencode-report.test.js"
+      ],
+      "bug": "Activity badges jump between terminals",
+      "fix_loc": {
+        "insertions": 165,
+        "deletions": 17
+      },
+      "fix_prs": [],
+      "test_count": 12,
+      "test_count_detail": {
+        "upstream reporter cases via process transport": 11,
+        "two simultaneous reporter instances issuing real shell commands": 1
+      },
+      "why_hard": "Every open reporter receives the same events. Route, background tabs, child-to-root mapping, navigation and headless operation require distinct ownership decisions. The cross-client check observes the normal shell-command transport.",
+      "package_sha256": "52c363138b10d8ec2c6a545ae5d0381cccfe472f0d86399ca8d3ea147223f248",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Track the active route but miss sessions parked in other tabs.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d02-terminal-badge-ownership/partial1.sh"
+        },
+        {
+          "description": "Recompute ownership from the currently visible routes after every event.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d02-terminal-badge-ownership/partial2.sh"
+        },
+        {
+          "description": "Accept displayed session identifiers but never resolve a child to its displayed root.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d02-terminal-badge-ownership/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d02-terminal-badge-ownership-{mode}-{repeat}.log"
+    },
+    {
+      "id": "oma-v4-d03-trackpad-identity",
+      "task": "tasks/oma-v4-d03-trackpad-identity",
+      "repository": "https://github.com/davefano/omarchy-trackpad-plus",
+      "fixture_sha": "870cb34b9baa79d4d760b9379e181b53ebf8f08b",
+      "fix_shas": [
+        "8bd95c1d5c344967b77200e3124387ae7b769c05"
+      ],
+      "fix_url": "https://github.com/davefano/omarchy-trackpad-plus/commit/8bd95c1d5c344967b77200e3124387ae7b769c05",
+      "fixture_loc": 11716,
+      "fixture_files": 54,
+      "fixture_tree": "7604f5a27cfa0793db4259ce0b8d97ea917b9d77",
+      "fix_files": [
+        "DEVELOPMENT.md",
+        "Model.js",
+        "README.md",
+        "test-selection.js",
+        "test_install.py",
+        "test_trackpads.py",
+        "trackpads.py"
+      ],
+      "bug": "Built-in trackpad discovery and saved preferences",
+      "fix_loc": {
+        "insertions": 339,
+        "deletions": 27
+      },
+      "fix_prs": [],
+      "test_count": 52,
+      "test_count_detail": {
+        "upstream backend cases": 48,
+        "isolated upstream installation and process restart cases": 2,
+        "upstream selection suite": 1,
+        "offscreen QML mixed-device parser": 1
+      },
+      "why_hard": "New hardware aliases collide with saved generic devices. The migration must preserve separately tuned preferences and Undo while routing stale edits and retrying an interrupted compositor update.",
+      "package_sha256": "00adb3fd6239242207ae02ed012a45b721c878ce39b04520399be82fb9589bd7",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Recognize the newly reported devices without migrating their existing preferences.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d03-trackpad-identity/partial1.sh"
+        },
+        {
+          "description": "Merge live devices by their discovered family even when two saved owners exist.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d03-trackpad-identity/partial2.sh"
+        },
+        {
+          "description": "Write the revised rules as current before applying new interfaces.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d03-trackpad-identity/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d03-trackpad-identity-{mode}-{repeat}.log"
+    },
+    {
+      "id": "oma-v4-d04-desktop-history-privacy",
+      "task": "tasks/oma-v4-d04-desktop-history-privacy",
+      "repository": "https://github.com/nixfred/infomarchy",
+      "fixture_sha": "d6ff84087b9d741d7447bb88c5055de6303983b0",
+      "fix_shas": [
+        "5d5eaf7fcea625c24506f8a3cf0bcd8cbd51877b"
+      ],
+      "fix_url": "https://github.com/nixfred/infomarchy/commit/5d5eaf7fcea625c24506f8a3cf0bcd8cbd51877b",
+      "fixture_loc": 1356,
+      "fixture_files": 14,
+      "fixture_tree": "1e51365884953d8fb0a87f5915060ca0a7a251a6",
+      "fix_files": [
+        "collector.test.ts",
+        "collector.ts"
+      ],
+      "bug": "Private values appear on desktop history cards",
+      "fix_loc": {
+        "insertions": 59,
+        "deletions": 10
+      },
+      "fix_prs": [],
+      "test_count": 2,
+      "test_count_detail": {
+        "upstream Grok integration": 1,
+        "multi-provider collector subprocess including cross-directory identity, timeline, corrupt lines and credentials": 1
+      },
+      "why_hard": "Three providers use different history shapes and timestamps. Sanitization must preserve the surrounding prompt, while the history collector maintains independent event counts and unique session counts across project folders.",
+      "package_sha256": "134ed75dd3c7e5b36f13d6a6ec4122858c624fd5124311b641a27f0d36fe3904",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Read Grok records and mask known credential prefixes but miss prose assignments.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d04-desktop-history-privacy/partial1.sh"
+        },
+        {
+          "description": "Clean newly ingested history but leave the Codex history formatter alone.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d04-desktop-history-privacy/partial2.sh"
+        },
+        {
+          "description": "Count unique conversations per project instead of across the history source.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d04-desktop-history-privacy/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d04-desktop-history-privacy-{mode}-{repeat}.log"
+    },
+    {
+      "id": "oma-v4-d05-display-preview-handoff",
+      "task": "tasks/oma-v4-d05-display-preview-handoff",
+      "repository": "https://github.com/crmne/omarchy-hyprmoncfg",
+      "fixture_sha": "bd2bcee9eea605c349215a2ae6c992108d161129",
+      "fix_shas": [
+        "04daf758f80c07ce33b0940ce6d3b54dfd9ab830"
+      ],
+      "fix_url": "https://github.com/crmne/omarchy-hyprmoncfg/commit/04daf758f80c07ce33b0940ce6d3b54dfd9ab830",
+      "fixture_loc": 45117,
+      "fixture_files": 191,
+      "fixture_tree": "c9143fca8af1aeab1d39bf04a042570788e6d8e0",
+      "fix_files": [
+        "Model.js",
+        "Panel.qml",
+        "PreviewGuard.qml",
+        "tests/model.test.js"
+      ],
+      "bug": "Display confirmation outlives its ownership",
+      "fix_loc": {
+        "insertions": 117,
+        "deletions": 8
+      },
+      "fix_prs": [],
+      "test_count": 7,
+      "test_count_detail": {
+        "upstream guard, panel and rebuild regressions": 5,
+        "offscreen ownership model": 1,
+        "real standalone editor and guard handling two adoption cycles": 1
+      },
+      "why_hard": "A display client may observe, adopt, settle or own a transaction. The shell-level guard and the fallback panel must give up an adopted transaction on reacquisition while preserving their own in-flight decision.",
+      "package_sha256": "a3ca01bea680b5f1930979bba6100e0b6e73c9de54dade1e147a216c858d1815",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Repair the shell confirmation service while leaving the standalone panel unchanged.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d05-display-preview-handoff/partial1.sh"
+        },
+        {
+          "description": "Repair the display panel while leaving the shell-level confirmation unchanged.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d05-display-preview-handoff/partial2.sh"
+        },
+        {
+          "description": "Yield abandoned previews but fail to claim the pending Keep or Revert on the guard connection.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d05-display-preview-handoff/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d05-display-preview-handoff-{mode}-{repeat}.log"
+    },
+    {
+      "id": "oma-v4-d06-dictation-breaks",
+      "task": "tasks/oma-v4-d06-dictation-breaks",
+      "repository": "https://github.com/goodroot/hyprwhspr",
+      "fixture_sha": "30a4aa17fc4be66846435aa58d61e1cacef9dbd8",
+      "fix_shas": [
+        "10ab98f12ebd98232a932020d8eb975f7bd58c9c"
+      ],
+      "fix_url": "https://github.com/goodroot/hyprwhspr/commit/10ab98f12ebd98232a932020d8eb975f7bd58c9c",
+      "fixture_loc": 98880,
+      "fixture_files": 392,
+      "fixture_tree": "452080b0df17db97574914eb6b286942e875cdf8",
+      "fix_files": [
+        "docs/usage/TEXT_PROCESSING.md",
+        "lib/src/text_injector.py",
+        "lib/src/text_processing.py",
+        "share/config.schema.json",
+        "tests/test_text_injector_injection.py",
+        "tests/test_text_processing_languages.py"
+      ],
+      "bug": "French formatting lost between transcription chunks",
+      "fix_loc": {
+        "insertions": 79,
+        "deletions": 38
+      },
+      "fix_prs": [],
+      "test_count": 17,
+      "test_count_detail": {
+        "upstream language, stream and injection cases": 16,
+        "clipboard and copy-last for consecutive and edge breaks": 1
+      },
+      "why_hard": "Batch injection, stream holdback and final clipboard spacing each treat newlines differently. Commands may span deliveries, be uttered alone, or carry recognizer punctuation, and the retained transcript must agree with the paste.",
+      "package_sha256": "bafbaff3b106d5088f081c35459bf6a537879554933c8fb0044662ab8ef576b7",
+      "verification": {
+        "pristine": [
+          0,
+          0
+        ],
+        "oracle": [
+          1,
+          1
+        ],
+        "partial1": [
+          0,
+          0
+        ],
+        "partial2": [
+          0,
+          0
+        ],
+        "partial3": [
+          0,
+          0
+        ]
+      },
+      "partial_repairs": [
+        {
+          "description": "Recognize both French breaks but keep stripping trailing breaks from a batch paste.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d06-dictation-breaks/partial1.sh"
+        },
+        {
+          "description": "Preserve edge breaks but retain the ordinary trailing-space policy for a paste ending in one.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d06-dictation-breaks/partial2.sh"
+        },
+        {
+          "description": "Accept new phrases but strip only sentence-ending punctuation from the break command.",
+          "path": "manifests/shard_d_evidence/mutations/oma-v4-d06-dictation-breaks/partial3.sh"
+        }
+      ],
+      "logs": "manifests/shard_d_evidence/logs/oma-v4-d06-dictation-breaks-{mode}-{repeat}.log"
+    }
+  ]
+}

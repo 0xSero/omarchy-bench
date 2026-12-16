@@ -1,0 +1,3 @@
+A package upgrade can leave an initramfs with an old copy of an early-boot tool. For example, upgrading the cryptsetup library on a machine with two kernels leaves the encrypted-root image stale. Upgrading the cryptsetup binary rebuilds even a recovery image that doesn't use it. A package transaction should refresh the affected kernels' presets.
+
+Please cover tools brought in by the stock hooks, including encrypted boot, volume management, and systemd. Machines may use several named presets, per-preset config overrides, or the main configuration plus drop-ins. Rebuild each affected kernel once per transaction, skip unaffected ones, and keep the usual full rebuild for changes shared by all images.

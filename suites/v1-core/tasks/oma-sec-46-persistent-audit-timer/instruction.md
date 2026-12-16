@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Missed workstation audits must catch up after login. Repair `user/desk-audit.timer` as a user timer for `desk-audit.service` with one OnCalendar expression for daily 03:15:00 UTC, Persistent enabled and RandomizedDelaySec=300. No boot- or interval-based triggers. Enable the timer under `user/timers.target.wants/` with a relative symlink to the timer, remove the stale desk-audit.service link there, and preserve the audit service and unrelated sync.timer link. Use [Install] WantedBy=timers.target. Do not invoke a running systemd manager.

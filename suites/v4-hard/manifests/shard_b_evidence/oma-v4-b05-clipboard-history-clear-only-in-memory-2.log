@@ -1,0 +1,14 @@
+host=eval-host case=clear-only-in-memory repetition=2 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f
+=== RUN   TestActivateRemoveDoesNotDeadlock
+--- PASS: TestActivateRemoveDoesNotDeadlock (0.00s)
+PASS
+=== RUN   TestEditsPersist
+--- PASS: TestEditsPersist (0.00s)
+PASS
+=== RUN   TestClearRetainsPinnedImage
+    history_behavior_test.go:73: bulk edit did not persist just the pinned item: map[drop:0x224483bc9030 keep:0x224483bc8fc0 text:0x224483bc8f50]
+--- FAIL: TestClearRetainsPinnedImage (0.00s)
+FAIL
+verifier_exit=1
+reward=0
+docker_exit=0 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

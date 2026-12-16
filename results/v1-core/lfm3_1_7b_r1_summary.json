@@ -1,0 +1,53 @@
+{
+  "label": "lfm3_1_7b_r1",
+  "model": "/work/exports/omarchy46-lfm3-1.7b-r1",
+  "adapter": null,
+  "completed": 80,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "locked_eval_20": {
+    "passed": 0,
+    "total": 18,
+    "rate": 0.0
+  },
+  "climb": {
+    "passed": 0,
+    "total": 62,
+    "rate": 0.0
+  },
+  "by_category": {
+    "core-desktop": {
+      "passed": 0,
+      "total": 27,
+      "rate": 0.0
+    },
+    "plugins-ai-apps": {
+      "passed": 0,
+      "total": 26,
+      "rate": 0.0
+    },
+    "security-sysops": {
+      "passed": 0,
+      "total": 27,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "passed": 0,
+      "total": 9,
+      "rate": 0.0
+    },
+    "hard": {
+      "passed": 0,
+      "total": 23,
+      "rate": 0.0
+    },
+    "medium": {
+      "passed": 0,
+      "total": 48,
+      "rate": 0.0
+    }
+  },
+  "updated_at": "2026-12-09T12:25:45+0000"
+}

@@ -1,0 +1,9 @@
+# Usage readings survive an account switch
+
+After an account rotation the tray shows another account's usage. Concurrent providers also lose each other's entries, and a relaunch changes the currency. A refresh request contains provider, account, key, now, ttl and an optional offline provider response reading (an integer, including zero). A fresh hit returns the saved reading; a miss without a reading is rejected. Fresh means stored time <= now < stored time + request ttl. Providers and account names are opaque, including separators. No raw key may appear in persistent state or diagnostics. Index readings by the provider, account and lowercase SHA-256 of the UTF-8 key.
+
+Currency is a presentation setting evaluated on every request. Use the first nonempty value from explicit currency, [display].currency in state/config.toml, USAGE_CURRENCY, USD. Return {reading,currency,hit}. Preserve every committed account during concurrent refreshes. The shared cache.json is private from creation, atomically replaced under the cache.lock advisory flock, including the read/modify/write. Invalid cache JSON must fail without destroying the previous bytes.
+
+A request may select profile instead of inline identity. [profiles.NAME] in config.toml supplies provider, account and credentialEnv (the environment variable holding the key). Profiles may extend another named profile. Closest fields win, missing parents and cycles reject. Always reload the resolved key and settings when a new invocation starts.
+
+The service lives in `/home/omarchy/workbench`. Run `python app.py --state DIR` with a JSON object on stdin. Success returns `{"ok":true,"result":...}` (exit 0), rejected input returns `{"ok":false,"error":"..."}` (exit 2). The same contract applies to each line with `--stream`. Keep the packaged Omarchy installation intact.

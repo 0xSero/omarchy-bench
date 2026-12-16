@@ -1,0 +1,52 @@
+{
+  "label": "pi_lfm3_1_7b_r1",
+  "agent": "pi",
+  "model": "omarchy46-lfm3-1.7b-r1",
+  "completed": 24,
+  "passed": 0,
+  "pass_rate": 0.0,
+  "audit_summary": {
+    "clean_runs": 24,
+    "total_web_search_calls": 0,
+    "total_non_sbx_cmds": 0
+  },
+  "by_category": {
+    "desktop-component": {
+      "passed": 0,
+      "total": 6,
+      "rate": 0.0
+    },
+    "desktop-integration": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "privacy": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 0,
+      "total": 12,
+      "rate": 0.0
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 0,
+      "total": 12,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 0,
+      "total": 12,
+      "rate": 0.0
+    }
+  },
+  "statuses": {
+    "ok": 6,
+    "timeout": 18
+  },
+  "updated_at": "2026-12-09T18:32:25-0500"
+}

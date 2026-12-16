@@ -1,0 +1,61 @@
+{
+  "base_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+  "tasks": {
+    "oma-v4-a01-launcher-terminal": {
+      "image": "sha256:9935b140e27f2c59c24474802a641eb4165bf1ef4a2489373e84254d7a7f00f6",
+      "tree": "d69060a00fe34df67a670d4d3f4bb4291066729e",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2"
+      ]
+    },
+    "oma-v4-a02-command-completion": {
+      "image": "sha256:2c20a66f30390f934394b35ce4738577d75b3964572d461c170175bd94f51305",
+      "tree": "e85b30216bd6f8301dd01307dec487e13aa144b2",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2"
+      ]
+    },
+    "oma-v4-a03-volume-balance": {
+      "image": "sha256:2ad89d4e40f60d26668a817ac804516c6f61abe35b3e628c3180ef52d62a136d",
+      "tree": "08cc3ae4494cf8ed7fb471a71ed19e280d8a0b76",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2"
+      ]
+    },
+    "oma-v4-a04-downgrade-boot-entries": {
+      "image": "sha256:c569bd9b4d8f1f944569e685bd24ff890c44420f7eb95299e91358ffef220bb2",
+      "tree": "0f325c30de13234832303d2ca2b1d23e6730b03c",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2"
+      ]
+    },
+    "oma-v4-a05-login-migration": {
+      "image": "sha256:4964eeead3820a349d5727eda41be413e24c07931119a7833b3fe72231afcb98",
+      "tree": "7ae8fa8785b1893b9eeda80184cb3af1062e16e0",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2"
+      ]
+    },
+    "oma-v4-a06-weather-units": {
+      "image": "sha256:0658cf6ea12b7d07cd5e4be6a73cb15707003df8af230a9a0458e603e2e14628",
+      "tree": "2bf14eef97d4b5bec37b4204e05a30356e3983b6",
+      "runtime": [
+        "Python 3.14.10",
+        "GNU bash, version 5.3.20(1)-release (x86_64-pc-linux-gnu)",
+        "jq-1.8.2",
+        "v24.22.0",
+        "Quickshell 0.3.2 (revision , distributed by Arch Linux)"
+      ]
+    }
+  }
+}

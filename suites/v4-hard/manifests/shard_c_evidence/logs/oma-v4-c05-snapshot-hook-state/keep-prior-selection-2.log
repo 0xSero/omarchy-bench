@@ -1,0 +1,46 @@
+SETUP_OK
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_per_configuration_pairs[order0] _____________________
+
+transaction = <function transaction.<locals>.run at 0x7169fbd0a8d0>
+order = ['root', 'home', 'scratch']
+
+    @pytest.mark.parametrize("order", [
+        ["root","home","scratch"], ["home","scratch","root"], ["scratch","home","root"],
+    ])
+    def test_per_configuration_pairs(transaction, order):
+        records = transaction(order, {"home":custom})
+        enabled = [n for n in order if n in ("root","home")]
+>       assert [(n,p) for n,p,*_ in records] == [(n,p) for p in ("pre","post") for n in enabled]
+E       AssertionError: assert [('root', 'pr...tch', 'post')] == [('root', 'pr...ome', 'post')]
+E         
+E         At index 2 diff: ('scratch', 'pre') != ('root', 'post')
+E         Left contains 2 more items, first extra item: ('home', 'post')
+E         Use -v to get more diff
+
+/tests/test_behavior.py:53: AssertionError
+_____________________ test_per_configuration_pairs[order1] _____________________
+
+transaction = <function transaction.<locals>.run at 0x7169fbd0b060>
+order = ['home', 'scratch', 'root']
+
+    @pytest.mark.parametrize("order", [
+        ["root","home","scratch"], ["home","scratch","root"], ["scratch","home","root"],
+    ])
+    def test_per_configuration_pairs(transaction, order):
+        records = transaction(order, {"home":custom})
+        enabled = [n for n in order if n in ("root","home")]
+>       assert [(n,p) for n,p,*_ in records] == [(n,p) for p in ("pre","post") for n in enabled]
+E       AssertionError: assert [('home', 'pr...oot', 'post')] == [('home', 'pr...oot', 'post')]
+E         
+E         At index 1 diff: ('scratch', 'pre') != ('root', 'pre')
+E         Left contains 2 more items, first extra item: ('scratch', 'post')
+E         Use -v to get more diff
+
+/tests/test_behavior.py:53: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../tests/test_behavior.py::test_per_configuration_pairs[order0]
+FAILED ../../../tests/test_behavior.py::test_per_configuration_pairs[order1]
+2 failed, 2 passed in 0.56s
+VERIFIER_EXIT=1 REWARD=0

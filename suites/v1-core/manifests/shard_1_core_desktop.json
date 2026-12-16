@@ -1,0 +1,353 @@
+[
+  {
+    "id": "oma-core-01",
+    "slug": "layout-picker-precedence",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/docs/input-methods.md",
+    "summary": "Restore the keyboard picker as the layout authority",
+    "verification_checks": [
+      "Read the persisted selections with the packaged keyboard module",
+      "Execute the Lua override and inspect layout precedence and repeat timing",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-02",
+    "slug": "three-finger-drag",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/hypr/input.lua",
+    "summary": "Restore three-finger dragging without gesture conflicts",
+    "verification_checks": [
+      "Record module loading order and gesture policy at default initialization",
+      "Evaluate effective drag, scroll and mouse settings",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-03",
+    "slug": "terminal-scroll-rules",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/hypr/input.lua",
+    "summary": "Scope touchpad scroll speed to terminal windows",
+    "verification_checks": [
+      "Evaluate Lua window rules against intended and unrelated classes",
+      "Verify the existing mouse sensitivity",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-04",
+    "slug": "presentation-workspace",
+    "category": "core-desktop",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/hypr/looknfeel.lua",
+    "summary": "Remove motion and reclaim space on a presentation desktop",
+    "verification_checks": [
+      "Evaluate merged Hyprland layout, animation and decoration values",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-05",
+    "slug": "nightlight-schedule",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/hypr/hyprsunset.conf",
+    "summary": "Recover the two-phase night-light schedule",
+    "verification_checks": [
+      "Parse both timed profiles and detect conflicting declarations",
+      "Execute the startup module and count launcher registrations",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-06",
+    "slug": "bar-layout-recovery",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/issues/8357",
+    "summary": "Recover a customized Quattro bar after refresh",
+    "verification_checks": [
+      "Compare section placement and inline clock options",
+      "Keep the post-refresh power widget, current non-layout settings and immutable snapshot",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-07",
+    "slug": "dock-pin-identities",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/omarchy/shell.json",
+    "summary": "Consolidate dock pins after importing desktop launchers",
+    "verification_checks": [
+      "Normalize and deduplicate ordered desktop IDs",
+      "Retain the personal launcher and non-pin settings",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-08",
+    "slug": "elsewhen-built-in",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/migrations/1790528634.sh",
+    "summary": "Adopt the built-in Elsewhen widget in place",
+    "verification_checks": [
+      "Retain position and zone settings while renaming the placed ID",
+      "Remove only the external registration",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-09",
+    "slug": "idle-deadlines",
+    "category": "core-desktop",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/docs/omarchy-shell.md",
+    "summary": "Correct Quattro’s cumulative idle deadlines",
+    "verification_checks": [
+      "Check cumulative deadlines in seconds",
+      "Preserve the retired policy and current bar layout",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-10",
+    "slug": "menu-submenu-route",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/omarchy/extensions/omarchy-menu.jsonc",
+    "summary": "Restore a personal menu route and spaced folder action",
+    "verification_checks": [
+      "Resolve hierarchical IDs and summon alias",
+      "Tokenize the launch command and preserve the sibling action",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-11",
+    "slug": "portal-filechooser",
+    "category": "core-desktop",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/xdg-desktop-portal/hyprland-portals.conf",
+    "summary": "Route file pickers through Folio with a GTK fallback",
+    "verification_checks": [
+      "Parse portal interface routing, ordered fallbacks and retained preferences",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-12",
+    "slug": "webapp-window-identity",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-webapp-window-class",
+    "summary": "Reunite a web app launcher with its dock window",
+    "verification_checks": [
+      "Validate the desktop entry and its argument boundaries",
+      "Compare StartupWMClass with the packaged helper",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-13",
+    "slug": "browser-handler-layers",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/hyprland-mimeapps.list",
+    "summary": "Separate the desktop URL router from the user’s browser choice",
+    "verification_checks": [
+      "Resolve generic and desktop-specific scheme handlers",
+      "Preserve independent MIME associations",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-14",
+    "slug": "alacritty-csi-u",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/alacritty/alacritty.toml",
+    "summary": "Distinguish modified Return keys in terminal applications",
+    "verification_checks": [
+      "Decode TOML strings to the exact CSI-u byte sequences",
+      "Check chord uniqueness and retained font and paste binding",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-15",
+    "slug": "ghostty-theme-import",
+    "category": "core-desktop",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/ghostty/config",
+    "summary": "Reconnect Ghostty’s dynamic colors and SSH integration",
+    "verification_checks": [
+      "Resolve optional theme include and feature set",
+      "Verify font and clipboard preferences",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-16",
+    "slug": "foot-selection-paste",
+    "category": "core-desktop",
+    "difficulty": "easy",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/foot/foot.ini",
+    "summary": "Restore clipboard semantics for Foot’s Insert keys",
+    "verification_checks": [
+      "Distinguish primary selection and clipboard bindings",
+      "Check preservation of terminal appearance and copy chords",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-17",
+    "slug": "multilingual-input-group",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/docs/input-methods.md",
+    "summary": "Recover a multilingual Fcitx group without stealing Ctrl+Space",
+    "verification_checks": [
+      "Parse group, engine ordering and per-item layout overrides",
+      "Check numbered triggers and initial inactive state",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-18",
+    "slug": "compose-include-repair",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/migrations/1788102906.sh",
+    "summary": "Restore packaged Compose sequences alongside a personal entry",
+    "verification_checks": [
+      "Compile the real XKB Compose table",
+      "Check locale, packaged emoji and personal outputs",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-19",
+    "slug": "portable-theme-template",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-theme-set-templates",
+    "summary": "Make a notes editor follow every theme change",
+    "verification_checks": [
+      "Render the user template against two different palettes with the packaged renderer",
+      "Parse output TOML and assert semantic colors and editor preference",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-20",
+    "slug": "legacy-palette-import",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-theme-colors-from-alacritty",
+    "summary": "Recover a legacy Alacritty theme as a complete Omarchy palette",
+    "verification_checks": [
+      "Parse all 16 ANSI slots including bright fallbacks",
+      "Check semantic colors and source palette preservation",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-21",
+    "slug": "theme-hook-dispatch",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-hook",
+    "summary": "Repair a notebook theme listener for repeated switches",
+    "verification_checks": [
+      "Run the real hook dispatcher repeatedly with a fresh HOME",
+      "Check replacement semantics, space-containing arguments and independent audit history",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-22",
+    "slug": "scheduled-theme-completion",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/docs/theming.md",
+    "summary": "Finish theme retints before a scheduled service exits",
+    "verification_checks": [
+      "Read the oneshot process environment and command",
+      "Evaluate two consecutive daily elapses using systemd-analyze",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-23",
+    "slug": "remembered-wallpaper",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-theme-set",
+    "summary": "Restore the current wallpaper and its per-theme memory",
+    "verification_checks": [
+      "Resolve the active link and read the real wallpaper display name",
+      "Compare per-theme preferences and both PNG digests",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-24",
+    "slug": "readline-application-arrows",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/pull/22236",
+    "summary": "Restore prefix history after leaving a terminal UI",
+    "verification_checks": [
+      "Read effective mappings for eight cursor sequences from Bash",
+      "Check inheritance of packaged defaults and the visible bell",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-25",
+    "slug": "workspace-mode-inheritance",
+    "category": "core-desktop",
+    "difficulty": "medium",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/bin/omarchy-hyprland-workspace-layout-toggle",
+    "summary": "Restore saved workspace modes and default inheritance",
+    "verification_checks": [
+      "Discover saved mode files and the absence of a pinned default",
+      "Execute each saved module and verify its target, mode and preserved workspace",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-26",
+    "slug": "kitty-stow-reconciliation",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/kitty/kitty.conf",
+    "summary": "Reconcile a detached Kitty config with its dotfiles checkout",
+    "verification_checks": [
+      "Verify a relative link to the reconciled tracked config",
+      "Read retained keymap, dynamic theme and personal appearance",
+      "Check committed baseline, unstaged scope and unrelated file",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  },
+  {
+    "id": "oma-core-27",
+    "slug": "starship-refresh-merge",
+    "category": "core-desktop",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/blob/v4.6.0/config/starship.toml",
+    "summary": "Recover both sides of a conflicted Starship refresh",
+    "verification_checks": [
+      "Validate the semantic three-way merge and selected conflict resolution",
+      "Check the status module is reachable from the prompt format",
+      "Verify the archived snapshots by digest",
+      "Package integrity via pacman -Qkk omarchy"
+    ]
+  }
+]

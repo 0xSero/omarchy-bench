@@ -1,0 +1,52 @@
+{
+  "label": "claude_haiku5_5",
+  "agent": "claude",
+  "model": "claude-haiku-5-5",
+  "completed": 24,
+  "passed": 5,
+  "pass_rate": 0.2083,
+  "audit_summary": {
+    "clean_runs": 7,
+    "total_web_search_calls": 0,
+    "total_non_sbx_cmds": 21
+  },
+  "by_category": {
+    "desktop-component": {
+      "passed": 2,
+      "total": 6,
+      "rate": 0.3333
+    },
+    "desktop-integration": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0
+    },
+    "privacy": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "unknown": {
+      "passed": 3,
+      "total": 12,
+      "rate": 0.25
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "passed": 2,
+      "total": 12,
+      "rate": 0.1667
+    },
+    "unknown": {
+      "passed": 3,
+      "total": 12,
+      "rate": 0.25
+    }
+  },
+  "statuses": {
+    "ok": 22,
+    "exit_1": 2
+  },
+  "updated_at": "2026-12-09T14:30:42-0500"
+}

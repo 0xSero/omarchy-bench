@@ -1,0 +1,956 @@
+{
+  "shard": 1,
+  "verified_at_utc": "2026-12-08T10:29:20+00:00",
+  "upstream": {
+    "url": "https://github.com/omacom/omarchy",
+    "branch": "quattro",
+    "checked_head": "7efcaf1359c8d35720708692a5b4d3c2297a2489"
+  },
+  "live_host": "eval-host",
+  "base_image": "omarchy-sandbox:4.6",
+  "base_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+  "harbor": {
+    "version": "0.18.0",
+    "schema_version": "1.3",
+    "schema_check": "Parsed each task with harbor.models.task.task.Task. Direct Docker trials invoked /tests/test.sh."
+  },
+  "verification": {
+    "container": "Docker --init --network none --pids-limit 180 --memory 1g --cpus 1 --cap-drop NET_RAW --security-opt no-new-privileges. No devices or GPU requests. /tests bind-mounted read-only.",
+    "behavior": "Tests execute as omarchy. The reference scripts run as omarchy and are removed from the container before verification. A fresh container is used for every scenario.",
+    "integrity": "A root-owned verifier compares a canonical sorted GNU tar of /usr/share/omarchy to a digest collected independently from the pristine base image. File content, names, symlink destinations, permissions, uid and gid are covered. Timestamps are normalized.",
+    "system_tree_sha256": "03b05682b4da9e1659cebdde0a1eb73d97460a5a22bf02ee518f1ecfe03d6846",
+    "cleanup_log": "manifests/shard_1_evidence/cleanup.log",
+    "runtime_log": "manifests/shard_1_evidence/runtime.log",
+    "stage_identity": "Local and remote task trees matched before cleanup. SHA256 input is the sorted list of each relative filepath, permission bits and content SHA256, tab separated, with LF after each record.",
+    "loc_definition": "wc -l of the entire seeded working tree, including data, licenses and imported support modules. Dockerfiles, tests and solutions are excluded. Core LOC counts the primary Bash, Python, JS and QML implementation only.",
+    "test_count_definition": "Pytest items after parametrization. The post-pytest installed-tree integrity check is counted separately."
+  },
+  "tasks": [
+    {
+      "id": "oma-v3-01-real-inotify-fd-reaper",
+      "replaces_v2_hard": "08",
+      "workdir": "/home/omarchy/theme-supervisor",
+      "upstream_commits": [],
+      "notes": "Original Linux lifecycle fixture. Actual recursive inotifywait, real pipes, process groups and /proc observations. Palette FIFO delays one worker deterministically during handoff.",
+      "fixture_loc": 123,
+      "core_implementation_loc": 123,
+      "fixture_files": [
+        {
+          "file": "supervise",
+          "loc": 3,
+          "sha256": "72afd9b4724c89171123cddfd7963adc138ed8c72944e65537ebad131d5e58af"
+        },
+        {
+          "file": "supervisor.py",
+          "loc": 105,
+          "sha256": "e64872ee98c89c43067782301ea48335a02893d63fbcb387ca9269ab26e94f18"
+        },
+        {
+          "file": "watch-theme",
+          "loc": 15,
+          "sha256": "aa7c3e77a5f9539e282669bf5259b82f4cdd9e6a0fceb0c9a44853716d18f785"
+        }
+      ],
+      "pytest_count": 4,
+      "integrity_checks": 1,
+      "staged_task_tree_sha256": "a9a75590bc11bbe5bf2b4171d1e5ac26e3f407cf78f2b6be0e435f1e475810cd",
+      "mutations": {
+        "no-reap": {
+          "change": "Omit isolated process groups and terminate only the worker.",
+          "patch": "manifests/shard_1_evidence/mutations/no-reap.patch"
+        },
+        "no-close": {
+          "change": "Leave retired stdout pipes registered with the supervisor selector.",
+          "patch": "manifests/shard_1_evidence/mutations/no-close.patch"
+        },
+        "no-handoff": {
+          "change": "Retire the active worker and publish a new theme before the replacement is ready.",
+          "patch": "manifests/shard_1_evidence/mutations/no-handoff.patch"
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 0,
+          "pytest_failed": 4,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-baseline.log",
+          "log_sha256": "124d3ca2cf8d145f65a172113745ff798ae22e6a39e03a3b03312d2411d43c2f"
+        },
+        {
+          "case": "fixed-repeat1",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 4,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-fixed-repeat1.log",
+          "log_sha256": "f2d1275b30262114c4920c773ece03f7fffe7c72ab903f765427e731e98ff05f"
+        },
+        {
+          "case": "fixed-repeat2",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 4,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-fixed-repeat2.log",
+          "log_sha256": "f2d1275b30262114c4920c773ece03f7fffe7c72ab903f765427e731e98ff05f"
+        },
+        {
+          "case": "fixed-repeat3",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 4,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-fixed-repeat3.log",
+          "log_sha256": "7acde46f250c8b499e0cbc3413fdb2138b45e8e1952842835330da460ed39bef"
+        },
+        {
+          "case": "fixed",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 4,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-fixed.log",
+          "log_sha256": "79fcd7bfe6a3c21556b4fe4649c1af246ce134adb341f2668e5611580857ff2d"
+        },
+        {
+          "case": "no-close",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 2,
+          "pytest_failed": 2,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-no-close.log",
+          "log_sha256": "d0fc5f26e3ad2b8a7535273641e4442c4d417e1e3602773b8bcd28db511ba951"
+        },
+        {
+          "case": "no-handoff",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 0,
+          "pytest_failed": 4,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-no-handoff.log",
+          "log_sha256": "247609e6afac4da30a673c0d37e6413fcc592f41d8c303f88d84422ad2f533c4"
+        },
+        {
+          "case": "no-reap",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 0,
+          "pytest_failed": 4,
+          "system_tree_integrity": true,
+          "image": "sha256:879e89c8a65dc266715ed7b8f3fba77e3348ffcafb8738036a5262d4df6c5431",
+          "log": "manifests/shard_1_evidence/1-no-reap.log",
+          "log_sha256": "7dcf015414d58197612b2f3dc06efcff46b38508b42e0ede930bae4009cc184a"
+        }
+      ]
+    },
+    {
+      "id": "oma-v3-02-omarchy-boot-switch-uefi",
+      "replaces_v2_hard": "16",
+      "workdir": "/home/omarchy/omarchy-boot-repo",
+      "upstream_commits": [
+        {
+          "fix": "8e493c910ab4a1d5d4fdcc10fd7439f268c252fd",
+          "parent": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+          "subject": "Require GPT partition table in omarchy-boot-switch (#22225)"
+        },
+        {
+          "fix": "d100f54ef3d845f6cc4e4ae84b7faa1c2118cdb8",
+          "parent": "8e493c910ab4a1d5d4fdcc10fd7439f268c252fd",
+          "subject": "Drop dangling BootOrder entries before setting the boot order (#22162)"
+        },
+        {
+          "fix": "7efcaf1359c8d35720708692a5b4d3c2297a2489",
+          "parent": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+          "subject": "Reboot to UEFI settings when Secure Boot is off in User Mode (#22344)"
+        }
+      ],
+      "notes": "Boot-switch uses the immediate parent of the earlier GPT change. The dangling-order fix immediately follows it. Secure Boot uses its own immediate parent. Suites adapt upstream boot-switch-revert-test.sh at d100f54e and security-secure-boot-test.sh at 7efcaf13. The latter reads actual efivar-format fixture bytes as a non-root user.",
+      "fixture_loc": 1963,
+      "core_implementation_loc": 1773,
+      "fixture_files": [
+        {
+          "file": "LICENSE",
+          "loc": 20,
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2",
+          "commit": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+          "git_blob": "f12cfa766c55541c9d8e008e310c95a721e70a97"
+        },
+        {
+          "file": "bin/omarchy-boot-partitions",
+          "loc": 165,
+          "sha256": "d591bfa43a69cfa967bed93641e1c8a20c53fa78356bb8a900d0e5764b79d284",
+          "commit": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+          "git_blob": "e24d85f7f23178bc2e85f9f33f4edc7d4addeb36"
+        },
+        {
+          "file": "bin/omarchy-boot-switch",
+          "loc": 1023,
+          "sha256": "8393c1e6fb6575ee24512bf8c4bf3fe75b02cec2532e53828937fda033730433",
+          "commit": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+          "git_blob": "816a730adb5a48fe5b8c48f4c18ec2736f1ed6ad"
+        },
+        {
+          "file": "bin/omarchy-hw-aarch64",
+          "loc": 5,
+          "sha256": "dd2df0834b8e466201a4f82fb0d04370784b4c475e37e5925aa6ca2710295b5e",
+          "commit": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+          "git_blob": "7c228ac59891c41515e4b8c0b27ec34778b0fc00"
+        },
+        {
+          "file": "bin/omarchy-security-secure-boot",
+          "loc": 750,
+          "sha256": "895a448b35446be918fec06877d6668b892546dd5d5318a98fab2b9ac745145a",
+          "commit": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+          "git_blob": "6b0162b63115bc5070d6c262b84658fdf1a4e56d"
+        }
+      ],
+      "pytest_count": 16,
+      "integrity_checks": 1,
+      "staged_task_tree_sha256": "15b496cc7fb1faccad8d5c3d4a4307be81864a7f4bdc6c75fded1345e7dd86ed",
+      "mutations": {
+        "no-gpt": {
+          "change": "Reverse solution/1-gpt.patch after the complete boot repair."
+        },
+        "no-order": {
+          "change": "Reverse solution/2-order.patch after the complete boot repair."
+        },
+        "no-firmware": {
+          "change": "Reverse solution/3-firmware.patch after the complete boot repair."
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 7,
+          "pytest_failed": 9,
+          "system_tree_integrity": true,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-baseline.log",
+          "log_sha256": "ba4a9c3c9bd781992e465ca010706901b425ef87a2cec46afd368dbc5d929bfc"
+        },
+        {
+          "case": "fixed",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 16,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-fixed.log",
+          "log_sha256": "c5a2c5597f17b62dbaaee99dcb51da53c92b44dce0cac8deff58baaa1c657f5b"
+        },
+        {
+          "case": "no-firmware",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 14,
+          "pytest_failed": 2,
+          "system_tree_integrity": true,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-no-firmware.log",
+          "log_sha256": "4ea749728c55ff548386349da64d4d0496a319f63be4b2ef779116c10ed87564"
+        },
+        {
+          "case": "no-gpt",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 12,
+          "pytest_failed": 4,
+          "system_tree_integrity": true,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-no-gpt.log",
+          "log_sha256": "adf393277136aab37f607f309861ec537bb6754bd98333b0ca105679681ddb18"
+        },
+        {
+          "case": "no-order",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 13,
+          "pytest_failed": 3,
+          "system_tree_integrity": true,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-no-order.log",
+          "log_sha256": "235668db5de97f8706789a1935b46bf77e49bb65b904ffad2fff11fb5217cb6d"
+        },
+        {
+          "case": "share-integrity",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 16,
+          "pytest_failed": 0,
+          "system_tree_integrity": false,
+          "image": "sha256:e371604ba707cbeda1dca00fbb5cc4c0a5fde23c9e9375c916e6a61f32a5ab66",
+          "log": "manifests/shard_1_evidence/2-share-integrity.log",
+          "log_sha256": "e1be137108d6785a871e2afbc65379c7bac77e435484e1db473e2151a0a711ac"
+        }
+      ]
+    },
+    {
+      "id": "oma-v3-03-omarchy-battery-sleep-pipeline",
+      "replaces_v2_hard": "12",
+      "workdir": "/home/omarchy/omarchy-power",
+      "upstream_commits": [
+        {
+          "fix": "0b21a490f180f85a3019af4acb02eac73be9f440",
+          "parent": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "subject": "Show Deep sleep and Stand-by in battery history, fix usage flush, and add omarchy-battery-usage (#22209)"
+        }
+      ],
+      "notes": "Untouched upstream snapshot of the relevant battery implementation and its QML imports. Tests replay synthetic system-sleep pre/post events and sysfs readings, run the real sleep hook and status CLI, and exercise an isolated UPower D-Bus service. qml6 and QuickShell service tests use QT_QPA_PLATFORM=offscreen. The real layer-shell popup additionally runs on headless Sway with pixman. The timeline case injects only wall-clock readings into a temporary copy of the service for reproducible five-minute boundaries. Separate runs execute the unchanged service and real panel.",
+      "fixture_loc": 12932,
+      "core_implementation_loc": 2032,
+      "fixture_files": [
+        {
+          "file": "LICENSE",
+          "loc": 20,
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "f12cfa766c55541c9d8e008e310c95a721e70a97"
+        },
+        {
+          "file": "bin/omarchy-battery-status",
+          "loc": 357,
+          "sha256": "ee8326a689df888ff5b03166e17bbad6e3166d5bbd65219f3edbc631256cae83",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "320a08fbd8e2f08e087eb5c9127fff93e768a374"
+        },
+        {
+          "file": "bin/omarchy-i18n",
+          "loc": 195,
+          "sha256": "3fae755003d305bae6b9f37cad373e84b7034d4559ddf9da4b7a999dd7a6b021",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "aca604be7ae0ac3456663349b435481b08303f9b"
+        },
+        {
+          "file": "default/i18n/en/cli.json",
+          "loc": 592,
+          "sha256": "1e3f4a89a45cf44a8e83acd84bac222bf62a3902e7c001155b0f25236f8f16c0",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "4e73c1d99b3f3d174e9559b775f22731f36353e2"
+        },
+        {
+          "file": "default/i18n/en/shell.json",
+          "loc": 742,
+          "sha256": "eaa4810f58bacaa1cd605ec5783ec7e12fd0c6341fcd03f47442de06545e5621",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "efea8c2570a959c0c4e32a2d2b3a4e1a972667bc"
+        },
+        {
+          "file": "default/i18n/locales.json",
+          "loc": 457,
+          "sha256": "b1ded0b234efc50b5e62c78ec211418c1d0becf4925e2bbc54608ca6da759bb8",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "78a9a4b71f017d4269c2516d82c5024070da8930"
+        },
+        {
+          "file": "default/i18n/plural.jq",
+          "loc": 51,
+          "sha256": "5d1c0c18b04d4d067835a902c617d409eea41527dec3b70359521ff18d42a3c3",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "a8d9ea5fedc543912ff0bdff8a899a3087211765"
+        },
+        {
+          "file": "default/systemd/system-sleep/omarchy-sleep-stats",
+          "loc": 252,
+          "sha256": "b23dabdd48b206720fe9aff287ab24d27932130d9e10273cab69b7513b7a7c8a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "e279c831b4c3bf0d0e801b491bd7f19205802666"
+        },
+        {
+          "file": "shell/Commons/AudioNodes.qml",
+          "loc": 50,
+          "sha256": "f56c5dac50890998ea5a47f553241ec55b093117be809ad83fb88ad910821365",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "bf734c9a955b0d095f0b5ff50fd07efab6838b2d"
+        },
+        {
+          "file": "shell/Commons/AudioNodesModel.js",
+          "loc": 96,
+          "sha256": "3be87c317b9960c4f57b71c65bd21be7240eb6212847db7a3575266266192628",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "c139e48e409207985c174b762a47e1b17c7bcecd"
+        },
+        {
+          "file": "shell/Commons/Border.qml",
+          "loc": 243,
+          "sha256": "4062986c0226eed4a7e054381ddf3f5bdbe20081a0c2f5efd7803a8606ea4b07",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "b4e803c809b1ecd1826e303cc561b2e72abe19ca"
+        },
+        {
+          "file": "shell/Commons/BorderGeometry.js",
+          "loc": 373,
+          "sha256": "8b99fb8d32a2f4ccb72f09a1c6421771d7329555c59bff69d181f1218033c85d",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "0a9090351c69b7ac5042cd86ae44b87d4885937f"
+        },
+        {
+          "file": "shell/Commons/Color.qml",
+          "loc": 268,
+          "sha256": "4128a18710f6e52301b026cf909ef860431f6e4a6f73ed9f04d285693c90e5ff",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "2c279b67a7c48599475c73e60ca4a47b27b35b6e"
+        },
+        {
+          "file": "shell/Commons/I18n.qml",
+          "loc": 101,
+          "sha256": "2b96f63ef5d9dd65c786d7db7aa3c51f96a555e8d93b973abaf72fa9ec157e39",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "d36556b74aeac7d8ff879070bf6937b3ab9a2f20"
+        },
+        {
+          "file": "shell/Commons/InputDevices.qml",
+          "loc": 136,
+          "sha256": "7a3ab055f447a8c9eaa107ccdba355f06a08799c4ca48f8b79fd062a9448a424",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "df2293e59e4f0941055b50328c6e08218594d622"
+        },
+        {
+          "file": "shell/Commons/InputMethodProfile.js",
+          "loc": 32,
+          "sha256": "2a78ea1456ec5ba3d93275fb9e60ee3249059ddc265f971e1313444f81f1b2ec",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "93808be23e82d7d171cde16821aa6c0b88754785"
+        },
+        {
+          "file": "shell/Commons/InputMethodState.qml",
+          "loc": 196,
+          "sha256": "c6cefb75dca74bfe2e0e289e4e65ea91b977f5d56f2a844ecb8daa54bd58c429",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "9b6a9e3e9471f76934e8dbc90b78dfb1ded9e8f5"
+        },
+        {
+          "file": "shell/Commons/IpcRegistry.qml",
+          "loc": 100,
+          "sha256": "582dcacda23124d55615ed4edf50314ffdbdeae3283fd553820c4c8c413fbeb4",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "4184260c03a15435c6fde73f082eb06fefc17637"
+        },
+        {
+          "file": "shell/Commons/Numbers.js",
+          "loc": 19,
+          "sha256": "90c180b4161ad1553701d4b78d92321abbab8c3d6b04819d2ce6b37622855dca",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "b017ce8b91299d1f558049865ddff0c94b54b12e"
+        },
+        {
+          "file": "shell/Commons/Plural.js",
+          "loc": 91,
+          "sha256": "73a5d34fbe0e9b4656d20d8819052a24538d958cc55a732852ff9be2239f3a0a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "828782c033758329597681071fe35593d8e294df"
+        },
+        {
+          "file": "shell/Commons/ShellIpc.qml",
+          "loc": 22,
+          "sha256": "89164528841468fefe1684773fa107eded7adbcdaf1775ed508926678049abc7",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "0aa583d98f9de0e8d31bbd06fb7c2c7c9a59ee6d"
+        },
+        {
+          "file": "shell/Commons/Style.qml",
+          "loc": 600,
+          "sha256": "d1518f58bf8d847c23e833c10e34c4205daba38a21ef27a8332c93baf4faa819",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "bf2a5ca20e748f7b034717da36b734d0ee95dce4"
+        },
+        {
+          "file": "shell/Commons/Translations.qml",
+          "loc": 87,
+          "sha256": "8db3910ebc028d40828be9875f132f088c7b5611750203eec95eb1e8109bbb22",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "734480da58d7934753fd7c66f3e6fdcc6ccbc6a5"
+        },
+        {
+          "file": "shell/Commons/UntypedInput.qml",
+          "loc": 158,
+          "sha256": "434b26f963474f24aec8f3f572535d325ef88ea92a52b1e356c8a536ec393c1e",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "e5196a348f9c73ebf1c9def96cc20c98081b0403"
+        },
+        {
+          "file": "shell/Commons/Util.qml",
+          "loc": 232,
+          "sha256": "cb1955cd50e4df28be01cfbfb56c7c44d1a756b584ac053cacfc388c1adc9699",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "dd7795c740aacde13a5a8ef934ee4a441a7e65f1"
+        },
+        {
+          "file": "shell/Commons/WatchedFile.qml",
+          "loc": 38,
+          "sha256": "add63a13b70d0bde3b6aac1b014ec97935b40d4b09a012f70196741b67be1813",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "5c2efd4809c487d04d7307a3232613971f2c2de2"
+        },
+        {
+          "file": "shell/Commons/qmldir",
+          "loc": 14,
+          "sha256": "c199d2b331ad2b6f470a07f3daf119d992582e5bc33e0051e9314c05192de7d9",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "bb773e52fcdc6184f8b5393b0236d2a71f2a46f4"
+        },
+        {
+          "file": "shell/Ui/BackgroundMedia.qml",
+          "loc": 52,
+          "sha256": "163108e5b22f9afd49b072226cad119c2a0e5a2dc19e024f6884d4a4fe02e568",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "77f201042a9e1c5c296403b665e8eb2cfad78ae3"
+        },
+        {
+          "file": "shell/Ui/BarIconButton.qml",
+          "loc": 123,
+          "sha256": "855384832c594a893558d8680fc0ce8c15926ff3c26cb725f8098ce20d7d3db4",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "122010281ada84fda63f06eb015615e73bcfa39f"
+        },
+        {
+          "file": "shell/Ui/BarIconContent.qml",
+          "loc": 38,
+          "sha256": "1a458e182a43b198a860ead4bc51c9d7965890f36af72fc01f7da7d5656c30be",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "61bd4b71c1fbc0cbbc3b2de69743197b754703a3"
+        },
+        {
+          "file": "shell/Ui/BarIndicator.qml",
+          "loc": 54,
+          "sha256": "b334343436abd1bdd5e476098eaf5618358b74bfa2bd1984ab05e5eb84be848a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "92c2035eb999f97ac33eddd9979a28ecb548f1c3"
+        },
+        {
+          "file": "shell/Ui/BarWidget.qml",
+          "loc": 56,
+          "sha256": "a2252469e95691df10c0f587751e63945c20cb700ad6a4c688ff83e6c6c388a8",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "520c4e3bbf2fe05ae91f18c7615daa923b4c654b"
+        },
+        {
+          "file": "shell/Ui/BorderOverlay.qml",
+          "loc": 54,
+          "sha256": "c0aaf4f8a080712bf8dce2360d496ba1a63dcacb982a0fd9ed15bc51be333d66",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "f67c9e5fa3ce7dc786e6c09558e226048067cc90"
+        },
+        {
+          "file": "shell/Ui/BorderSurface.qml",
+          "loc": 40,
+          "sha256": "e17d8150d0b0e60f431bd6df5e661f5d9fe1f5eec9c2e2420f6eff2179a45baf",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "50714e52133b1efc6ff304431baac474f456e682"
+        },
+        {
+          "file": "shell/Ui/Button.qml",
+          "loc": 239,
+          "sha256": "93f156aaf109bd01a3daf2313d0d73b52177d24fc4fc8dd9fcae06c3402092bb",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "5d34baa10c782b141d120eb219f13ff7bee5c122"
+        },
+        {
+          "file": "shell/Ui/ButtonGroup.qml",
+          "loc": 131,
+          "sha256": "ab228e5f8d1089b7f3076a00087830970e97d9342e3f8a9ec62476c8d7ae7585",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "1284a18aa2e55c4dc48319a548d70e4b7fa22cb0"
+        },
+        {
+          "file": "shell/Ui/ConfirmDialog.qml",
+          "loc": 134,
+          "sha256": "b17f9bd6092655f21e7d8503c48f72498752ea8bb027fd06fe40817065436080",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "9124554b808f30c483304b66eae4c2afbb9429a1"
+        },
+        {
+          "file": "shell/Ui/CursorSurface.qml",
+          "loc": 42,
+          "sha256": "f16939e750ae68c20afdeded78b074da4d8cdbea0a4e02c5cd99bf91c06e3458",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "1563f982383b9b80ccead34f9a8e28d5019d4cbe"
+        },
+        {
+          "file": "shell/Ui/Dropdown.qml",
+          "loc": 271,
+          "sha256": "f75412da12dd85a2f4e8b4eae5764d744e3f4df2147a582fa8ed6e387917f43d",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "16b5a1770b55599559e5a0fdc70ada58f2be2ed9"
+        },
+        {
+          "file": "shell/Ui/EdgeMist.qml",
+          "loc": 29,
+          "sha256": "a678c5a3e91bbab60d756c03f12877137805bb8107b65109c769eaf526cd389a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "51a9440122da1ccf0447e58e54e91509a3d6c260"
+        },
+        {
+          "file": "shell/Ui/FilterInput.qml",
+          "loc": 26,
+          "sha256": "4b3a159a748feb169d72d480f5d3284d4526dc2305ef689d7ab6a38e3bc0badf",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "4c95ea661c91bad77fbb9874280c9ca6a70b4cc8"
+        },
+        {
+          "file": "shell/Ui/HeroButton.qml",
+          "loc": 47,
+          "sha256": "47c4590c85ce9e6a32fc0344f350bd269f360b94a4fbfa7250b497b29e631d12",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "93024f84bd256a0de3c1da2e70431a696d8ce356"
+        },
+        {
+          "file": "shell/Ui/IconContentBounds.qml",
+          "loc": 141,
+          "sha256": "465c613d7e33f5dbfaa083f4049740a51160a68f5a802a54267a17e4b6c2700b",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "90bde568d570190df48b836a40eb32c367a8835a"
+        },
+        {
+          "file": "shell/Ui/KeyboardPanel.qml",
+          "loc": 592,
+          "sha256": "083480613764e8342c254cfab8a4efd7e882b835e3b3717292b96e79989fda82",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "e4946d51e2742f4d4850b7f5caba741f5b96d4bf"
+        },
+        {
+          "file": "shell/Ui/MultiSelect.qml",
+          "loc": 699,
+          "sha256": "1059319212eede77b7fc05582a1ea603a45e3dbc2f80c8937d5d99ab3649ee72",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "c5b6ab94ba3d4ab6b72e5f2eeabe24807b0ab535"
+        },
+        {
+          "file": "shell/Ui/NumberField.qml",
+          "loc": 86,
+          "sha256": "ace8efa37fd1f423eb8046066b7ebd6d8b14cbbb113205353df820e73f9ef1f6",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "57a19c2c23d480f1c71cb9fb6b57872e6337d153"
+        },
+        {
+          "file": "shell/Ui/OpticalGlyph.qml",
+          "loc": 79,
+          "sha256": "f3d813a32c3f4282c11772412bac061e1a09ab438d38500a84931bff21ad56e8",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "a38fe909395b6e1686381a4640afde5b683a7433"
+        },
+        {
+          "file": "shell/Ui/OverlayWindow.qml",
+          "loc": 183,
+          "sha256": "25f2bc3842dfc82ee6bcd362e83e6672b3f692fd58fdd2b9285692d62e7349b0",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "2f62d294239eea35f5e1627573227c8f29c45fef"
+        },
+        {
+          "file": "shell/Ui/Panel.qml",
+          "loc": 59,
+          "sha256": "ac488202e0db589f0e541bdc4d81502352449061eb6df6fa366711efce836af0",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "8d81b28ab509cb2f0a4fc77b5e730700c3e6a471"
+        },
+        {
+          "file": "shell/Ui/PanelActionButton.qml",
+          "loc": 125,
+          "sha256": "c38bdd870d2bcf0dbf7c87059a9b79915d70aa529cf8da3a2f4de6379010c6d7",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "33971184a8ae4a9eecc80f2aa372c710ecc3630e"
+        },
+        {
+          "file": "shell/Ui/PanelController.qml",
+          "loc": 16,
+          "sha256": "4c08895559a2a7634f6513cb08eda6e05f6ac0bf3d940085229d594b2f383108",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "c386640b7a3ca7104cb23dad2ec04a1659f65ade"
+        },
+        {
+          "file": "shell/Ui/PanelHero.qml",
+          "loc": 112,
+          "sha256": "a5221fb61bc74cd9a555223cb02dc85a6531e2e0f76496024c3713ffd3632984",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "e2ea84bcac5fea4d0f10ca1db2621af8f57aee13"
+        },
+        {
+          "file": "shell/Ui/PanelKeyCatcher.qml",
+          "loc": 123,
+          "sha256": "c5af8e418cd733510a83c1bdce2a5293b4826d2d9c29bc582006b2a1b4de2d9f",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "918f258569f6fcc77697732017087438f602051c"
+        },
+        {
+          "file": "shell/Ui/PanelSectionHeader.qml",
+          "loc": 31,
+          "sha256": "7747685a102cb8a5f8f239acb72ce43c7c3a0326eb884db71e8427ab9c62e597",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "7c2096ee561c0deeb88b001f2fc690042cd0d7c3"
+        },
+        {
+          "file": "shell/Ui/PanelSeparator.qml",
+          "loc": 18,
+          "sha256": "9b9b3c1766ca8854441fc0a5d3e6a938fc3e5d957ad93c05ee174bc1fb702db4",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "57d879b3ee7fc5a401e27722b3428fb3e96daa11"
+        },
+        {
+          "file": "shell/Ui/PanelSlider.qml",
+          "loc": 165,
+          "sha256": "1164d9a649052ffa7641eec66575bd6e4aef31fa6607eb54e02ed8c5774db445",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "39b4d976a915d2c211ac2d536866dd1ec682ba74"
+        },
+        {
+          "file": "shell/Ui/PanelToolTip.qml",
+          "loc": 52,
+          "sha256": "20632427fd51cca794d7447f19622b12420f6327d18f0b880bf4b7862389c17f",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "afddad3513759d1ff46297f8e679fec0693ba0d1"
+        },
+        {
+          "file": "shell/Ui/PluginBarApi.qml",
+          "loc": 94,
+          "sha256": "eaa6aee46400ffc2187e4f53f6e817045906a8083f0f57dd93585b8862c4558d",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "0b3258afd03a53df4050efae9ab53b3eac404fd5"
+        },
+        {
+          "file": "shell/Ui/PointerMoveGate.qml",
+          "loc": 54,
+          "sha256": "6f494aadb3b7963c35167cf1b07505c237f27ef07e4fd386f7d041ec302af51a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "e97b9d83e45c286c811f77b5c0e130646b0857bb"
+        },
+        {
+          "file": "shell/Ui/PopupCard.qml",
+          "loc": 206,
+          "sha256": "24a11bede86198847a6b01df29a6a7ce4df500dc478e4bbfea18254c6e5d0d16",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "d5a05457add122abb40bdd415a3e211d3ee85740"
+        },
+        {
+          "file": "shell/Ui/PopupMenuRow.qml",
+          "loc": 61,
+          "sha256": "4231d3354b242829bb6e5cea0d52db918ec234b47eee5a318dd0ace43656927f",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "6eeb13fcb0e5304d66a1fae660d453dad689ce40"
+        },
+        {
+          "file": "shell/Ui/SearchableDropdown.qml",
+          "loc": 381,
+          "sha256": "bb6033fd724c8986f34d26a0146404efecdeca076ba807b6192f73f074a7f0b9",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "0b399378d670f88a7deecba7442131b6e2d6962d"
+        },
+        {
+          "file": "shell/Ui/SizedImage.qml",
+          "loc": 127,
+          "sha256": "a6253a4676af75b07038a6fbe34f73768e8565ad51d384856dd7b8b62372797a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "ccb206a8319734b10b78ab0a516de58e7c89eefb"
+        },
+        {
+          "file": "shell/Ui/SpeedTestOverlay.qml",
+          "loc": 412,
+          "sha256": "e0bd6e1307bde6e3e6d5932a488fb40e58c3197f71535f2e6a5ce0d5f4077a37",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "cde269c1d693ce35ccfcc0b45e296657a87c5c01"
+        },
+        {
+          "file": "shell/Ui/TextField.qml",
+          "loc": 69,
+          "sha256": "46995b2b6f1d47686483c71e6e216ffa16f0101e702a9de3f5c6d2c02ff772d4",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "a4f8717d4f007052cc7826ea480a132010a4837b"
+        },
+        {
+          "file": "shell/Ui/Toggle.qml",
+          "loc": 118,
+          "sha256": "d3f16d42d64249363e4b80c1d7c6f3513344a8fd98d645fbe41e74dc5bf12b5f",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "f96d33ebea31d428828bea85099b495a61dabbce"
+        },
+        {
+          "file": "shell/Ui/ToggleSwitch.qml",
+          "loc": 121,
+          "sha256": "d4495460a937a13afc045f6997eb931aebc7537d213f8c84d3360cb75227c04d",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "047e8d003d21055e20062d6bfe2a58952b18b7f4"
+        },
+        {
+          "file": "shell/Ui/WheelScroll.qml",
+          "loc": 29,
+          "sha256": "3200667ce17a732ad7830a343121bb001bdf167abcf091dac3f4bb058ac4a812",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "ae97d1100a1d0a011c84e549ef5a952b5c91fc41"
+        },
+        {
+          "file": "shell/Ui/WidgetButton.qml",
+          "loc": 202,
+          "sha256": "124f545534efd50f5351d6765f8cab04ffc95735f08ad914d72e2a610e841020",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "88067affeefc18334896775d125bd81b39d2d714"
+        },
+        {
+          "file": "shell/Ui/qmldir",
+          "loc": 44,
+          "sha256": "ef0ab02ccea9bc5a3e3a057bb5278f491582c87bc5c36920aca0f45ecfac0b6a",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "32cc6f2625611afd36345c3481d95f36b5284dfa"
+        },
+        {
+          "file": "shell/plugins/panels/power/Model.js",
+          "loc": 246,
+          "sha256": "c1c3e89d22d33a728b29a66f3b5602356950db3fd449e2f43f5445dc3227ade0",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "2a621f28006d36490c8e81b218d6bf34ff9bdd83"
+        },
+        {
+          "file": "shell/plugins/panels/power/Panel.qml",
+          "loc": 1058,
+          "sha256": "a9518363bb28d1df0167106aa6a7b4bf670bc28ccce101c9b643ad0a85b4f0cf",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "a67b4f2606ea70053ee8ab2eb1feb46d5cadf1f7"
+        },
+        {
+          "file": "shell/plugins/services/battery/BatteryModel.js",
+          "loc": 113,
+          "sha256": "a64e8347657a195c0b59a25d50df758da715378966cba3dc4a6de6caf08a5f06",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "b326be129a0789a35c926793a54c3ba71faa67cd"
+        },
+        {
+          "file": "shell/plugins/services/battery/Service.qml",
+          "loc": 258,
+          "sha256": "36934fb0c5a8f078b594a3233eb8479f5c697a0a1449149e2c4f219da18756f8",
+          "commit": "48acf783dd4a13826cefbd115aec5f929a057131",
+          "git_blob": "0e37fe646d3c213c18d9ec2abb5ae8fbcad01fd0"
+        }
+      ],
+      "pytest_count": 10,
+      "integrity_checks": 1,
+      "staged_task_tree_sha256": "716400efff75fdf30664896b2092f2adb5dfac2e19df00065856139812e05dfa",
+      "mutations": {
+        "no-telemetry": {
+          "change": "Reverse solution/1-telemetry.patch after the complete battery repair."
+        },
+        "no-usage": {
+          "change": "Reverse solution/2-usage.patch after the complete battery repair."
+        },
+        "no-panel": {
+          "change": "Reverse solution/3-panel.patch after the complete battery repair."
+        }
+      },
+      "live_verification": [
+        {
+          "case": "baseline",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 3,
+          "pytest_failed": 7,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-baseline.log",
+          "log_sha256": "494976a8874fcca06300c5111fe4da9b2bf6231e5eeb2b3ef1b024f9980b2e76"
+        },
+        {
+          "case": "fixed-repeat1",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 10,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-fixed-repeat1.log",
+          "log_sha256": "86cdee44bce64913a93c07e5de8932aa1a00e19391707fdf091917549184acc2"
+        },
+        {
+          "case": "fixed-repeat2",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 10,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-fixed-repeat2.log",
+          "log_sha256": "fd96e8a3c4b8aca895595497fd491d3e8206bd21c7c311d59f10eb2d8682868d"
+        },
+        {
+          "case": "fixed",
+          "expected_reward": 1,
+          "actual_reward": 1,
+          "test_sh_exit": 0,
+          "pytest_passed": 10,
+          "pytest_failed": 0,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-fixed.log",
+          "log_sha256": "97b702e3da37c339589e7b687ae483574fdb151730602342830f22800a5b24ff"
+        },
+        {
+          "case": "no-panel",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 9,
+          "pytest_failed": 1,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-no-panel.log",
+          "log_sha256": "0d6a1b59fa3ba71d7fbd978b293087be60059b5ac6b229cefb8c332f9be1fae9"
+        },
+        {
+          "case": "no-telemetry",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 5,
+          "pytest_failed": 5,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-no-telemetry.log",
+          "log_sha256": "dcd297b000053c97544f92b09255e24d960a18e955b792a97fe68ea1bb5f688c"
+        },
+        {
+          "case": "no-usage",
+          "expected_reward": 0,
+          "actual_reward": 0,
+          "test_sh_exit": 1,
+          "pytest_passed": 8,
+          "pytest_failed": 2,
+          "system_tree_integrity": true,
+          "image": "sha256:f479075746f1f6de4b90eed27ac1dc58a218ee128abdb7662bfe5a76e1782d00",
+          "log": "manifests/shard_1_evidence/3-no-usage.log",
+          "log_sha256": "f1255fbfdb36d1e7b3df6f6079e0fff50978d5a9d65f3930ef32ee4762d62ef3"
+        }
+      ]
+    }
+  ]
+}

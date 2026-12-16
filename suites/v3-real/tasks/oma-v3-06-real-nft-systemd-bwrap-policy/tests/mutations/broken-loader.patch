@@ -1,0 +1,11 @@
+--- a/sandboxctl
++++ b/sandboxctl
+@@ -96,7 +96,7 @@
+         argv = ["/usr/sbin/bwrap", "--unshare-net", "--unshare-ipc", "--unshare-pid", "--unshare-uts",
+                 "--die-with-parent", "--new-session", "--clearenv", "--setenv", "PATH", "/usr/bin",
+                 "--setenv", "HOME", "/tmp", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
+-                "--symlink", "usr/lib", "/lib64", "--symlink", "usr/bin", "/bin", "--tmpfs", "/tmp",
++                "--symlink", "usr/lib32", "/lib64", "--symlink", "usr/bin", "/bin", "--tmpfs", "/tmp",
+                 "--ro-bind", str(out / "payload"), "/plugin", "--chdir", "/plugin",
+                 "--", "/usr/bin/bash", "/plugin/main.sh"]
+         (stage / "argv.json").write_text(json.dumps(argv) + "\n")

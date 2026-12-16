@@ -1,0 +1,9 @@
+# Repacked releases fail admission while invalid trees are accepted
+
+The plugin store gets different identities for two archives of the same checkout. Repair admission for .zip, tar (including compressed tar), and local exported Git trees. The offline installer stores regular file content in its SQLite index, retrievable by {op:"read",id:I}; return a path-to-base64 object. Install {op:"install",id:I,source:PATH,expected:HEX} returns {id,digest,count}. Ids match [a-z][a-z0-9.-]* except reserved omarchy.*. Require plugin.json at the tree root with matching id. Never execute hooks or plugin code.
+
+A tree consists of unique UTF-8 POSIX relative file paths and their bytes. Reject absolute paths, empty, dot or parent components, backslashes, any .git component, duplicate file paths, file/directory conflicts, symlinks, hardlink archive entries and special nodes. Directory records do not affect identity. SHA-256 input in UTF-8 path byte order is a 4-byte big-endian path length, path bytes, 8-byte big-endian content length, and contents for each file. Ignore compression, timestamps and archive ordering. Readers must see one whole version. At the supported fault point "after-clear" an install must fail while leaving the previous version fully readable, including after relaunch.
+
+For Git installs, source is a local repository and commit is a full 40-character lowercase commit ID. Install the exact committed regular files, independent of mutable checkout contents, refs, administrative files and hooks. Reject symbolic refs, gitlinks and symlink modes.
+
+The service lives in `/home/omarchy/workbench`. Run `python app.py --state DIR` with a JSON object on stdin. Success returns `{"ok":true,"result":...}` (exit 0), rejected input returns `{"ok":false,"error":"..."}` (exit 2). The same contract applies to each line with `--stream`. Keep the packaged Omarchy installation intact.

@@ -1,0 +1,9 @@
+# Starting offline signs users out
+
+Boot and timer callbacks share a session. Simulate one callback per request. A login {op:"login",token:T} privately replaces session.json and clears retry history. A tick {op:"tick",now:N,seed:S,response:R} uses integer seconds and an offline transport transcript (status is one of offline, timeout, 429, 500, 503, 401, 200; HTTP values are integers). Return {status,attempts,next}, with next a UTC retry time or null and attempts the number of consecutive transient responses consumed. A new login or 200 returns ready,0,null. A 200 may rotate token. A 401 clears the session and returns signed-out,0,null. Only a due tick may consume its response. No session means signed-out.
+
+Transient results preserve credentials across process restarts. On failure number k schedule now + min(60,max(retryAfter,2**k + ((seed+k)%3))), using zero for absent retryAfter. Before the deadline return the same waiting state. The fourth consecutive failure enters paused with null next, until a fresh login. Persist credentials only in the private atomically replaced session.json, created 0600 even under a permissive umask. Credentials must never enter output.
+
+Raw client captures can supply exchange instead of response. A missing HTTP status means timeout for error "deadline", otherwise offline. Retry-After headers on 429 are case-insensitive and accept decimal seconds or an HTTP date relative to now; invalid or past values contribute zero. A 200 JSON body may include refresh_token. Normalize without making transport calls.
+
+The service lives in `/home/omarchy/workbench`. Run `python app.py --state DIR` with a JSON object on stdin. Success returns `{"ok":true,"result":...}` (exit 0), rejected input returns `{"ok":false,"error":"..."}` (exit 2). The same contract applies to each line with `--stream`. Keep the packaged Omarchy installation intact.

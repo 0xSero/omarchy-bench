@@ -1,0 +1,10 @@
+# Evaluation workers stop draining the queue after the first timeout
+The nightly runner can hang with all workers "busy" even though their sandboxes have timed out. Restarting sometimes double-counts completed attempts or includes holdout results in the development score. Repair the offline scheduler against its filesystem-backed container lifecycle adapter.
+
+`python runner.py PLAN STATE --workers N [--resume]` executes plan rows with id, split ("dev" or "holdout"), attempt (positive integer), command (argv), timeout (positive seconds). Identity is the full (split,id,attempt) tuple. Admit at most N concurrent leases. Record exactly one terminal JSONL row with identity, status (pass/fail/timeout) and reward (1 only for pass) per unique identity. Input and completion order may differ. Child commands run in their own process groups. A timeout must reclaim descendants and release its lease without blocking unrelated work. SIGTERM cancels active workers, reclaims all sandbox resources and exits 130; interrupted trials remain eligible on resume.
+
+STATE/results.jsonl is append-only except for truncating a torn suffix (bytes following the last newline) on resume. Complete malformed rows are errors and must be preserved. Deduplicate repeated plan keys and identical recorded terminal identities across restarts. A fresh run refuses existing nonempty results. Recovery must reap stale leases from interrupted invocations. STATE/leases is empty when idle. Output a single JSON summary with dev and holdout entries, each {total,passed,mean}; include only unique completed identities in the current plan in their own split. Empty means are zero. No Docker socket or network access is required.
+
+The embedded worker API Workers.progress() returns {active,completed} and can be called from a monitoring callback holding the reentrant ledger lock while a worker finishes.
+
+The plugin checkout is at `/home/omarchy/harbor-eval-scheduler-deadlock`. Preserve the existing public interfaces, passing unit tests, and packaged files under `/usr/share/omarchy/`. Run the project offline.

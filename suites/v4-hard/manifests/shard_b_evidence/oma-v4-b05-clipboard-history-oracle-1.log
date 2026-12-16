@@ -1,0 +1,17 @@
+host=eval-host case=oracle repetition=1 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f
+=== RUN   TestActivateRemoveDoesNotDeadlock
+--- PASS: TestActivateRemoveDoesNotDeadlock (0.00s)
+PASS
+=== RUN   TestEditsPersist
+--- PASS: TestEditsPersist (0.00s)
+PASS
+=== RUN   TestClearRetainsPinnedImage
+--- PASS: TestClearRetainsPinnedImage (0.00s)
+PASS
+=== RUN   TestDeleteImageChangesMode
+--- PASS: TestDeleteImageChangesMode (0.00s)
+PASS
+PASS clipboard actions and history across a daemon restart
+verifier_exit=0
+reward=1
+docker_exit=0 image=sha256:bfa319eb25ee81ab4d4e4cb3326684c14a4fe156668bef2ad0404fa9cdf5a79f

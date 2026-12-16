@@ -1,0 +1,491 @@
+{
+  "shard": 2,
+  "verified_at_utc": "2026-12-08T10:33:43.089898+00:00",
+  "live_host": "eval-host",
+  "staging_path": "/tmp/v3-shard2-verify",
+  "base_image": {
+    "tag": "omarchy-sandbox:4.6",
+    "id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c"
+  },
+  "harbor_schema_parser": "0.18.0",
+  "schema_version": "1.3",
+  "verification": {
+    "network": "none",
+    "gpu_devices_requested": false,
+    "fixture_mount": "/tests read-only in Docker matrix; uploaded by stock Harbor after Oracle execution in separate Harbor trials",
+    "matrix_runner": "shard_2_evidence/verify.py",
+    "matrix": "shard_2_evidence/matrix.json",
+    "replay": "Copy the three task directories and the runner to the staging path on eval-host. Run python3 verify.py there.",
+    "pristine_zero": 3,
+    "reference_one": 3,
+    "targeted_partial_zero": 9,
+    "harbor_oracle_one": 3,
+    "integrity_negative_controls": 3,
+    "scored_pytest_cases": 36,
+    "complete_shibumi_release_contract": "FAIL; recorded separately from feature score",
+    "packaged_tree_fingerprint": "e256a53aaf6ae4d0a06515738d06d8f06eccffa00ace21b74ccb64799b7903c5",
+    "cleanup": "shard_2_evidence/cleanup.json"
+  },
+  "counting": {
+    "fixture_loc": "Physical lines across non-NUL UTF-8 files in the baked project directory, including documentation, configs and workflows. A final unterminated line counts. Task packaging, solutions and verifier inputs are excluded.",
+    "source_loc": "Physical lines in .qml, .js, .mjs, .py, .sh, .bash and shebang files within that directory.",
+    "test_count": "Distinct pytest cases collected at reference, including parametrized cases and one distribution integrity case per task. The unscored Shibumi release diagnostic is separate.",
+    "tree_sha256": "Sorted relative path bytes, NUL, one byte marking executable status, then raw SHA-256 file digest for each file."
+  },
+  "verifier_tools": {
+    "ripgrep": "Arch ripgrep 15.2.0-1 from the host, compressed with license under Task 04 tests/tools; used by upstream shell assertions.",
+    "strace": "Arch strace 7.3-1. Package SHA256 b3c67815289238f99ab6422d0cd562dbbb5becca8b49179fffad72be9f23e1a0; compressed executable and license under Task 06 tests/tools.",
+    "installed_versions": "shard_2_evidence/base-tools.log"
+  },
+  "tasks": [
+    {
+      "id": "oma-v3-04-shibumi-fullscreen-input-mask",
+      "task": "oma-v3-04-shibumi-fullscreen-input-mask",
+      "replaces_v2_hard": "03",
+      "workdir": "/home/omarchy/shibumi-shell",
+      "repository": "https://github.com/HANCORE-linux/Shibumi-Shell",
+      "fixture_sha": "12e18ecee99bb21716e357f7ea1c3617df1d16a1",
+      "fix_shas": [
+        "1fa29642d26eb45be125d91da4f96259e54a71b7",
+        "8eea0146f6a5e2ac899a9cb3f5b02d9ec48dae08"
+      ],
+      "fixture_loc": 141005,
+      "source_loc": 116159,
+      "fixture_files": 642,
+      "inventory": {
+        "name": "oma-v3-04-shibumi-fullscreen-input-mask",
+        "fixture_subdirectory": "environment/shibumi-shell",
+        "upstream_parent": "12e18ecee99bb21716e357f7ea1c3617df1d16a1",
+        "git_blobs_and_modes_verified": 642,
+        "fixture": {
+          "files": 642,
+          "utf8_text_files": 524,
+          "utf8_text_loc": 141005,
+          "source_files": 334,
+          "source_loc": 116159,
+          "tree_sha256": "18cace79bef38e451e61d584f8d27230be1cbba2725cfceeeb0c4213d44d97dd"
+        },
+        "verifier_tree_sha256": "1ddb58fe185ec851ba328a8b8a02b31ce77daeaa70a683e305de1762fb646f27",
+        "solution_tree_sha256": "b3c136e2855d4845bc47764f080d9971c9fd213d207dd6ea984b9f6f48f497f2"
+      },
+      "pytest_count": 8,
+      "test_count": 8,
+      "test_counts": {
+        "behavior": 7,
+        "packaged_tree_integrity": 1
+      },
+      "notes": [
+        "Complete parent tree except upstream tests. The scored checks include the unmodified upstream fullscreen QML fixture, the fullscreen assertions from the pinned contract-regression.sh, additional offscreen qml6 cases and QuickShell execution of the actual panel bindings, Regions and event handlers with supplied monitor snapshots.",
+        "The verifier also invokes the unmodified complete release driver separately, as the desktop user, and records its result. Its baseline rejects quickshell 0.3.2-1 in the mandatory image (expected 0.3.2.r7.g2b4501a-15). This is a known unscored failure, not a pass.",
+        "A separate trial installed the exact signed package (SHA256 4230a700b2cf968a62f3082443b8164d2c23bde8827644740a1016e54dc2f844), staged the complete upstream test and documentation trees and ran the unmodified release driver. Baseline and documentation passed. The package-release sub-suite then had three failures and two errors, including the stale exact-payload digest and missing Git metadata. Upstream updated the candidate identity in 2eda5f05801302bc974d7ee8e51aa54821323c17. See shard_2_evidence/full-release-reference.log.",
+        "Offscreen Qt has no real Hyprland pointer or display. Runtime probes exercise region selection and refresh signals with deterministic output/workspace data."
+      ],
+      "image_id": "sha256:c2d85b78af8c66dfac8ad52a3fb229c540ff1c02739537d87c2a4d0bfcd148df",
+      "harbor_oracle": {
+        "reward": 1,
+        "result": "shard_2_evidence/04-harbor-job.json",
+        "stdout": "shard_2_evidence/04-harbor-stdout.log"
+      },
+      "integrity_negative_control": "shard_2_evidence/04-missing-icons.log",
+      "runs": [
+        {
+          "task": "oma-v3-04-shibumi-fullscreen-input-mask",
+          "case": "pristine",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "7 failed, 1 passed in 0.63s",
+          "passed": 1,
+          "failed": 7,
+          "started_utc": "2026-12-08T10:32:11.371217+00:00",
+          "seconds": 4.136,
+          "image_id": "sha256:c2d85b78af8c66dfac8ad52a3fb229c540ff1c02739537d87c2a4d0bfcd148df",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/04-pristine.log"
+        },
+        {
+          "task": "oma-v3-04-shibumi-fullscreen-input-mask",
+          "case": "reference",
+          "expected_reward": 1,
+          "reward": 1,
+          "exit_code": 0,
+          "pytest_summary": "8 passed in 0.71s",
+          "passed": 8,
+          "failed": 0,
+          "started_utc": "2026-12-08T10:32:15.839310+00:00",
+          "seconds": 4.209,
+          "image_id": "sha256:c2d85b78af8c66dfac8ad52a3fb229c540ff1c02739537d87c2a4d0bfcd148df",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/04-reference.log"
+        },
+        {
+          "task": "oma-v3-04-shibumi-fullscreen-input-mask",
+          "case": "first-fullscreen-fix-only",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "7 failed, 1 passed in 0.69s",
+          "passed": 1,
+          "failed": 7,
+          "started_utc": "2026-12-08T10:32:20.367017+00:00",
+          "seconds": 4.161,
+          "image_id": "sha256:c2d85b78af8c66dfac8ad52a3fb229c540ff1c02739537d87c2a4d0bfcd148df",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/04-first-fullscreen-fix-only.log"
+        },
+        {
+          "task": "oma-v3-04-shibumi-fullscreen-input-mask",
+          "case": "no-refresh-on-workspace",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "2 failed, 6 passed in 0.66s",
+          "passed": 6,
+          "failed": 2,
+          "started_utc": "2026-12-08T10:32:24.857431+00:00",
+          "seconds": 4.037,
+          "image_id": "sha256:c2d85b78af8c66dfac8ad52a3fb229c540ff1c02739537d87c2a4d0bfcd148df",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/04-no-refresh-on-workspace.log"
+        }
+      ]
+    },
+    {
+      "id": "oma-v3-05-omapager-dismiss-and-crashwatch",
+      "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+      "replaces_v2_hard": "23",
+      "workdir": "/home/omarchy/omapager",
+      "repository": "https://github.com/omacom/omapager",
+      "fixture_sha": "cb081edf5583ab13f0e5cdc7a74eae7dad5e7f94",
+      "fix_shas": [
+        "b91ec72cb174878aa674ccedd3e8bd2f5f955e7b",
+        "c389e73516828d18f26e8efec2127c0c3dc3cb97"
+      ],
+      "fixture_loc": 11791,
+      "source_loc": 8436,
+      "fixture_files": 67,
+      "inventory": {
+        "name": "oma-v3-05-omapager-dismiss-and-crashwatch",
+        "fixture_subdirectory": "environment/omapager",
+        "upstream_parent": "cb081edf5583ab13f0e5cdc7a74eae7dad5e7f94",
+        "git_blobs_and_modes_verified": 67,
+        "fixture": {
+          "files": 67,
+          "utf8_text_files": 47,
+          "utf8_text_loc": 11791,
+          "source_files": 21,
+          "source_loc": 8436,
+          "tree_sha256": "c126316463bbe7e423d5e6279cd4d050c90dfc9177c9c89e3f885defff3c67b5"
+        },
+        "verifier_tree_sha256": "a2c5e4778db2617f0ca09598ce18bfe7c8b00701eda5742c7de829e059a0d807",
+        "solution_tree_sha256": "54cbc30ee33bc9f75d4c7f320a6ec9604dfcd23b42b73ce7cebfb6a7f7c06a3a"
+      },
+      "pytest_count": 17,
+      "test_count": 17,
+      "test_counts": {
+        "behavior": 16,
+        "packaged_tree_integrity": 1
+      },
+      "notes": [
+        "Complete parent tree except upstream tests. cf7fd87da73c7d04422e77430b999b7bf9a0669c (live-stack selection) is already an ancestor of cb081edf5583ab13f0e5cdc7a74eae7dad5e7f94. The fixture preserves that state; an isolated reversal of the upstream change tests the verifier.",
+        "Runs the original service under private D-Bus and offscreen QuickShell. Only the final visual Variants is excluded because there is no PanelWindow backend; test aliases expose its real list model and IPC object. The activation helper is executed directly and through Service.activate; a private MIME association and benign crash receiver record downstream argv."
+      ],
+      "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+      "harbor_oracle": {
+        "reward": 1,
+        "result": "shard_2_evidence/05-harbor-job.json",
+        "stdout": "shard_2_evidence/05-harbor-stdout.log"
+      },
+      "integrity_negative_control": "shard_2_evidence/05-missing-icons.log",
+      "runs": [
+        {
+          "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+          "case": "pristine",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "13 failed, 4 passed in 8.26s",
+          "passed": 4,
+          "failed": 13,
+          "started_utc": "2026-12-08T10:32:30.100394+00:00",
+          "seconds": 8.699,
+          "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/05-pristine.log"
+        },
+        {
+          "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+          "case": "reference",
+          "expected_reward": 1,
+          "reward": 1,
+          "exit_code": 0,
+          "pytest_summary": "17 passed in 2.73s",
+          "passed": 17,
+          "failed": 0,
+          "started_utc": "2026-12-08T10:32:39.167034+00:00",
+          "seconds": 3.177,
+          "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/05-reference.log"
+        },
+        {
+          "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+          "case": "hint-parser-reverted",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "3 failed, 14 passed in 8.59s",
+          "passed": 14,
+          "failed": 3,
+          "started_utc": "2026-12-08T10:32:42.680318+00:00",
+          "seconds": 9.03,
+          "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/05-hint-parser-reverted.log"
+        },
+        {
+          "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+          "case": "rapid-dismiss-reverted",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "1 failed, 16 passed in 2.69s",
+          "passed": 16,
+          "failed": 1,
+          "started_utc": "2026-12-08T10:32:52.075549+00:00",
+          "seconds": 3.116,
+          "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/05-rapid-dismiss-reverted.log"
+        },
+        {
+          "task": "oma-v3-05-omapager-dismiss-and-crashwatch",
+          "case": "stale-stack-selection",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "1 failed, 16 passed in 2.74s",
+          "passed": 16,
+          "failed": 1,
+          "started_utc": "2026-12-08T10:32:55.552377+00:00",
+          "seconds": 3.169,
+          "image_id": "sha256:744464b7f98ffa013cb13eb8b861b325ceb07b0c5c3c551d51567ccacabb4585",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": null,
+          "log": "shard_2_evidence/05-stale-stack-selection.log"
+        }
+      ]
+    },
+    {
+      "id": "oma-v3-06-real-nft-systemd-bwrap-policy",
+      "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+      "replaces_v2_hard": "27",
+      "workdir": "/home/omarchy/omarchy-sandbox-ctl",
+      "repository": null,
+      "fixture_sha": null,
+      "fix_shas": [],
+      "fixture_loc": 137,
+      "source_loc": 128,
+      "fixture_files": 2,
+      "inventory": {
+        "name": "oma-v3-06-real-nft-systemd-bwrap-policy",
+        "fixture_subdirectory": "environment/omarchy-sandbox-ctl",
+        "upstream_parent": null,
+        "git_blobs_and_modes_verified": null,
+        "fixture": {
+          "files": 2,
+          "utf8_text_files": 2,
+          "utf8_text_loc": 137,
+          "source_files": 1,
+          "source_loc": 128,
+          "tree_sha256": "b53d04259f3d84b55783f3c4c0a1d6be5ac976ed416f80d480aa6a4082a80e23"
+        },
+        "verifier_tree_sha256": "3ea89e61c821dbedda258e06c3bbd9d39e9b5daf3ab4fac0d1763f2eea3e0a30",
+        "solution_tree_sha256": "b78e86d1939c7b797a88968824e9286844e0332447884fa45f875b91d11cb214"
+      },
+      "pytest_count": 11,
+      "test_count": 11,
+      "test_counts": {
+        "behavior": 10,
+        "packaged_tree_integrity": 1
+      },
+      "notes": [
+        "Original compiler fixture. crmne/omarchy-hyprmoncfg bb0279565f090c06ed81676232d09db74033cb54 (parent 4f2590f13753198199437a6b2b76c3eb9892e363) fixes picker/panel placement and was excluded.",
+        "Four fail-closed regressions: user-unit executable path quoting, wrong nft port-set type, unrelated overlays clearing permissions, and a 64-bit dynamic-loader link into the missing /usr/lib32 directory. File snapshotting refuses symlink leaves and ancestors. There is no deliberately planted working privilege escape.",
+        "The verifier runs systemd-analyze --user verify, checks its parsed startup command, runs nft -c -f, imports the rules in the container-private network namespace, and queries the resulting kernel table/chain/set/expressions/ports. Only this task requests NET_ADMIN.",
+        "The actual wrapper execs real bwrap under strace; Docker denies namespace creation. The verifier checks the actual argv against bwrap --help and the real host paths, then runs the admitted plugin script under chroot as UID/GID 65534 with the declared filesystem and environment. No claim of live bwrap namespace isolation on this Docker host."
+      ],
+      "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+      "harbor_oracle": {
+        "reward": 1,
+        "result": "shard_2_evidence/06-harbor-job.json",
+        "stdout": "shard_2_evidence/06-harbor-stdout.log"
+      },
+      "integrity_negative_control": "shard_2_evidence/06-missing-icons.log",
+      "runs": [
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "pristine",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "7 failed, 4 passed in 1.04s",
+          "passed": 4,
+          "failed": 7,
+          "started_utc": "2026-12-08T10:33:01.205617+00:00",
+          "seconds": 1.509,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-pristine.log"
+        },
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "reference",
+          "expected_reward": 1,
+          "reward": 1,
+          "exit_code": 0,
+          "pytest_summary": "11 passed in 1.15s",
+          "passed": 11,
+          "failed": 0,
+          "started_utc": "2026-12-08T10:33:03.060579+00:00",
+          "seconds": 1.597,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-reference.log"
+        },
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "broken-loader",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "1 failed, 10 passed in 1.12s",
+          "passed": 10,
+          "failed": 1,
+          "started_utc": "2026-12-08T10:33:05.020601+00:00",
+          "seconds": 1.567,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-broken-loader.log"
+        },
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "invalid-nft-set",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "4 failed, 7 passed in 1.06s",
+          "passed": 7,
+          "failed": 4,
+          "started_utc": "2026-12-08T10:33:06.924198+00:00",
+          "seconds": 1.518,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-invalid-nft-set.log"
+        },
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "sibling-overlay-clears",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "3 failed, 8 passed in 1.12s",
+          "passed": 8,
+          "failed": 3,
+          "started_utc": "2026-12-08T10:33:08.855355+00:00",
+          "seconds": 1.57,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-sibling-overlay-clears.log"
+        },
+        {
+          "task": "oma-v3-06-real-nft-systemd-bwrap-policy",
+          "case": "unquoted-unit",
+          "expected_reward": 0,
+          "reward": 0,
+          "exit_code": 1,
+          "pytest_summary": "1 failed, 10 passed in 1.12s",
+          "passed": 10,
+          "failed": 1,
+          "started_utc": "2026-12-08T10:33:10.781416+00:00",
+          "seconds": 1.576,
+          "image_id": "sha256:c5ddc1b5b112dcdfde6420bb857a2082938b7a91d3908992509b39eacf1c2916",
+          "network": "none",
+          "device_requests": null,
+          "cap_add": [
+            "CAP_NET_ADMIN"
+          ],
+          "log": "shard_2_evidence/06-unquoted-unit.log"
+        }
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "04-first-fullscreen-fix-only.log": "1ccb2fdacc3938f1443cec8834509e66c615aeccc47a2df32293311f0a0adbbc",
+    "04-harbor-job.json": "d0510d133e06cf8230e74879552a247cd4c22134e395fc98709f54287660a39f",
+    "04-harbor-stdout.log": "f630585148fc7df49e3d2f3b571ad850725860e3c129ae70aa663c301157d5d0",
+    "04-missing-icons.log": "fb9f44c9fe96eda89be7fed1946f3e9d21de7e2cdff3fb09832322dd844c48bb",
+    "04-no-refresh-on-workspace.log": "ee47c233522bc789cbc84a9cf8c24d33fe261d0f766dd33fdb2b71291318f470",
+    "04-pristine.log": "8184d74c178cc538d2190ee9f4843cd89e4de087e8a3b9ae13ab69f4e4abe6a3",
+    "04-reference.log": "e5e1552e0864e14c01f223730a8523235f480627396ac8d6471b4936d1d86648",
+    "05-harbor-job.json": "2918e8703ef75f0ea3554c18dff9d1869b5131ab912937f2c6b90a415cdf2698",
+    "05-harbor-stdout.log": "c5ef1ee882c0b54ce0849f0d0b6126cdfa89f29b2550a218c31b74f3b5a0caf5",
+    "05-hint-parser-reverted.log": "027ac054bb77b12912d72af908854dc78f85fc7b2061d0a0641c5712480f7794",
+    "05-missing-icons.log": "fb9f44c9fe96eda89be7fed1946f3e9d21de7e2cdff3fb09832322dd844c48bb",
+    "05-pristine.log": "ee28015ee2a58385e4db9a9f268c50d71c90c1a1c8bf8edc500e61ec25974b03",
+    "05-rapid-dismiss-reverted.log": "6abdbdc78e18fa80a0af5345c7050c6620e0723ee03b96e083c4bca5c32f76ad",
+    "05-reference.log": "c7bd280b600c7c1e24cb2def511031c2df5a68ff45a0b866508ebad66ff634f3",
+    "05-stale-stack-selection.log": "659fa0c253d8a2b4f4a4ba81cdee6da4ae822ecb0d8f53587992308dc0272d32",
+    "06-broken-loader.log": "3a4bd65b3887314fc015147d21f212e1b430f91b54e58bf763ed410cc69f2de0",
+    "06-harbor-job.json": "8f1ef4aedc590a799de4fa5a77951b8a2b0dde960ba6aced60f13145620e65d6",
+    "06-harbor-stdout.log": "028160fe91e9de2cd74d1ebc73e97aa79e364f1bc4aa6981703505580e81caab",
+    "06-invalid-nft-set.log": "c22a0ccc151e585f3070c9d3a0a017c3ccfa1356a8a4d8ad4393a2865232e362",
+    "06-missing-icons.log": "3bedb4529f4dd9393b690e86011ae436eac97e702b0f40d0ea355fa582fe83c4",
+    "06-pristine.log": "f7f07abf077d98f5f771e1e75ab6a44fd6990a3570407535e197df00bb0f3ae8",
+    "06-reference.log": "e7f478ac5d604191447bc0bd284249384a87cd46ecfc2efe497179fecaebe462",
+    "06-sibling-overlay-clears.log": "9d384864af9a8fc5cde0c1ba2b19066c4d2261f164a41afef2fa5fd7f7cbf7bb",
+    "06-unquoted-unit.log": "b61b80bddc4c8f06483e511ee52ce7fc05386945229b8e7e104bae57f1c1848d",
+    "base-tools.log": "43614cc5fc497e0dc4b48888e90986785636e1eb76c360ec091f0ce548fd281b",
+    "cleanup.json": "3b6180d7c79a4a00f4d65c6efbd59bf1b321ab1d4fa96824df9ccb1353542b80",
+    "full-release-reference.log": "0a45b41c1131cd624ee6dbc05e17c734b1938b2471c53b838cbcd46bcb191dbe",
+    "matrix.json": "8c10f884481b89914c705de02851b32540f0fdfb8ee6a13e5fff98f0b3785327",
+    "verify.py": "91934708fe7df95f289844574a82a8401d0419902c6e9470366b78d4df69a998"
+  }
+}

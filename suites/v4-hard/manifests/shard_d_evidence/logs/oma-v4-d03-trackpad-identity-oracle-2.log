@@ -1,0 +1,12 @@
+RUN_VERIFIER
+Passed: device selection, fine scroll steps, stale-read rejection, debounce ordering, timeout recovery, and IPC configuration.
+qml: BENCH_PASS installed panel parser on mixed HID lists
+RESULT exit=0 reward=1
+----------------------------------------------------------------------
+Ran 2 tests in 2.013s
+
+OK
+----------------------------------------------------------------------
+Ran 48 tests in 6.742s
+
+OK

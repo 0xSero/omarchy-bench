@@ -1,0 +1,12 @@
+eval-host
+Linux 7.2.5-3-omarchy x86_64 GNU/Linux
+29.7.2
+runc
+sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+python 3.14.10-1
+python-pytest 1:9.2.0-1
+qt6-declarative 6.12.1-1
+quickshell 0.3.2-1
+sway 1:1.12-4
+inotify-tools 4.26.291-1
+no-gpu-devices

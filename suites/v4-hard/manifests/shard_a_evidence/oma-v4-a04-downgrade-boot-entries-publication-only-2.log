@@ -1,0 +1,14 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - without --initramfs every installed kernel builds its initramfs
+ok - --initramfs stores the given initramfs for that kernel only
+ok - --initramfs works with a kernel list
+ok - a missing pre-built initramfs falls back to mkinitcpio
+ok - a pre-built initramfs for a kernel that isn't installed is ignored
+ok - --initramfs needs PKGBASE=FILE
+mkinitcpio 7.2.1
+import linux-omarchy 7.2.1 built for 7.2.1
+mkinitcpio 7.2.2
+import linux-omarchy 7.2.2 built for 7.2.2
+sync
+not ok - the pacman rebuild imports only the installed version, not the restored running kernel
+TEST_EXIT=1 REWARD=0

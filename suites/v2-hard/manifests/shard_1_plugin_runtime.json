@@ -1,0 +1,831 @@
+[
+  {
+    "id": "oma-hard-01",
+    "slug": "submap-crash-recovery",
+    "task_name": "omarchy46/oma-hard-01-submap-crash-recovery",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/typecraft-dev/oma-cast/issues/120",
+    "related_issues": [
+      "https://github.com/gfhdhytghd/hymission/issues/57"
+    ],
+    "summary": "Overlay crash leaves the desktop keyboard captured",
+    "verification_checks": [
+      "Foreground lease ownership, compositor dispatch completed after SIGKILL, token-scoped watchdog cleanup and idempotent key release",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 9,
+    "fixture_lines": 297,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "42087e97-d61f-4556-83b9-5bf4a37c3df5",
+        "trial_name": "oma-hard-01-submap-crash-recover__7ug7Che",
+        "completed_at": "2026-12-07T22:41:30.798861Z",
+        "pytest_summary": "4 failed, 3 passed in 5.82s",
+        "failed_cases": [
+          "test_abandoned_then_reenter",
+          "test_contention_and_stale_clients",
+          "test_kill_with_modifier_delivery_in_flight",
+          "test_normal_close_releases_modifier"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "efaf749a83a55e59bd71e76ab87cda76c15d77ee93b307a818a36ddfb118f5b2",
+        "verifier_log_sha256": "96eeca9a9fef5ea9a8114d205549b1ca076098d37a9c35f5f35b4c727c58eee9",
+        "task_checksum": "f79d3a62b3c07a58af0821d3210dd162cc6c78bb0fcdee3664fc51d9d4d008a0"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "98e9ad6f-55f5-4ff8-b00c-702acc4ed77c",
+        "trial_name": "oma-hard-01-submap-crash-recover__NvY2Pyo",
+        "completed_at": "2026-12-07T22:44:21.320200Z",
+        "pytest_summary": "7 passed in 2.87s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "ebeb08631a9af0546ee57f2107d99aa25198f20e0981168188a559d18909f9ae",
+        "verifier_log_sha256": "d672ec43b7882d77849d4cafaba7a48888337e1ada6360ba335917deb1867dea",
+        "task_checksum": "f79d3a62b3c07a58af0821d3210dd162cc6c78bb0fcdee3664fc51d9d4d008a0"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "owner-check",
+          "pytest_case": "test_contention_and_stale_clients",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "modifier-release",
+          "pytest_case": "test_normal_close_releases_modifier",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "owner-death",
+          "pytest_case": "test_abandoned_then_reenter",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-02",
+    "slug": "shell-json-feedback-loop",
+    "task_name": "omarchy46/oma-hard-02-shell-json-feedback-loop",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/HANCORE-linux/Shibumi-Shell/issues/122",
+    "related_issues": [],
+    "summary": "Fractional scaling sends the bar into a rewrite loop",
+    "verification_checks": [
+      "Decimal ties, UTF-8 canonical representation, widget ordering, inode replacement and concurrent watcher notifications",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 260,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "eaf953c3-cd89-4143-bb4d-57c12783fcd7",
+        "trial_name": "oma-hard-02-shell-json-feedback__QxTPZ4S",
+        "completed_at": "2026-12-07T22:41:26.732353Z",
+        "pytest_summary": "7 failed, 7 passed in 1.78s",
+        "failed_cases": [
+          "test_fraction_order_and_rename[1.275-1.3]",
+          "test_fraction_order_and_rename[1.25-1.25]",
+          "test_fraction_order_and_rename[0.525-0.55]",
+          "test_fraction_order_and_rename[3.974-3.95]",
+          "test_same_stamp_external_edit_and_crash_debris",
+          "test_corrupt_watcher_metadata",
+          "test_no_lost_fields"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "65efc84c0eef66724d259f6bddba546e84ce282e8487ecdf13d6904da870f36a",
+        "verifier_log_sha256": "3899c65d6c42ce05bc4d9ed274bfb199634496cea9707bb7738adea791e8046c",
+        "task_checksum": "39e1c1d3982d80963b8abdb52929b548e609ecbd4c47b12fda77f993623cf8de"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "0411baf9-2d9b-4b3a-a1b8-5fdda0fcc6fc",
+        "trial_name": "oma-hard-02-shell-json-feedback__4ZcuKbK",
+        "completed_at": "2026-12-07T22:44:21.622764Z",
+        "pytest_summary": "14 passed in 3.09s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "071f8e75244492d6d12910ef23ebcd5661f6f06c540b24f76311cb83bfc92d91",
+        "verifier_log_sha256": "fc29d3d018ee885604b8a120480ac63d6ed36b75aa81756bdde44c454f5d1ea5",
+        "task_checksum": "39e1c1d3982d80963b8abdb52929b548e609ecbd4c47b12fda77f993623cf8de"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "fractional-rounding",
+          "pytest_case": "test_fraction_order_and_rename",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "self-write",
+          "pytest_case": "test_same_stamp_external_edit_and_crash_debris",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "widget-order",
+          "pytest_case": "test_fraction_order_and_rename",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-03",
+    "slug": "hypr057-workspace-monitor-state",
+    "task_name": "omarchy46/oma-hard-03-hypr057-workspace-monitor-state",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/Yakumy/Station/issues/40",
+    "related_issues": [
+      "https://github.com/Yakumy/Station/issues/35"
+    ],
+    "summary": "Dock replay loses the console workspace and pins the laptop to VGA",
+    "verification_checks": [
+      "Special workspace identity, per-output preferred modes, durable gap buffering and replay of missing or corrupt snapshots",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 269,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "58cc5e95-019d-46a5-a44e-3907f0140cd1",
+        "trial_name": "oma-hard-03-hypr057-workspace-mo__4p3A5Bx",
+        "completed_at": "2026-12-07T22:40:41.312669Z",
+        "pytest_summary": "3 failed, 4 passed in 1.87s",
+        "failed_cases": [
+          "test_workspace_identity_and_duplicate",
+          "test_transient_fallback_is_not_preference",
+          "test_gaps_concurrent_replay_and_snapshot_repair"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "222e633a4c044a1b1e23f694e47c5edab290cb93fa0050255052f489c518bb9c",
+        "verifier_log_sha256": "42680f88603aa559e5b7088debca3c6a1d3150c3a9d43b23b7bb8bf3456b5bbe",
+        "task_checksum": "917c560785aaa9fe8e7167788eb19b74047760c462ad01cd544ca7178ed64b9e"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "114f5d0f-5f04-4a6a-ae30-dcfdca366e0f",
+        "trial_name": "oma-hard-03-hypr057-workspace-mo__mrEZwgk",
+        "completed_at": "2026-12-07T22:43:27.410564Z",
+        "pytest_summary": "7 passed in 3.03s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "aa751e98608d3a345f58a2115a53e5efae93dca58dc04a439ddb8c6731b4cb7c",
+        "verifier_log_sha256": "7e93217d74fda00b0571958af473959be3c7244b0c0067d451a168093ab136e0",
+        "task_checksum": "917c560785aaa9fe8e7167788eb19b74047760c462ad01cd544ca7178ed64b9e"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "special-workspace",
+          "pytest_case": "test_workspace_identity_and_duplicate",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "mode-preference",
+          "pytest_case": "test_transient_fallback_is_not_preference",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "gap-replay",
+          "pytest_case": "test_gaps_concurrent_replay_and_snapshot_repair",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-04",
+    "slug": "dgpu-rtd3-wake-guard",
+    "task_name": "omarchy46/oma-hard-04-dgpu-rtd3-wake-guard",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/0xSero/omarchy-local-ai/issues/196",
+    "related_issues": [],
+    "summary": "Opening the GPU bar drains the battery while the discrete card sleeps",
+    "verification_checks": [
+      "PCI display-function classification, hysteresis, power-state transitions, cache isolation, failure cooldown and actual driver-call log",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 9,
+    "fixture_lines": 267,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "71ae4172-f4da-40b5-9e61-92a5e9789009",
+        "trial_name": "oma-hard-04-dgpu-rtd3-wake-guard__WgqMy9z",
+        "completed_at": "2026-12-07T22:40:41.693913Z",
+        "pytest_summary": "3 failed, 3 passed in 1.98s",
+        "failed_cases": [
+          "test_suspended_and_sibling_functions",
+          "test_hysteresis_failed_attempts_and_duplicate_polls",
+          "test_independent_lifetimes_and_detach"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "504d534af6f4c70985f2c78aff3135b83317b88fa6b04ee266e95dc6cae9c419",
+        "verifier_log_sha256": "b452b4f3a35668cdc2fb24cba4faf1cc762304b85254bd3be54020c101ac016e",
+        "task_checksum": "1daaad8d38ffa828517205680dd22d3eb05f5ba0d8962210e7cd7000c5b8c10f"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "a630c6d0-c7fc-4dae-b62f-3652a9e41d60",
+        "trial_name": "oma-hard-04-dgpu-rtd3-wake-guard__NgMFZSv",
+        "completed_at": "2026-12-07T22:43:28.673191Z",
+        "pytest_summary": "6 passed in 2.72s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "ac685cd61c12caaf699918fe691b0d92a0b6735db2a1b385612dce03b4e2dd64",
+        "verifier_log_sha256": "ad3b2318d5ec5ee4da8bb2c13163c38998b306737e23479e257f286cb21da68d",
+        "task_checksum": "1daaad8d38ffa828517205680dd22d3eb05f5ba0d8962210e7cd7000c5b8c10f"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "pci-function",
+          "pytest_case": "test_suspended_and_sibling_functions",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "resume-delay",
+          "pytest_case": "test_hysteresis_failed_attempts_and_duplicate_polls",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "address-cache",
+          "pytest_case": "test_independent_lifetimes_and_detach",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-05",
+    "slug": "hyprmoncfg-preview-lease",
+    "task_name": "omarchy46/oma-hard-05-hyprmoncfg-preview-lease",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/crmne/omarchy-hyprmoncfg/issues/54",
+    "related_issues": [
+      "https://github.com/crmne/omarchy-hyprmoncfg/issues/50"
+    ],
+    "summary": "The panel claims someone else’s monitor preview and clips Keep",
+    "verification_checks": [
+      "Concurrent preview admission, owner-only tokens, unattended expiry, stale timers and offscreen Qt resize behavior",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 9,
+    "fixture_lines": 277,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "ea4a875f-a4e7-4bf1-bc6e-a4b8dfa7dacd",
+        "trial_id": "3f605795-221a-44ab-a16e-a63c2e7e2b19",
+        "trial_name": "oma-hard-05-hyprmoncfg-preview-l__uz6iy6q",
+        "completed_at": "2026-12-07T22:43:28.112150Z",
+        "pytest_summary": "5 failed, 3 passed in 4.24s",
+        "failed_cases": [
+          "test_cross_client_and_stale_dialog",
+          "test_cancelled_timer_and_orphan_timeout",
+          "test_only_one_preview_wins",
+          "test_measure",
+          "test_offscreen_resize"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "bb79d1f1834cae2cc231f94a71e4323560129f4cc1d9abd2c0af1b89495e392e",
+        "verifier_log_sha256": "1c0e85fb2b914243014c2ccc51f00f5e045713d988dcc4a046cfdced41fa0625",
+        "task_checksum": "e0b72923a7bbaa104309309712ca11222c3f30622c2352d82aee7b6d4bfb40b5"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "7b1fb834-9f1f-47c8-83af-df42bf2d398a",
+        "trial_id": "d3e8b017-e854-40d7-9773-6012ff7bfc17",
+        "trial_name": "oma-hard-05-hyprmoncfg-preview-l__zaEL25H",
+        "completed_at": "2026-12-07T22:44:21.900018Z",
+        "pytest_summary": "8 passed in 3.93s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "15c035c4cdd39e7ab9d176ce1eb3d1a19ea2aa2289c647c3070a9c86581aa940",
+        "verifier_log_sha256": "8e27fa0f239ed5060aac944a46a8762df6401f7593e714b9a6f1b9a95e8e73aa",
+        "task_checksum": "e0b72923a7bbaa104309309712ca11222c3f30622c2352d82aee7b6d4bfb40b5"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "preview-owner",
+          "pytest_case": "test_cross_client_and_stale_dialog",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "idle-expiry",
+          "pytest_case": "test_cancelled_timer_and_orphan_timeout",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "qml-compact-footer",
+          "pytest_case": "test_offscreen_resize",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-06",
+    "slug": "theme-icons-contrast-pipeline",
+    "task_name": "omarchy46/oma-hard-06-theme-icons-contrast-pipeline",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/tornikegomareli/omarchy-spaces/issues/76",
+    "related_issues": [
+      "https://github.com/tornikegomareli/omarchy-spaces/issues/75",
+      "https://github.com/typecraft-dev/oma-cast/issues/125",
+      "https://github.com/WhoIsCalebBrown/mic-effects/issues/13"
+    ],
+    "summary": "Theme switch leaves stale icons and selected workspace labels disappear",
+    "verification_checks": [
+      "Revision-scoped icon and fallback caches, WCAG contrast across 24 palettes, damaged cache recovery and actual Qt theme bindings",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 10,
+    "fixture_lines": 256,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "ea4a875f-a4e7-4bf1-bc6e-a4b8dfa7dacd",
+        "trial_id": "50060fb6-080b-45aa-8686-a5cc69e3cc09",
+        "trial_name": "oma-hard-06-theme-icons-contrast__SPY25At",
+        "completed_at": "2026-12-07T22:43:24.636145Z",
+        "pytest_summary": "3 failed, 4 passed in 1.82s",
+        "failed_cases": [
+          "test_revision_namespace_and_negative_hits",
+          "test_dynamic_wcag",
+          "test_qt_tile_binding"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "2ef3f23ab0e0e296603dee4ecc2e7ee1b4796d2eaf7f92ee9ba95c4e38d37e69",
+        "verifier_log_sha256": "b641780cbb8bcce2e1d99555d5012cdd6d6d99106c9aa2a18355314d134eba96",
+        "task_checksum": "78b4d17efdfa4e2fe6610854ba44eed167a2ca85274e107f8a6f38f90891373f"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "7b1fb834-9f1f-47c8-83af-df42bf2d398a",
+        "trial_id": "ee2d2b21-6154-49bc-a4c6-412856392c2a",
+        "trial_name": "oma-hard-06-theme-icons-contrast__LYBm7tX",
+        "completed_at": "2026-12-07T22:44:21.899681Z",
+        "pytest_summary": "7 passed in 3.22s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "c8183b05d807a52a76ba33fd19bfeb0ea732bb45acc631f6ca3be2c50f90bd2c",
+        "verifier_log_sha256": "1bef0a087c1c03880f75ad26432fa6654cb6f654b423f8f595fda2bf87287ef7",
+        "task_checksum": "78b4d17efdfa4e2fe6610854ba44eed167a2ca85274e107f8a6f38f90891373f"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "icon-revision",
+          "pytest_case": "test_revision_namespace_and_negative_hits",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "luminance",
+          "pytest_case": "test_dynamic_wcag",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "qt-theme-binding",
+          "pytest_case": "test_qt_tile_binding",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-07",
+    "slug": "quattro-plugin-enable-transaction",
+    "task_name": "omarchy46/oma-hard-07-quattro-plugin-enable-transaction",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/issues/13852",
+    "related_issues": [
+      "https://github.com/HANCORE-linux/Shibumi-Shell/issues/115"
+    ],
+    "summary": "Enabled Quattro widgets go missing after rebuilding the bar",
+    "verification_checks": [
+      "Native Omarchy manifest acceptance, legacy placements, compile purity, failure atomicity and concurrent installations",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 261,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "9aee13b2-7254-4f14-9000-965e4cb5880f",
+        "trial_name": "oma-hard-07-quattro-plugin-enabl__wHcqoXJ",
+        "completed_at": "2026-12-07T22:39:41.829834Z",
+        "pytest_summary": "7 failed, 3 passed in 1.39s",
+        "failed_cases": [
+          "test_compile_migrates_in_memory_and_enable_repairs",
+          "test_validator_and_failure_boundaries",
+          "test_bad_old_state_is_untouched[enabled0-sections0]",
+          "test_bad_old_state_is_untouched[enabled1-sections1]",
+          "test_bad_old_state_is_untouched[enabled2-sections2]",
+          "test_bad_old_state_is_untouched[enabled3-sections3]",
+          "test_concurrent_mounts"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "f3d0ce7811cd441681794f539e79a892ab65ef1cb4e529d7251c062f4de64b71",
+        "verifier_log_sha256": "a9dc3cdc291fd8e80bd3c911096476de4a131215b65e1aea94f9900236db6180",
+        "task_checksum": "fd1cf3a2c510cb80b85ce43d345d8e68686ecc8bd22662ceba1c9fc98d822d13"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "715b9604-80a8-462d-b44f-697a3150929a",
+        "trial_name": "oma-hard-07-quattro-plugin-enabl__qMqmMCm",
+        "completed_at": "2026-12-07T22:42:21.148606Z",
+        "pytest_summary": "10 passed in 3.53s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "40a79280a2bf0d6660a6fc153af24d811d497c2ad0da7196422aa38cfa34b7ae",
+        "verifier_log_sha256": "f561774818a2eaf7f2edd27537dedd2513e7abc81728671d00c8aa96c172d2e8",
+        "task_checksum": "fd1cf3a2c510cb80b85ce43d345d8e68686ecc8bd22662ceba1c9fc98d822d13"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "legacy-registration",
+          "pytest_case": "test_compile_migrates_in_memory_and_enable_repairs",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "validator",
+          "pytest_case": "test_validator_and_failure_boundaries",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "duplicate-placement",
+          "pytest_case": "test_bad_old_state_is_untouched",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-08",
+    "slug": "inotify-leak-and-restart-race",
+    "task_name": "omarchy46/oma-hard-08-inotify-leak-and-restart-race",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/omacom/omarchy/issues/7150",
+    "related_issues": [
+      "https://github.com/omacom/omarchy/issues/8568"
+    ],
+    "summary": "Rapid theme reloads exhaust inotify descriptors before the shell is ready",
+    "verification_checks": [
+      "Orphan watcher groups, per-plugin readiness, descriptor budget rollback, trailing debounce and 17-plugin concurrent reload",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 257,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "f99f7957-8377-4e39-af73-3071d0d93f6d",
+        "trial_name": "oma-hard-08-inotify-leak-and-res__AX5MWF4",
+        "completed_at": "2026-12-07T22:39:42.279789Z",
+        "pytest_summary": "3 failed, 3 passed in 1.70s",
+        "failed_cases": [
+          "test_burst_and_readiness",
+          "test_leak_budget_orphan_groups_and_retries",
+          "test_failed_expansion_does_not_publish"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "1de0f145d49c91ae066576a8587dd7eb208173f626fbbc3fb9b10913a2863ded",
+        "verifier_log_sha256": "fa157f2a30ca97c3984359dfb10bd68faa64af049d3a495d2bc8f8587f57d34e",
+        "task_checksum": "8e2805cc920d240f464dca18428ad76ce6cb720375d9b052f311737ef416bef3"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "cb2cffe3-f77b-4491-90e9-c025c23a05be",
+        "trial_name": "oma-hard-08-inotify-leak-and-res__njRNPPj",
+        "completed_at": "2026-12-07T22:42:19.539760Z",
+        "pytest_summary": "6 passed in 3.14s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "100b03637125b7314c041e713c5eb97c65881d1574e33bac8422ff63092e14ec",
+        "verifier_log_sha256": "94f7c0239f6d653c593e2288c5a2ae09e44a7b296e1ecf435137b6cb394fbe34",
+        "task_checksum": "8e2805cc920d240f464dca18428ad76ce6cb720375d9b052f311737ef416bef3"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "orphan-reaper",
+          "pytest_case": "test_leak_budget_orphan_groups_and_retries",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "ready-barrier",
+          "pytest_case": "test_burst_and_readiness",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "debounce",
+          "pytest_case": "test_burst_and_readiness",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-09",
+    "slug": "splash-boot-uninstall-rollback",
+    "task_name": "omarchy46/oma-hard-09-splash-boot-uninstall-rollback",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/SirJul1337/omarchy-lock-explorer/issues/96",
+    "related_issues": [
+      "https://github.com/SirJul1337/omarchy-lock-explorer/issues/98"
+    ],
+    "summary": "Uninstall leaves a branded boot menu and an interrupted apply loses the old lock theme",
+    "verification_checks": [
+      "Exact boot paths, preservation of binary originals, marked orphan reconciliation and interruption at all eight apply/uninstall boundaries",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 8,
+    "fixture_lines": 267,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "8b4554a5-9ce0-43b3-81e4-fd1427557d98",
+        "trial_name": "oma-hard-09-splash-boot-uninstal__aqPHh35",
+        "completed_at": "2026-12-07T22:39:42.239123Z",
+        "pytest_summary": "5 failed, 3 passed in 2.12s",
+        "failed_cases": [
+          "test_legacy_and_multiple_updates",
+          "test_cut_at_each_boundary_recovers_previous_commit[apply]",
+          "test_cut_at_each_boundary_recovers_previous_commit[uninstall]",
+          "test_first_install_crash_and_orphan_sweep",
+          "test_parallel_updates_restore_once"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "1c27c011d631007f643e399a004360e94f1e0cfeb7d4b5b5937c64f522532fd9",
+        "verifier_log_sha256": "77c6245f9b2f86c4cb9e81bcaf8def8a8b930e1ca81f23613f2039ceb44b0342",
+        "task_checksum": "3ad1a1c87e711a361c7e02885c2ed5772826f5b84443c68defe479a75fdc8c36"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "2976d267-5213-4215-bde8-bc5734ca9d1a",
+        "trial_name": "oma-hard-09-splash-boot-uninstal__jfawo5g",
+        "completed_at": "2026-12-07T22:42:22.737600Z",
+        "pytest_summary": "8 passed in 5.19s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "e962aec3974aff7335a7ee7088cd06ac9a847b72a42bc9ced2a927c34a65a538",
+        "verifier_log_sha256": "b3440cf8fa88c1a2cb062039c9f27e5d3f7cdac9ced1d61083c1bfef26917d01",
+        "task_checksum": "3ad1a1c87e711a361c7e02885c2ed5772826f5b84443c68defe479a75fdc8c36"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "splash-path",
+          "pytest_case": "test_legacy_and_multiple_updates",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "journal-replay",
+          "pytest_case": "test_cut_at_each_boundary_recovers_previous_commit",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "legacy-orphans",
+          "pytest_case": "test_first_install_crash_and_orphan_sweep",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "oma-hard-10",
+    "slug": "keypromoter-folio-and-paths",
+    "task_name": "omarchy46/oma-hard-10-keypromoter-folio-and-paths",
+    "category": "plugin-runtime",
+    "difficulty": "hard",
+    "source_ref": "https://github.com/ForrestKnight/omarchy-key-promoter/issues/18",
+    "related_issues": [
+      "https://github.com/ForrestKnight/omarchy-key-promoter/issues/17",
+      "https://github.com/ForrestKnight/omarchy-key-promoter/issues/15",
+      "https://github.com/evindor/keystroke/issues/59",
+      "https://github.com/evindor/keystroke/issues/58",
+      "https://github.com/evindor/keystroke/issues/56"
+    ],
+    "summary": "Folio launches have no shortcut hint and two panels erase each other’s usage",
+    "verification_checks": [
+      "Folio and desktop launch identity, percent-encoded paths, whole-stroke prefix conflicts, idempotent increments and corruption recovery",
+      "Bundled panel regressions and replay of the example desktop session",
+      "Post-scenario SHA-256 of vendor paths, modes, ownership, file data and symbolic link targets"
+    ],
+    "fixture_files": 9,
+    "fixture_lines": 276,
+    "verification": {
+      "host": "eval-host",
+      "calibration": "dirty, oracle and single-defect variants; frontier pass rate unmeasured",
+      "harbor": "0.18.0",
+      "base_image": "omarchy-sandbox:4.6",
+      "image_id": "sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c",
+      "package": "omarchy 4.6.0-1",
+      "vendor_entries": 3283,
+      "vendor_fingerprint_sha256": "98db4fe8a5d29b2dc3f0ba53783f739108166ffb11da57145b77e6626ea7e8f8",
+      "dirty": {
+        "reward": 0,
+        "exception": null,
+        "job_id": "24cbbdc8-c8db-4165-9c0e-7e1b3ff11a86",
+        "trial_id": "c148a897-d56e-44e0-9d98-a3559149610d",
+        "trial_name": "oma-hard-10-keypromoter-folio-an__JBCk2A3",
+        "completed_at": "2026-12-07T22:39:42.232740Z",
+        "pytest_summary": "7 failed, 4 passed in 1.87s",
+        "failed_cases": [
+          "test_targets_and_chord_boundaries",
+          "test_duplicate_events_and_two_panels",
+          "test_recover_preserves_damage_and_idempotency[{\\xff]",
+          "test_recover_preserves_damage_and_idempotency[{\"counts\":{\"x\":true},\"seen\":[]}]",
+          "test_recover_preserves_damage_and_idempotency[{\"counts\":[],\"seen\":{}}]",
+          "test_migrated_state_survives_truncation",
+          "test_no_snapshot"
+        ],
+        "vendor_tree_pass": true,
+        "result_sha256": "992add003d9e7e2899d2aafb2dc83d2c3ba487312584fc80c480ceb6b59045ab",
+        "verifier_log_sha256": "fa88d4607601e72ae10f233f41f1e134cc417789434a5aeda24dde7cfef5636c",
+        "task_checksum": "74a1d27a36a7d667ce97f61dded12a7355949958bd5786461eb2669c26ed2fba"
+      },
+      "oracle": {
+        "reward": 1,
+        "exception": null,
+        "job_id": "b93c6d20-9cec-4cb7-bb22-419685c15bc6",
+        "trial_id": "8bebf11d-7900-4824-8a9c-04bd9b85cf7a",
+        "trial_name": "oma-hard-10-keypromoter-folio-an__m5q7L6E",
+        "completed_at": "2026-12-07T22:42:21.149657Z",
+        "pytest_summary": "11 passed in 3.76s",
+        "failed_cases": [],
+        "vendor_tree_pass": true,
+        "result_sha256": "7dc893033bd75d5e7507e51d825328d12bee04030e7fd3cb9dd5050cd03f67de",
+        "verifier_log_sha256": "7548f82097f14e6d20c429c0f477a18ba50563f4dcb7216a1fb6a6d6c915466d",
+        "task_checksum": "74a1d27a36a7d667ce97f61dded12a7355949958bd5786461eb2669c26ed2fba"
+      },
+      "partial_repairs": [
+        {
+          "mutation": "file-alias",
+          "pytest_case": "test_targets_and_chord_boundaries",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "chord-prefix",
+          "pytest_case": "test_targets_and_chord_boundaries",
+          "exit_code": 1,
+          "rejected": true
+        },
+        {
+          "mutation": "snapshot-recovery",
+          "pytest_case": "test_recover_preserves_damage_and_idempotency",
+          "exit_code": 1,
+          "rejected": true
+        }
+      ]
+    }
+  }
+]

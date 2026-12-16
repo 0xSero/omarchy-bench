@@ -1,0 +1,48 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  27.92MB
+Step 1/12 : FROM omarchy-sandbox:4.6
+ ---> 984411c53422
+Step 2/12 : USER root
+ ---> Using cache
+ ---> e878484ce7b4
+Step 3/12 : WORKDIR /home/omarchy/checkout
+ ---> Using cache
+ ---> 9a08399eb1cc
+Step 4/12 : RUN chown omarchy:omarchy . && rm -rf /usr/share/omarchy && ln -s /home/omarchy/checkout /usr/share/omarchy
+ ---> Using cache
+ ---> e2d37c8f09ef
+Step 5/12 : COPY checkout.tar.gz /tmp/checkout.tar.gz
+ ---> 5fc44661fe17
+Step 6/12 : USER omarchy
+ ---> Running in abdfcd5affc8
+ ---> Removed intermediate container abdfcd5affc8
+ ---> d2d4b1f44fde
+Step 7/12 : RUN tar --no-same-owner -xzf /tmp/checkout.tar.gz
+ ---> Running in 5b8245d75fb7
+ ---> Removed intermediate container 5b8245d75fb7
+ ---> 35d8cd3ce069
+Step 8/12 : USER root
+ ---> Running in f9ef714fc355
+ ---> Removed intermediate container f9ef714fc355
+ ---> 631460ab9069
+Step 9/12 : RUN rm /tmp/checkout.tar.gz
+ ---> Running in f4e48a7c1a60
+ ---> Removed intermediate container f4e48a7c1a60
+ ---> e81db14787c7
+Step 10/12 : ENV HOME=/home/omarchy OMARCHY_PATH=/home/omarchy/checkout
+ ---> Running in ef03b87051fe
+ ---> Removed intermediate container ef03b87051fe
+ ---> 268c004c76ec
+Step 11/12 : ENTRYPOINT []
+ ---> Running in 160edd9f7f8a
+ ---> Removed intermediate container 160edd9f7f8a
+ ---> c63ecbb361e3
+Step 12/12 : CMD ["/bin/bash"]
+ ---> Running in 9ecd126b494e
+ ---> Removed intermediate container 9ecd126b494e
+ ---> 4964eeead382
+Successfully built 4964eeead382
+Successfully tagged oma-v4-a05-login-migration:verify

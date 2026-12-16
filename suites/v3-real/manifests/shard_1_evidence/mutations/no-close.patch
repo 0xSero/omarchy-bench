@@ -1,0 +1,12 @@
+--- a/supervisor.py
++++ b/supervisor.py
+@@ -39,9 +39,6 @@
+             os.waitpid(-worker.pid, 0)
+         except ChildProcessError:
+             break
+-    poller.unregister(worker.stdout)
+-    buffers.pop(worker.stdout)
+-    worker.stdout.close()
+ 
+ 
+ def publish(theme):

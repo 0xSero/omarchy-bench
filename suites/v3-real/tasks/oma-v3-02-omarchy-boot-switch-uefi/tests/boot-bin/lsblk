@@ -1,0 +1,4 @@
+#!/bin/bash
+[[ ${!#} == /dev/vda1 && "$*" == *PTTYPE* ]] || exit 1
+[[ $PTTYPE != unreadable ]] || exit 1
+echo "$PTTYPE"

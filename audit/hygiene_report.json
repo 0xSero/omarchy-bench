@@ -1,0 +1,204 @@
+{
+  "schema": "omarchy-bench.hygiene.v1",
+  "files": 5611,
+  "text_files_scanned": 5175,
+  "binary_files": 436,
+  "task_archives_scanned": 10,
+  "total_bytes": 392933635,
+  "total_mib": 374.7,
+  "max_file": {
+    "path": "suites/v3-real/tasks/oma-v3-09-time-machine-restic-failures/environment/restic.bz2",
+    "bytes": 10138120,
+    "mib": 9.67
+  },
+  "files_over_10MB": [],
+  "duplicate_blobs_over_1MB": [
+    {
+      "sha256": "13941a5993132befa393ae9c21b49763f318e9d10702874c38e8ec17f1cf0632",
+      "paths": [
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/route-health.png",
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/cc/route-health.png"
+      ]
+    },
+    {
+      "sha256": "367d3cad4d5123d06a9e4c079c6c7fb63ccb945ebdf3d250f2bacf73949c1caa",
+      "paths": [
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/route-plugins.png",
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/cc/route-plugins.png"
+      ]
+    },
+    {
+      "sha256": "41c005f64572e92750eead7c09d10b2df5a677373f5e35a8e14cd3d0d7086d91",
+      "paths": [
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/route-quick.png",
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/cc/route-quick.png"
+      ]
+    },
+    {
+      "sha256": "c9597f2e742137d7e1ccb8faf6f7adc02027efadaa98771d0f6f2f53d549da45",
+      "paths": [
+        "suites/v3-real/tasks/oma-v3-08-spotify-async-connect-controls/environment/omarchy-spotify/preview.png",
+        "suites/v3-real/tasks/oma-v3-08-spotify-async-connect-controls/environment/omarchy-spotify/docs/screenshots/red-hot-chili-peppers-under-the-bridge.png"
+      ]
+    },
+    {
+      "sha256": "db03f5509bf73509762f4dd6f7e1d1bdc68e9d3028a81cde7bb5019eef7371c0",
+      "paths": [
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/cc/search-open.png",
+        "suites/v3-real/tasks/oma-v3-04-shibumi-fullscreen-input-mask/environment/shibumi-shell/docs/audits/evidence/fable5-2026-08-02/cc/keyboard-down.png"
+      ]
+    },
+    {
+      "sha256": "ddcfcf5229b1d225775cd3c675fd18366f2f62c4b198915a890e3c90dfae3539",
+      "paths": [
+        "suites/v4-hard/tasks/oma-v4-b06-desktop-visibility/environment/elephant/internal/providers/unicode/data/UnicodeData.txt",
+        "suites/v4-hard/tasks/oma-v4-b06-desktop-visibility/environment/elephant/internal/providers/clipboard/data/UnicodeData.txt",
+        "suites/v4-hard/tasks/oma-v4-b05-clipboard-history/environment/elephant/internal/providers/unicode/data/UnicodeData.txt",
+        "suites/v4-hard/tasks/oma-v4-b05-clipboard-history/environment/elephant/internal/providers/clipboard/data/UnicodeData.txt"
+      ]
+    }
+  ],
+  "failures": {
+    "files_over_45MB": 0,
+    "junk_files": 0,
+    "secrets": 0,
+    "operator_identifiers": 0,
+    "mac_home_paths": 0,
+    "emails": 0,
+    "private_ips": 0
+  },
+  "failure_details": {},
+  "reviewed_non_failing": {
+    "private_ips_fixture": {
+      "count": 50,
+      "distinct": [
+        "10.0.0.0",
+        "10.0.0.1",
+        "10.0.0.4",
+        "10.0.00.01",
+        "172.30.0.5",
+        "192.168.1.1",
+        "192.168.1.10",
+        "192.168.1.20",
+        "192.168.1.50",
+        "192.168.2.128",
+        "192.168.2.205"
+      ]
+    },
+    "emails_upstream_public": {
+      "count": 391,
+      "files": [
+        "suites/v3-real/tasks/oma-v3-06-real-nft-systemd-bwrap-policy/tests/tools/COPYING-strace",
+        "suites/v3-real/tasks/oma-v3-07-local-ai-gpu-ownership/environment/omarchy-local-ai/test/local-ai-test.sh",
+        "suites/v3-real/tasks/oma-v3-09-time-machine-restic-failures/environment/restic-LICENSE",
+        "suites/v4-hard/tasks/oma-v4-b01-session-environment/environment/uwsm/example-units/cliphist.service",
+        "suites/v4-hard/tasks/oma-v4-b01-session-environment/environment/uwsm/example-units/hyprpaper.service",
+        "suites/v4-hard/tasks/oma-v4-b01-session-environment/environment/uwsm/example-units/kanshi.service",
+        "suites/v4-hard/tasks/oma-v4-b01-session-environment/environment/uwsm/example-units/swayidle.service",
+        "suites/v4-hard/tasks/oma-v4-b01-session-environment/environment/uwsm/example-units/waybar.service",
+        "suites/v4-hard/tasks/oma-v4-b02-desktop-entry-arguments/environment/uwsm/example-units/cliphist.service",
+        "suites/v4-hard/tasks/oma-v4-b02-desktop-entry-arguments/environment/uwsm/example-units/hyprpaper.service",
+        "suites/v4-hard/tasks/oma-v4-b02-desktop-entry-arguments/environment/uwsm/example-units/kanshi.service",
+        "suites/v4-hard/tasks/oma-v4-b02-desktop-entry-arguments/environment/uwsm/example-units/swayidle.service",
+        "suites/v4-hard/tasks/oma-v4-b02-desktop-entry-arguments/environment/uwsm/example-units/waybar.service",
+        "suites/v4-hard/tasks/oma-v4-b03-terminal-launch-defaults/environment/uwsm/example-units/cliphist.service",
+        "suites/v4-hard/tasks/oma-v4-b03-terminal-launch-defaults/environment/uwsm/example-units/hyprpaper.service",
+        "suites/v4-hard/tasks/oma-v4-b03-terminal-launch-defaults/environment/uwsm/example-units/kanshi.service",
+        "suites/v4-hard/tasks/oma-v4-b03-terminal-launch-defaults/environment/uwsm/example-units/swayidle.service",
+        "suites/v4-hard/tasks/oma-v4-b03-terminal-launch-defaults/environment/uwsm/example-units/waybar.service",
+        "suites/v4-hard/tasks/oma-v4-b04-user-unit-menu/environment/uwsm/example-units/cliphist.service",
+        "suites/v4-hard/tasks/oma-v4-b04-user-unit-menu/environment/uwsm/example-units/hyprpaper.service",
+        "suites/v4-hard/tasks/oma-v4-b04-user-unit-menu/environment/uwsm/example-units/kanshi.service",
+        "suites/v4-hard/tasks/oma-v4-b04-user-unit-menu/environment/uwsm/example-units/swayidle.service",
+        "suites/v4-hard/tasks/oma-v4-b04-user-unit-menu/environment/uwsm/example-units/waybar.service",
+        "suites/v4-hard/tasks/oma-v4-b05-clipboard-history/environment/elephant/internal/providers/symbols/data/ug.xml",
+        "suites/v4-hard/tasks/oma-v4-b05-clipboard-history/environment/elephant/pkg/common/git.go",
+        "suites/v4-hard/tasks/oma-v4-b06-desktop-visibility/environment/elephant/internal/providers/symbols/data/ug.xml",
+        "suites/v4-hard/tasks/oma-v4-b06-desktop-visibility/environment/elephant/pkg/common/git.go",
+        "suites/v4-hard/tasks/oma-v4-c01-initramfs-unit-graph/environment/mkinitcpio/.mailmap",
+        "suites/v4-hard/tasks/oma-v4-c01-initramfs-unit-graph/environment/mkinitcpio/AUTHORS",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/.devcontainer/Dockerfile",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/Dockerfile",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/SECURITY.md",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/ci.Dockerfile",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/completions/fish",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/doc/yay.8",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/ca.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/ca_ES.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/da.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/da_DK.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/de.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/es.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/eu.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/fr.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/fr_FR.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/he.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/he_IL.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/hu.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/id.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/it_IT.po",
+        "suites/v4-hard/tasks/oma-v4-c02-yay-repository-priority/environment/yay/po/ja.po"
+      ]
+    },
+    "secret_placeholders": [
+      {
+        "file": "BENCHMARK_CARD.md",
+        "kind": "bearer_token",
+        "match": "Bearer your-api-key-here"
+      },
+      {
+        "file": "suites/v3-real/tasks/oma-v3-08-spotify-async-connect-controls/environment/omarchy-spotify/tests/tst_api.qml",
+        "kind": "bearer_token",
+        "match": "Bearer access-value"
+      },
+      {
+        "file": "suites/v3-real/tasks/oma-v3-07-local-ai-gpu-ownership/environment/omarchy-local-ai/bin/omarchy-local-ai",
+        "kind": "password_assignment",
+        "match": "apiKey: \"{env:OMARCHY_LOCAL_AI_KEY}\""
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-c03-fzf-highlight-order/environment/fzf/.goreleaser.yml",
+        "kind": "password_assignment",
+        "match": "password: \"{{.Env.MACOS_SIGN_PASSWORD}}\""
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-d06-dictation-breaks/environment/repo/tests/test_realtime_protocols.py",
+        "kind": "password_assignment",
+        "match": "api_key = \"ws://localhost/v1/realtime\""
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-d06-dictation-breaks/environment/repo/tests/test_setup_command_scope.py",
+        "kind": "bearer_token",
+        "match": "Bearer custom-secret"
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-d06-dictation-breaks/environment/repo/tests/test_rest_api_backend.py",
+        "kind": "bearer_token",
+        "match": "Bearer super-secret-key"
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-d06-dictation-breaks/environment/repo/docs/backends/REST_API.md",
+        "kind": "bearer_token",
+        "match": "Bearer your-api-key-here"
+      },
+      {
+        "file": "suites/v4-hard/tasks/oma-v4-d06-dictation-breaks/environment/repo/docs/backends/REST_API.md",
+        "kind": "bearer_token",
+        "match": "Bearer your-api-key-here"
+      }
+    ],
+    "mac_home_paths_fixture": [],
+    "archive_errors": []
+  },
+  "by_top_level": {
+    "suites": 5564,
+    "runners": 5,
+    "results": 32,
+    "scripts": 6,
+    "README.md": 1,
+    "BENCHMARK_CARD.md": 1,
+    "LICENSE": 1,
+    ".gitignore": 1
+  },
+  "passed": true
+}

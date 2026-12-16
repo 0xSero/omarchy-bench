@@ -1,0 +1,30 @@
+.................                                                        [100%]
+==================================== PASSES ====================================
+________________________ test_direct_activation[crash] _________________________
+----------------------------- Captured stdout call -----------------------------
+observed helper dispatch crash [['315']]
+_______________________ test_direct_activation[taildrop] _______________________
+----------------------------- Captured stdout call -----------------------------
+observed helper dispatch taildrop [['open', '/tmp/pytest-of-root/pytest-0/test_direct_activation_taildro0/received #1 (final).txt']]
+_____________________________ test_service[rapid] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed rapid
+_____________________________ test_service[stack] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed stack
+____________________________ test_service[selected] ____________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed selected
+____________________________ test_service[security] ____________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed security
+____________________________ test_service[taildrop] ____________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop
+________________________ test_service[taildrop-refused] ________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed taildrop-refused
+_____________________________ test_service[crash] ______________________________
+----------------------------- Captured stdout call -----------------------------
+quickshell: pager passed crash
+17 passed in 2.71s

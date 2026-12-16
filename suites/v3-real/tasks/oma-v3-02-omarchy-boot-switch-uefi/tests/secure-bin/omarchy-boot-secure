@@ -1,0 +1,77 @@
+#!/bin/bash
+printf 'omarchy-boot-secure %s\n' "$*" >>"${CALL_LOG:?}"
+case "${1:-}" in
+  --check)
+    if [[ ${FAKE_CHECK_FAIL:-0} == "1" ]]; then
+      echo "Omarchy Secure Boot cannot be enabled on this machine:" >&2
+      echo "  - No TPM 2.0 device found (/dev/tpmrm0)." >&2
+      exit 1
+    fi
+    ;;
+  status)
+    case "${FAKE_STATUS_MODE:-not-enrolled}" in
+      not-enrolled)
+        echo "FAIL  omarchy config         secure_boot=off"
+        echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
+        echo "FAIL  omarchy CA in db       not enrolled"
+        exit 1
+        ;;
+      ca-enrolled)
+        echo "FAIL  omarchy config         secure_boot=off"
+        echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
+        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        exit 1
+        ;;
+      pass)
+        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  firmware secure boot   SecureBoot=1 SetupMode=0"
+        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
+        echo "PASS  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        exit 0
+        ;;
+      sb-off)
+        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
+        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
+        echo "PASS  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        exit 1
+        ;;
+      sb-off-unsigned)
+        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
+        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
+        echo "FAIL  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        exit 1
+        ;;
+      wiped)
+        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=1"
+        echo "FAIL  omarchy CA in db       SHA-256 9f3c1e74..."
+        exit 1
+        ;;
+      attention)
+        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  firmware secure boot   SecureBoot=1 SetupMode=0"
+        echo "FAIL  IOMMU                  0/0 DMA groups"
+        exit 1
+        ;;
+      error)
+        echo "omarchy-boot-secure: failed to read store" >&2
+        exit 2
+        ;;
+    esac
+    ;;
+  enable)
+    if [[ ${FAKE_ENABLE_SETUP_MODE_FAIL:-0} == "1" ]]; then
+      echo "omarchy-boot-secure: firmware is still in Setup Mode after sbctl enroll-keys; PK enrollment did not complete" >&2
+      exit 1
+    fi
+    echo "Omarchy Secure Boot is configured."
+    ;;
+  disable)
+    echo "Omarchy Secure Boot entries removed."
+    ;;
+esac

@@ -1,0 +1,43 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 265B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/omarchy-sandbox:4.6
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 5.91MB 0.1s done
+#4 DONE 0.1s
+
+#5 [1/7] FROM docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c
+#5 resolve docker.io/library/omarchy-sandbox:4.6@sha256:984411c53422a114b3694acfc1bd35b9d8f91a2d638e627ee1fc98333e7b335c 0.3s done
+#5 DONE 0.3s
+
+#6 [2/4] WORKDIR /home/omarchy/project
+#6 CACHED
+
+#7 [3/4] RUN chown omarchy:omarchy .
+#7 CACHED
+
+#8 [4/4] COPY --chown=omarchy:omarchy repo/ ./
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:e57fd69ef841195cda256cfaccc26ecead3230f121a24dfa56014e685957171d 0.1s done
+#9 exporting config sha256:83da06a0963b779f1ce0d0477da73a5c3c69bdb2fb32ad7a23508bc3ad243366 0.1s done
+#9 exporting attestation manifest sha256:d836acd76e40a25cd92364c735f32e0732b09557f85d68167192a6eb2d113185
+#9 exporting attestation manifest sha256:d836acd76e40a25cd92364c735f32e0732b09557f85d68167192a6eb2d113185 0.2s done
+#9 exporting manifest list sha256:94fdee77d3fcd7d50ea9a0e3e016b9f3a627bc6e943ef01849acaf903a9e7aab
+#9 exporting manifest list sha256:94fdee77d3fcd7d50ea9a0e3e016b9f3a627bc6e943ef01849acaf903a9e7aab 0.1s done
+#9 naming to docker.io/library/oma-v4-d06-dictation-breaks:latest 0.0s done
+#9 unpacking to docker.io/library/oma-v4-d06-dictation-breaks:latest
+#9 unpacking to docker.io/library/oma-v4-d06-dictation-breaks:latest 0.0s done
+#9 DONE 0.7s

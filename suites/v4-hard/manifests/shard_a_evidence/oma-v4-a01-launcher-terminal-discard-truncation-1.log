@@ -1,0 +1,10 @@
+CPU-only, loopback-only, read-only tests, no Docker socket
+ok - silent command exiting 0 opens no terminal and does not wait on detached children
+ok - output command opens terminal, replays stdout/stderr, and calls omarchy-show-done
+ok - interactive prompt opens terminal live and respects stty -echo
+ok - silent non-zero exit opens terminal and reports failure code
+ok - clean alt-screen TUIs and Ctrl-C (130) skip omarchy-show-done
+ok - real terminal dimensions propagate to the child PTY
+ok - heavy output holds the writer back when the terminal falls behind and delivers all output once resumed
+not ok - unterminated OSC 3008 opens a terminal
+TEST_EXIT=1 REWARD=0

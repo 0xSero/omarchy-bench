@@ -1,0 +1,49 @@
+--- a/internal/providers/desktopapplications/query.go
++++ b/internal/providers/desktopapplications/query.go
+@@ -14,6 +14,16 @@
+ )
+ 
+ var desktop = os.Getenv("XDG_CURRENT_DESKTOP")
++var desktops = strings.Split(os.Getenv("XDG_CURRENT_DESKTOP"), ":")
++
++func containsAny(haystack, needles []string) bool {
++	for _, n := range needles {
++		if slices.Contains(haystack, n) {
++			return true
++		}
++	}
++	return false
++}
+ 
+ func Query(conn net.Conn, query string, _ bool, exact bool, _ uint8) []*pb.QueryResponse_Item {
+ 	start := time.Now()
+@@ -25,7 +35,7 @@
+ 	}
+ 
+ 	for k, v := range files {
+-		if len(v.NotShowIn) != 0 && slices.Contains(v.NotShowIn, desktop) || len(v.OnlyShowIn) != 0 && !slices.Contains(v.OnlyShowIn, desktop) || v.Hidden || v.NoDisplay {
++		if len(v.NotShowIn) != 0 && containsAny(v.NotShowIn, desktops) || len(v.OnlyShowIn) != 0 && !containsAny(v.OnlyShowIn, desktops) || v.Hidden || v.NoDisplay {
+ 			continue
+ 		}
+ 
+--- a/internal/providers/desktopapplications/setup.go
++++ b/internal/providers/desktopapplications/setup.go
+@@ -104,11 +104,13 @@
+ 	}
+ 
+ 	if config.WMIntegration {
+-		switch os.Getenv("XDG_CURRENT_DESKTOP") {
+-		case "niri":
+-			wmi = Niri{}
+-		case "Hyprland":
+-			wmi = Hyprland{}
++		for _, d := range desktops {
++			switch d {
++			case "niri":
++				wmi = Niri{}
++			case "Hyprland":
++				wmi = Hyprland{}
++			}
+ 		}
+ 	}
+ 

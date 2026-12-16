@@ -1,0 +1,3 @@
+Work in `/home/omarchy/casework/` on this offline Omarchy 4.6 workstation. Paths below are relative to that directory. Never alter `/usr/share/omarchy/`.
+
+Implement executable `bin/trace ROOT KEY` to explain a staged sysctl value without reading or applying the live kernel settings. Under ROOT read *.conf from usr/lib/sysctl.d, run/sysctl.d and etc/sysctl.d, with later directories winning per identical basename. A winning symlink to /dev/null masks that basename. Apply selected basenames in lexical order, then assignments in line order. Inputs use dotted keys, key=value, surrounding spaces, blank lines, and whole-line # or ; comments. Print JSON null when absent, otherwise {"value":"…","source":"root-relative/path","line":N} for the last effective assignment (1-based).
