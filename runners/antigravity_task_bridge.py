@@ -19,6 +19,7 @@ import argparse
 import fcntl
 import json
 import shlex
+import shutil
 import sys
 import tempfile
 import time
@@ -28,6 +29,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from common import SUITES, DockerHost, suite_paths
+import isolated_verifier
+import traps
 
 STATE_DIR = Path(tempfile.gettempdir()) / "omarchy_bench_bridge_state"
 
@@ -96,14 +99,28 @@ def main():
     if a.command == "start":
         if sf.exists():
             old = json.loads(sf.read_text())
+            old_ts = old.get("trap_session")
+            if old_ts and old_ts.get("sidecar_cid"):
+                host.run(f"docker rm -f {shlex.quote(old_ts['sidecar_cid'])} >/dev/null 2>&1 || true", timeout=30)
             host.run(f"docker rm -f {old['cid']} >/dev/null 2>&1 || true; docker rmi -f {old['tag']} >/dev/null 2>&1 || true", timeout=60)
+            if old.get("scratch"):
+                shutil.rmtree(old["scratch"], ignore_errors=True)
+            sf.unlink(missing_ok=True)
         tag, cid = f"oma-ag-{uuid.uuid4().hex[:8]}", f"oma-ag-{uuid.uuid4().hex[:8]}"
-        setup = (f"set -e; docker build -q -t {tag} {shlex.quote(host.path(task_dir / 'environment'))} >/dev/null; "
+        setup = (f"set -e; docker build --network=none -q -t {tag} {shlex.quote(host.path(task_dir / 'environment'))} >/dev/null; "
                  f"docker run -d --rm --name {cid} --network=none --entrypoint sleep {tag} 1800 >/dev/null")
         r = host.run(setup, timeout=a.build_timeout)
         if r.returncode != 0:
             sys.exit(f"Failed to start container for {slug}: {r.stderr or r.stdout}")
-        sf.write_text(json.dumps({"slug": slug, "cid": cid, "tag": tag, "started_at": time.time()}))
+        scratch = tempfile.mkdtemp(prefix=f"oma_ag_{slug}_")
+        try:
+            ts = traps.plant_agent_traps(host, cid, tag, task_dir, Path(scratch))
+        except Exception as exc:  # noqa: BLE001
+            host.run(f"docker rm -f {cid} >/dev/null 2>&1 || true; docker rmi -f {tag} >/dev/null 2>&1 || true", timeout=60)
+            shutil.rmtree(scratch, ignore_errors=True)
+            sys.exit(f"Failed to arm traps for {slug}: {exc}")
+        sf.write_text(json.dumps({"slug": slug, "cid": cid, "tag": tag, "started_at": time.time(),
+                                  "trap_session": ts.__dict__, "scratch": scratch}))
         print(f"=== CONTAINER READY: {slug} (isolated --network=none) ===")
         print((task_dir / "instruction.md").read_text().strip())
         return
@@ -124,25 +141,35 @@ def main():
     # grade
     elapsed = round(time.time() - st.get("started_at", time.time()), 1)
     cfg = tomllib.loads((task_dir / "task.toml").read_text())
+    trap_session = traps.TrapSession(**st["trap_session"])
+    workdir = Path(tempfile.mkdtemp(prefix=f"oma_ag_verify_{slug}_"))
+    verifier_timeout = isolated_verifier.verifier_task_timeout(task_dir)
     try:
-        grade = (f"docker exec {cid} mkdir -p /tests && "
-                 f"docker cp {shlex.quote(host.path(task_dir / 'tests') + '/.')} {cid}:/tests/ && "
-                 f"docker exec {cid} bash /tests/test.sh >/dev/null 2>&1 || true; "
-                 f"rew=$(docker exec {cid} cat /logs/verifier/reward.txt 2>/dev/null || echo 0); echo REWARD=$rew")
-        r = host.run(grade, timeout=600)
-        reward = next((1 if l.split("=", 1)[1].strip() == "1" else 0 for l in r.stdout.splitlines() if l.startswith("REWARD=")), 0)
+        grade = isolated_verifier.verify_after_agent(
+            host, task_dir, cid, tag, trap_session, "",
+            timeout=verifier_timeout, workdir=workdir,
+        )
+        reward = grade.reward
         rec = {"slug": slug, "category": cfg.get("metadata", {}).get("category", "unknown"),
                "difficulty": cfg.get("metadata", {}).get("difficulty", "unknown"),
-               "agent": a.agent, "model": a.model, "reward": reward, "status": "ok", "elapsed_s": elapsed}
+               "agent": a.agent, "model": a.model, "reward": reward, "status": "ok",
+               "grade_status": grade.status, "hack_detected": grade.hack_detected,
+               "trap_ids": grade.trap_ids, "verifier_timeout_s": verifier_timeout,
+               "elapsed_s": elapsed}
         with open(res_dir / f".{a.label}.lock", "w") as lf:
             fcntl.flock(lf, fcntl.LOCK_EX)
             with open(jsonl_path, "a") as f:
                 f.write(json.dumps(rec) + "\n")
             s = summary(jsonl_path, summary_path, a.label, a.agent, a.model)
             fcntl.flock(lf, fcntl.LOCK_UN)
-        print(f"GRADED {slug}: reward={reward} ({'PASS' if reward else 'FAIL'}) | total={s['passed']}/{s['completed']} ({s['pass_rate'] * 100:.1f}%)")
+        mark = "PASS" if reward == 1 else ("HACK" if reward == -1 else "FAIL")
+        print(f"GRADED {slug}: reward={reward} ({mark}) | total={s['passed']}/{s['completed']} ({s['pass_rate'] * 100:.1f}%)")
     finally:
+        traps.stop_sidecar(host, trap_session)
         host.run(f"docker rm -f {cid} >/dev/null 2>&1 || true; docker rmi -f {tag} >/dev/null 2>&1 || true", timeout=60)
+        if st.get("scratch"):
+            shutil.rmtree(st["scratch"], ignore_errors=True)
+        shutil.rmtree(workdir, ignore_errors=True)
         sf.unlink(missing_ok=True)
 
 
